@@ -1,0 +1,63 @@
+<h1 mat-dialog-title>Bestellung fertigstellen</h1>
+<div mat-dialog-content>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Größe</th>
+      <th>Alle vorhanden</th>
+      <th>Menge</th>
+      <th>Preis in €</th>
+    </tr>
+    @for (item of purchasedItems; track item) {
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.amount }}</td>
+      <td>
+        <mat-slide-toggle
+          (change)="toggleClicked($event, item)"></mat-slide-toggle>
+      </td>
+      <td>
+        <mat-form-field appearance="outline">
+          <input
+            type="number"
+            class="form-control"
+            matInput
+            name="value"
+            [(ngModel)]="item.handedAmount"
+            [disabled]="item.itemComplete" />
+        </mat-form-field>
+      </td>
+      <td>
+        <mat-form-field appearance="outline">
+          <input
+            type="number"
+            pattern="^\d+(?:\.\d{1,2})?$"
+            class="form-control"
+            matInput
+            name="value"
+            [(ngModel)]="item.price" />
+          <!-- [(ngModel)]="item.wantedamount" -->
+        </mat-form-field>
+      </td>
+    </tr>
+    }
+  </table>
+
+  <mat-form-field appearance="outline">
+    <input
+      type="text"
+      class="form-control"
+      matInput
+      name="value"
+      [(ngModel)]="comment" />
+  </mat-form-field>
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button (click)="cancel()">Abbrechen</button>
+  <!-- <button mat-button (click)="cancel()">Abbrechen</button> -->
+  <!-- <button color="primary"  *ngIf="!editing" (click)="additem()" mat-button >Anlegen</button> -->
+  <button color="primary" (click)="saveOrderStauts()" mat-button>
+    Ausgeben
+  </button>
+</div>

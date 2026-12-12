@@ -1,0 +1,88 @@
+networks:
+  backend-internal-network:
+    name: backend-internal-network
+    driver: bridge
+  outward-facing-network:
+    name: outward-facing-network
+    driver: bridge
+services:
+  mailhog:
+     image: mailhog/mailhog
+     logging:
+      driver: 'none'  
+     ports:
+       - 8025:8025 # web ui
+     networks:
+        - backend-internal-network
+  postgres:
+    networks:
+      - backend-internal-network
+    container_name: postgres
+    image: postgres:14.25-alpine
+    restart: "unless-stopped"
+    env_file:
+      - backend/enviroments/database.env
+    ports:
+      - '5433:5432'
+    volumes:
+      - db_volume:/var/lib/postgresql/data
+  idp:
+    # Dev-only OIDC provider, see backend/enviroments/dex-config.yaml
+    image: ghcr.io/dexidp/dex:v2.39.1
+    command: ["dex", "serve", "/etc/dex/config.yaml"]
+    volumes:
+      - ./backend/enviroments/dex-config.yaml:/etc/dex/config.yaml:ro
+    ports:
+      - '5556:5556'
+    networks:
+      - backend-internal-network
+      - outward-facing-network
+    restart: "unless-stopped"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:5556/dex/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  backend:
+    networks:
+      - backend-internal-network
+      - outward-facing-network
+    env_file:
+      - backend/enviroments/database.env
+      - backend/enviroments/server.env
+      - backend/enviroments/smtpmail.env
+      - backend/enviroments/oidc.env
+      - path: backend/enviroments/branding.env
+        required: false
+    volumes:
+      - ./branding:/branding:ro
+    restart: "unless-stopped"
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    ports:
+      - '8080:8080'
+    depends_on:
+      idp:
+        condition: service_healthy
+
+  frontend:
+      networks:
+        - outward-facing-network
+      restart: "unless-stopped"
+      build:
+        context: .
+        dockerfile: ./frontend/Dockerfile
+      env_file:
+        - backend/enviroments/server.env
+      volumes:
+        - ./branding:/usr/share/nginx/custom/branding:ro
+      depends_on:
+        - backend
+      ports:
+      - '4201:80'
+
+
+volumes:
+  db_volume:
+

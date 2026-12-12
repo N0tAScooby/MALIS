@@ -1,0 +1,1887 @@
+basePath: /
+definitions:
+  pdfgenerator.BillingCustomer:
+    properties:
+      firstname:
+        type: string
+      lastname:
+        type: string
+      organisation:
+        type: string
+    type: object
+  auth_v1.createProfileRequest:
+    properties:
+      firstname:
+        type: string
+      lastname:
+        type: string
+      organisation:
+        type: string
+      telephone:
+        $ref: '#/definitions/null.String'
+    type: object
+  auth_v1.profileResponse:
+    properties:
+      email:
+        type: string
+      firstname:
+        type: string
+      isblocked:
+        type: boolean
+      lastname:
+        type: string
+      organisation:
+        type: string
+      profileid:
+        type: integer
+      role:
+        type: string
+      telephone:
+        $ref: '#/definitions/null.String'
+    type: object
+  docs.Roles:
+    properties:
+      roles:
+        items:
+          type: string
+        type: array
+    type: object
+  docs.SoftDeleteItem:
+    properties:
+      itemid:
+        type: integer
+    type: object
+  handoutservice_v1.Handout:
+    properties:
+      handout:
+        $ref: '#/definitions/sqlcmodels.GetHandoutRow'
+      items:
+        items:
+          $ref: '#/definitions/sqlcmodels.GetHandedoutItemsRow'
+        type: array
+    type: object
+  handoutservice_v1.HandoutStruct:
+    properties:
+      comment:
+        type: string
+      customerid:
+        type: integer
+      expirationcleanup:
+        type: boolean
+      force:
+        description: |-
+          Force = "book anyway": clamp overdrawn items' stock to 0 instead of
+          refusing the whole handout. The shortages that were clamped are returned
+          to the caller for display.
+        type: boolean
+      items:
+        items:
+          $ref: '#/definitions/handoutservice_v1.P_Item'
+        type: array
+      orderid:
+        $ref: '#/definitions/null.Int'
+    type: object
+  handoutservice_v1.P_Item:
+    properties:
+      amount:
+        type: integer
+      itemid:
+        type: integer
+    type: object
+  null.Float:
+    properties:
+      float64:
+        format: float64
+        type: number
+      valid:
+        description: Valid is true if Float64 is not NULL
+        type: boolean
+    type: object
+  null.Int:
+    properties:
+      int64:
+        format: int64
+        type: integer
+      valid:
+        description: Valid is true if Int64 is not NULL
+        type: boolean
+    type: object
+  null.String:
+    properties:
+      string:
+        type: string
+      valid:
+        description: Valid is true if String is not NULL
+        type: boolean
+    type: object
+  purchase_v1.MailBillingRequest:
+    properties:
+      firstname:
+        type: string
+      lastname:
+        type: string
+      mailaddress:
+        type: string
+      organisation:
+        type: string
+    type: object
+  purchaseservice_v1.Data:
+    properties:
+      burden_account_id:
+        type: integer
+      category:
+        type: integer
+      comment:
+        type: string
+      items:
+        items:
+          $ref: '#/definitions/purchaseservice_v1.Item'
+        type: array
+      usage:
+        type: string
+    type: object
+  purchaseservice_v1.Item:
+    properties:
+      amount:
+        type: integer
+      category:
+        type: integer
+      id:
+        type: integer
+    type: object
+  sqlcmodels.AddPurchasedItemToOrderParams:
+    properties:
+      amount:
+        type: integer
+      itemid:
+        type: integer
+      orderid:
+        type: integer
+    type: object
+  sqlcmodels.BurdenAccount:
+    properties:
+      burden_account_id:
+        type: integer
+      created_at:
+        type: string
+      isdeleted:
+        type: boolean
+      kst:
+        type: integer
+      name:
+        type: string
+    type: object
+  sqlcmodels.CreateBurdenAccountParams:
+    properties:
+      kst:
+        type: integer
+      name:
+        type: string
+    type: object
+  sqlcmodels.CreateItemParams:
+    properties:
+      amount:
+        type: integer
+      category:
+        type: integer
+      deliverer:
+        type: string
+      isavailablefororder:
+        type: boolean
+      keywords:
+        type: string
+      manufacturer_id:
+        type: string
+      name:
+        type: string
+      unitsize:
+        type: string
+      wantedamount:
+        type: integer
+    type: object
+  sqlcmodels.GetAdminHandoutsPaginatedRow:
+    properties:
+      admin_user_firstname:
+        type: string
+      admin_user_lastname:
+        type: string
+      customer_firstname:
+        type: string
+      customer_lastname:
+        type: string
+      customer_organisation:
+        type: string
+      expirationcleanup:
+        type: boolean
+      handout_comment:
+        $ref: '#/definitions/null.String'
+      handoutdate:
+        type: string
+      handoutid:
+        type: integer
+      order_comment:
+        $ref: '#/definitions/null.String'
+      orderdate:
+        type: string
+    type: object
+  sqlcmodels.GetAllUserOrdersRow:
+    properties:
+      burden_account_id:
+        $ref: '#/definitions/null.Int'
+      category:
+        type: integer
+      comment:
+        $ref: '#/definitions/null.String'
+      date:
+        type: string
+      firstname:
+        type: string
+      isclosed:
+        type: boolean
+      lastname:
+        type: string
+      orderid:
+        type: integer
+      organisation:
+        type: string
+      profileid:
+        type: integer
+      usage:
+        $ref: '#/definitions/null.String'
+    type: object
+  sqlcmodels.GetDeletedItemsRow:
+    properties:
+      amount:
+        type: integer
+      category:
+        type: integer
+      itemid:
+        type: integer
+      keywords:
+        type: string
+      name:
+        type: string
+      unitsize:
+        type: string
+      wantedamount:
+        type: integer
+    type: object
+  sqlcmodels.GetExpirationCleanoutsPaginatedRow:
+    properties:
+      admin_user_firstname:
+        type: string
+      admin_user_lastname:
+        type: string
+      expirationcleanup:
+        type: boolean
+      handout_comment:
+        $ref: '#/definitions/null.String'
+      handoutdate:
+        type: string
+      handoutid:
+        type: integer
+    type: object
+  sqlcmodels.GetFirstAdminHandoutsRow:
+    properties:
+      admin_user_firstname:
+        type: string
+      admin_user_lastname:
+        type: string
+      customer_firstname:
+        type: string
+      customer_lastname:
+        type: string
+      customer_organisation:
+        type: string
+      expirationcleanup:
+        type: boolean
+      handout_comment:
+        $ref: '#/definitions/null.String'
+      handoutdate:
+        type: string
+      handoutid:
+        type: integer
+      order_comment:
+        $ref: '#/definitions/null.String'
+      orderdate:
+        type: string
+    type: object
+  sqlcmodels.GetFirstExpirationCleanoutsRow:
+    properties:
+      admin_user_firstname:
+        type: string
+      admin_user_lastname:
+        type: string
+      expirationcleanup:
+        type: boolean
+      handout_comment:
+        $ref: '#/definitions/null.String'
+      handoutdate:
+        type: string
+      handoutid:
+        type: integer
+    type: object
+  sqlcmodels.GetFirstHandoutsRow:
+    properties:
+      admin_user_firstname:
+        type: string
+      admin_user_lastname:
+        type: string
+      customer_firstname:
+        type: string
+      customer_lastname:
+        type: string
+      customer_organisation:
+        type: string
+      expirationcleanup:
+        type: boolean
+      handout_comment:
+        $ref: '#/definitions/null.String'
+      handoutdate:
+        type: string
+      handoutid:
+        type: integer
+      order_comment:
+        $ref: '#/definitions/null.String'
+      orderdate:
+        type: string
+    type: object
+  sqlcmodels.GetHandedoutItemsRow:
+    properties:
+      amount:
+        type: integer
+      deliverer:
+        type: string
+      itemid:
+        type: integer
+      manufacturer_id:
+        type: string
+      name:
+        type: string
+      unitsize:
+        type: string
+    type: object
+  sqlcmodels.GetHandoutRow:
+    properties:
+      admin_user_firstname:
+        type: string
+      admin_user_lastname:
+        type: string
+      customer_firstname:
+        type: string
+      customer_lastname:
+        type: string
+      customer_organisation:
+        type: string
+      expirationcleanup:
+        type: boolean
+      handout_comment:
+        $ref: '#/definitions/null.String'
+      handoutdate:
+        type: string
+      handoutid:
+        type: integer
+      order_comment:
+        $ref: '#/definitions/null.String'
+      orderdate:
+        type: string
+    type: object
+  sqlcmodels.GetHandoutsByOrderRow:
+    properties:
+      admin_user_firstname:
+        type: string
+      admin_user_lastname:
+        type: string
+      customer_firstname:
+        type: string
+      customer_lastname:
+        type: string
+      customer_organisation:
+        type: string
+      expirationcleanup:
+        type: boolean
+      handout_comment:
+        $ref: '#/definitions/null.String'
+      handoutdate:
+        type: string
+      handoutid:
+        type: integer
+      order_comment:
+        $ref: '#/definitions/null.String'
+      orderdate:
+        type: string
+    type: object
+  sqlcmodels.GetHandoutsPaginatedRow:
+    properties:
+      admin_user_firstname:
+        type: string
+      admin_user_lastname:
+        type: string
+      customer_firstname:
+        type: string
+      customer_lastname:
+        type: string
+      customer_organisation:
+        type: string
+      expirationcleanup:
+        type: boolean
+      handout_comment:
+        $ref: '#/definitions/null.String'
+      handoutdate:
+        type: string
+      handoutid:
+        type: integer
+      order_comment:
+        $ref: '#/definitions/null.String'
+      orderdate:
+        type: string
+    type: object
+  sqlcmodels.GetItemByIDRow:
+    properties:
+      amount:
+        type: integer
+      category:
+        type: integer
+      deliverer:
+        type: string
+      isavailablefororder:
+        type: boolean
+      manufacturer_id:
+        type: string
+      name:
+        type: string
+      price:
+        $ref: '#/definitions/null.Float'
+      price_updated_at:
+        type: string
+      unitsize:
+        type: string
+      wantedamount:
+        type: integer
+    type: object
+  sqlcmodels.GetItemsRow:
+    properties:
+      amount:
+        type: integer
+      category:
+        type: integer
+      deliverer:
+        type: string
+      isavailablefororder:
+        type: boolean
+      itemid:
+        type: integer
+      keywords:
+        type: string
+      manufacturer_id:
+        type: string
+      name:
+        type: string
+      price:
+        $ref: '#/definitions/null.Float'
+      price_updated_at:
+        type: string
+      unitsize:
+        type: string
+      wantedamount:
+        type: integer
+    type: object
+  sqlcmodels.GetOrdersRow:
+    properties:
+      burden_account_id:
+        $ref: '#/definitions/null.Int'
+      category:
+        type: integer
+      comment:
+        $ref: '#/definitions/null.String'
+      date:
+        type: string
+      firstname:
+        type: string
+      isclosed:
+        type: boolean
+      lastname:
+        type: string
+      orderid:
+        type: integer
+      organisation:
+        type: string
+      profileid:
+        type: integer
+      usage:
+        $ref: '#/definitions/null.String'
+    type: object
+  sqlcmodels.GetProfileByIDRow:
+    properties:
+      firstname:
+        type: string
+      isblocked:
+        type: boolean
+      lastname:
+        type: string
+      organisation:
+        type: string
+      profileid:
+        type: integer
+      role:
+        type: string
+      telephone:
+        $ref: '#/definitions/null.String'
+    type: object
+  sqlcmodels.GetUserHandoutsPaginatedRow:
+    properties:
+      admin_user_firstname:
+        type: string
+      admin_user_lastname:
+        type: string
+      customer_firstname:
+        type: string
+      customer_lastname:
+        type: string
+      customer_organisation:
+        type: string
+      expirationcleanup:
+        type: boolean
+      handout_comment:
+        $ref: '#/definitions/null.String'
+      handoutdate:
+        type: string
+      handoutid:
+        type: integer
+      order_comment:
+        $ref: '#/definitions/null.String'
+      orderdate:
+        type: string
+    type: object
+  sqlcmodels.GetUserOrdersByClosedRow:
+    properties:
+      burden_account_id:
+        $ref: '#/definitions/null.Int'
+      category:
+        type: integer
+      comment:
+        $ref: '#/definitions/null.String'
+      date:
+        type: string
+      firstname:
+        type: string
+      isclosed:
+        type: boolean
+      lastname:
+        type: string
+      orderid:
+        type: integer
+      organisation:
+        type: string
+      profileid:
+        type: integer
+      usage:
+        $ref: '#/definitions/null.String'
+    type: object
+  sqlcmodels.GetUsersRow:
+    properties:
+      email:
+        $ref: '#/definitions/null.String'
+      firstname:
+        type: string
+      is_oidc:
+        type: boolean
+      isblocked:
+        type: boolean
+      lastname:
+        type: string
+      linked_to_old:
+        type: boolean
+      organisation:
+        type: string
+      profileid:
+        type: integer
+      role:
+        type: string
+      telephone:
+        $ref: '#/definitions/null.String'
+    type: object
+  sqlcmodels.HandoutSummaryForOrderRow:
+    properties:
+      handedoutamount:
+        type: integer
+      handoutdate:
+        type: string
+      handoutid:
+        type: integer
+      item:
+        type: string
+      itemid:
+        type: integer
+      orderedamount:
+        type: integer
+      priceperunit:
+        $ref: '#/definitions/null.Float'
+      unitsize:
+        type: string
+    type: object
+  sqlcmodels.SetUserBlockedStatusParams:
+    properties:
+      isblocked:
+        type: boolean
+      profileid:
+        type: integer
+    type: object
+  sqlcmodels.UndoSoftDeleteItemParams:
+    properties:
+      isavailablefororder:
+        type: boolean
+      itemid:
+        type: integer
+    type: object
+  sqlcmodels.UpdateAmountParams:
+    properties:
+      amount:
+        type: integer
+      itemid:
+        type: integer
+    type: object
+  sqlcmodels.UpdateAvailableStatusParams:
+    properties:
+      isavailablefororder:
+        type: boolean
+      itemid:
+        type: integer
+    type: object
+  sqlcmodels.UpdateHandoutItemPriceParams:
+    properties:
+      itemid:
+        type: integer
+      orderid:
+        type: integer
+      price:
+        $ref: '#/definitions/null.Float'
+    type: object
+  sqlcmodels.UpdateItemParams:
+    properties:
+      amount:
+        type: integer
+      deliverer:
+        type: string
+      isavailablefororder:
+        type: boolean
+      itemid:
+        type: integer
+      keywords:
+        type: string
+      manufacturer_id:
+        type: string
+      name:
+        type: string
+      unitsize:
+        type: string
+      wantedamount:
+        type: integer
+    type: object
+  sqlcmodels.UpdateOrderUsageParams:
+    properties:
+      orderid:
+        type: integer
+      usage:
+        $ref: '#/definitions/null.String'
+    type: object
+  sqlcmodels.UpdateUserRoleParams:
+    properties:
+      profileid:
+        type: integer
+      role:
+        type: string
+    type: object
+  sqlcmodels.UpdateWantedAmountParams:
+    properties:
+      itemid:
+        type: integer
+      wantedamount:
+        type: integer
+    type: object
+  userservice_v1.UpdateProfileStruct:
+    properties:
+      email:
+        type: string
+      firstname:
+        type: string
+      lastname:
+        type: string
+      organisation:
+        type: string
+      profileid:
+        type: integer
+      telephone:
+        $ref: '#/definitions/null.String'
+    type: object
+host: localhost:8080
+info:
+  contact:
+    name: API Support
+  description: Swagger API for MALIS
+  license:
+    name: GPL 3.0
+    url: https://www.gnu.org/licenses/gpl-3.0.html
+  termsOfService: See Licensing
+  title: MALIS Swagger API
+  version: "0.1"
+paths:
+  /api/v1/admin/user/{id}:
+    delete:
+      description: 'Anonymizes a user account (DSGVO): name/telephone become "Gelöschter
+        Nutzer", the organisation and order history are kept, the OIDC login is unlinked.'
+      parameters:
+      - description: UserID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "403":
+          description: Forbidden
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Let's Admin Delete (anonymize) a User
+      tags:
+      - Admin
+  /api/v1/admin/user/block/:
+    put:
+      parameters:
+      - description: Params for User Block status
+        in: body
+        name: SetUserBlockedParams
+        required: true
+        schema:
+          $ref: '#/definitions/sqlcmodels.SetUserBlockedStatusParams'
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Let's Admin block or unblock user
+      tags:
+      - Admin
+  /api/v1/admin/user/role/:
+    put:
+      description: The change will only take effect after a new login, as the role
+        is stored in the session
+      parameters:
+      - description: Params for Role Change
+        in: body
+        name: ChangeRoleParams
+        required: true
+        schema:
+          $ref: '#/definitions/sqlcmodels.UpdateUserRoleParams'
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Let's Admin change user role
+      tags:
+      - Admin
+  /api/v1/admin/users-for-merge:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+      summary: Returns new OIDC users and old SuperTokens users for the admin User
+        Linking page
+      tags:
+      - admin
+  /api/v1/admin/users/:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetUsersRow'
+            type: array
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Get's all Users
+      tags:
+      - Admin
+  /api/v1/burdenaccounts/:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.BurdenAccount'
+            type: array
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Retrieves all Burden Accounts
+      tags:
+      - BurdenAccounts
+    post:
+      parameters:
+      - description: bla
+        in: body
+        name: CreateBurdenAccount
+        required: true
+        schema:
+          $ref: '#/definitions/sqlcmodels.CreateBurdenAccountParams'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: integer
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Creates new Burden Account
+      tags:
+      - BurdenAccounts-Admin
+  /api/v1/burdenaccounts/{id}:
+    delete:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Deletes a Burden Account
+      tags:
+      - BurdenAccounts-Admin
+  /api/v1/handout/{id}:
+    delete:
+      parameters:
+      - description: Handout Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Deletes a Specific Handout.
+      tags:
+      - Handouts-Admin
+    get:
+      description: Gets a specific handout with all details
+      parameters:
+      - description: HandoutId
+        in: path
+        name: HandoutId
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handoutservice_v1.Handout'
+        "403":
+          description: Forbidden
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets a specific handout with all details
+      tags:
+      - Handouts
+  /api/v1/handouts/:
+    post:
+      parameters:
+      - description: Params for Handout Creation
+        in: body
+        name: CreateHandout
+        required: true
+        schema:
+          $ref: '#/definitions/handoutservice_v1.HandoutStruct'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: integer
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: 'Creates a new Handout. Has a Bug: When a ordered item is not handedout
+        it may still set the order as completed.'
+      tags:
+      - Handouts-Admin
+  /api/v1/handouts/{userid}/{date}/{id}:
+    get:
+      description: Time is sent as 2006-01-02T15:04:05.999Z and id is sent as int
+      parameters:
+      - description: Gets Sent like 2006-01-02T15:04:05.999Z
+        in: path
+        name: Date
+        required: true
+        type: string
+      - description: HandoutId
+        in: path
+        name: HandoutId
+        required: true
+        type: integer
+      - description: UserId
+        in: path
+        name: UserId
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetUserHandoutsPaginatedRow'
+            type: array
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets All Handouts for a specific user. It will override the sent userid
+        if the request is not made by an admin
+      tags:
+      - Handouts
+  /api/v1/handouts/admin/{adminid}:
+    get:
+      parameters:
+      - description: AdminID
+        in: path
+        name: adminid
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetFirstAdminHandoutsRow'
+            type: array
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets First Handouts for a specific Admin.
+      tags:
+      - Handouts-Admin
+  /api/v1/handouts/admin/{adminid}/{date}/{id}/:
+    get:
+      description: Time is sent as 2006-01-02T15:04:05.999Z and id is sent as int
+      parameters:
+      - description: 'Gets Sent like 2006-01-02T15:04:05.999Z '
+        in: path
+        name: date
+        required: true
+        type: string
+      - description: HandoutId
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: AdminID
+        in: path
+        name: adminid
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetAdminHandoutsPaginatedRow'
+            type: array
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets All Handouts made by a specific Admin with Pagination Support.
+      tags:
+      - Handouts-Admin
+  /api/v1/handouts/all/:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetFirstHandoutsRow'
+            type: array
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets All Handouts
+      tags:
+      - Handouts-Admin
+  /api/v1/handouts/all/{date}/{id}:
+    get:
+      description: Time is sent like 2006-01-02T15:04:05.999Z and id is sent as int
+      parameters:
+      - description: 'Gets Sent like 2006-01-02T15:04:05.999Z '
+        in: path
+        name: Date
+        required: true
+        type: string
+      - description: HandoutId
+        in: path
+        name: HandoutId
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetHandoutsPaginatedRow'
+            type: array
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets All Handouts with Pagination. It only searches for items with
+        date and pk lower than those in the url
+      tags:
+      - Handouts-Admin
+  /api/v1/handouts/cleanups/:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetFirstExpirationCleanoutsRow'
+            type: array
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets Firsts Handouts that were marked as expiration cleanups.
+      tags:
+      - Handouts-Admin
+  /api/v1/handouts/cleanups/{created_at}/{handoutid}:
+    get:
+      description: Time is sent as 2006-01-02T15:04:05.999Z and id is sent as int
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetExpirationCleanoutsPaginatedRow'
+            type: array
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets All Handouts that were marked as expiration cleanups with Pagination
+        support.
+      tags:
+      - Handouts-Admin
+  /api/v1/handouts/order/{orderid}:
+    get:
+      parameters:
+      - description: OrderID
+        in: path
+        name: orderid
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetHandoutsByOrderRow'
+            type: array
+        "401":
+          description: Unauthorized
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets all Handouts that reference a specific Order. CHnages Behaviour
+        based on role
+      tags:
+      - Handouts
+  /api/v1/handouts/summary/{orderid}:
+    get:
+      parameters:
+      - description: OrderID
+        in: path
+        name: orderid
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.HandoutSummaryForOrderRow'
+            type: array
+        "401":
+          description: Unauthorized
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets the Summary for a specific Order. CHnages Behaviour based on role
+      tags:
+      - Handouts
+  /api/v1/item/{id}:
+    get:
+      parameters:
+      - description: Item ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/sqlcmodels.GetItemByIDRow'
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Retrieves item based on given ID
+      tags:
+      - Items
+  /api/v1/item/{itemid}:
+    delete:
+      parameters:
+      - description: itemid
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Let's Admin Delete an Item
+      tags:
+      - ItemsAdmin
+  /api/v1/item/amount/:
+    put:
+      parameters:
+      - description: Params for Amount Change by Admin
+        in: body
+        name: AddItem
+        required: true
+        schema:
+          $ref: '#/definitions/sqlcmodels.UpdateAmountParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Updates the Amount of an Item
+      tags:
+      - ItemsAdmin
+  /api/v1/item/availability/:
+    put:
+      parameters:
+      - description: Params for availability Update
+        in: body
+        name: AddItem
+        required: true
+        schema:
+          $ref: '#/definitions/sqlcmodels.UpdateAvailableStatusParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Updates the availability of an Item
+      tags:
+      - ItemsAdmin
+  /api/v1/item/softdelete/:
+    put:
+      parameters:
+      - description: Params for SoftDelete
+        in: body
+        name: AddItem
+        required: true
+        schema:
+          $ref: '#/definitions/docs.SoftDeleteItem'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Soft Deletes an item
+      tags:
+      - ItemsAdmin
+  /api/v1/item/undosoftdelete/:
+    put:
+      parameters:
+      - description: Params for SoftDelete undo
+        in: body
+        name: AddItem
+        required: true
+        schema:
+          $ref: '#/definitions/sqlcmodels.UndoSoftDeleteItemParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Undoes an Item soft delete
+      tags:
+      - ItemsAdmin
+  /api/v1/item/wantedamount/:
+    put:
+      parameters:
+      - description: Params for Wanted Amount Change by Admin
+        in: body
+        name: AddItem
+        required: true
+        schema:
+          $ref: '#/definitions/sqlcmodels.UpdateWantedAmountParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Updates the Amount that is wanted in stock at all times
+      tags:
+      - ItemsAdmin
+  /api/v1/items/:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetItemsRow'
+            type: array
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Retrieves all Items
+      tags:
+      - Items
+    post:
+      parameters:
+      - description: Params for Item Creation
+        in: body
+        name: AddItem
+        required: true
+        schema:
+          $ref: '#/definitions/sqlcmodels.CreateItemParams'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: integer
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Creates a new item and sets it to available for ordering depending
+        on input
+      tags:
+      - ItemsAdmin
+    put:
+      parameters:
+      - description: Params for Item Update
+        in: body
+        name: AddItem
+        required: true
+        schema:
+          $ref: '#/definitions/sqlcmodels.UpdateItemParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Updates an Item
+      tags:
+      - ItemsAdmin
+  /api/v1/items/deleted/:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetDeletedItemsRow'
+            type: array
+        "500":
+          description: Internal Server Error
+      summary: Retrieves all soft deleted Items
+      tags:
+      - ItemsAdmin
+  /api/v1/items/inventoryprintout/:
+    get:
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal Server Error
+      summary: Generates and returns the inventory printout
+      tags:
+      - ItemsAdmin
+  /api/v1/mail/all/:
+    get:
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal Server Error
+      summary: Returns all mails
+      tags:
+      - MailsAdmin
+  /api/v1/mail/attachment/{emailid}:
+    get:
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal Server Error
+      summary: Returns pdf mail attachment
+      tags:
+      - MailsAdmin
+  /api/v1/profile:
+    get:
+      consumes:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth_v1.profileResponse'
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      summary: Returns the authenticated user's profile
+      tags:
+      - auth
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Profile Params
+        in: body
+        name: profile
+        required: true
+        schema:
+          $ref: '#/definitions/auth_v1.createProfileRequest'
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+        "500":
+          description: Internal Server Error
+      summary: Lets a User create their Profile and connects it to their OIDC identity
+      tags:
+      - auth
+  /api/v1/purchase/{id}:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetAllUserOrdersRow'
+            type: array
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets All Purchases for a specific user. It will override the sent userid
+        if the request is not made by an admin
+      tags:
+      - Purchase
+  /api/v1/purchase/{orderid}/item/{itemid}:
+    delete:
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Deletes a purchased item from an order
+      tags:
+      - Purchase-Admin
+  /api/v1/purchase/{orderid}/item/{itemid}/{amount}:
+    put:
+      parameters:
+      - description: Id of item to be deleted
+        in: path
+        name: itemid
+        required: true
+        type: integer
+      - description: Amount to be deleted
+        in: path
+        name: amount
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+        "403":
+          description: Forbidden
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Let's a User update the purchased amount
+      tags:
+      - Purchase
+  /api/v1/purchase/{orderid}/items/add:
+    put:
+      parameters:
+      - description: Params for adding item to order
+        in: body
+        name: AddItemsToOrder
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/sqlcmodels.AddPurchasedItemToOrderParams'
+          type: array
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Appends items to an existing order
+      tags:
+      - Purchase-Admin
+  /api/v1/purchase/{orderid}/usage:
+    get:
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Get the usage title of an order
+      tags:
+      - Purchase-Admin
+    put:
+      parameters:
+      - description: Params for Usage Update
+        in: body
+        name: UpdateOrderUsage
+        required: true
+        schema:
+          $ref: '#/definitions/sqlcmodels.UpdateOrderUsageParams'
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Update usage title of an order
+      tags:
+      - Purchase-Admin
+  /api/v1/purchase/bill/{orderid}:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: orderid
+        in: path
+        name: orderid
+        required: true
+        type: integer
+      - description: Invoice recipient
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/pdfgenerator.BillingCustomer'
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Returns the Billing Slip PDF.
+      tags:
+      - Purchase-Admin
+  /api/v1/purchase/bill/mail/{orderid}:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: orderid
+        in: path
+        name: orderid
+        required: true
+        type: integer
+      - description: Invoice recipient
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/purchase_v1.MailBillingRequest'
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Mails the Billing Slip PDF.
+      tags:
+      - Purchase-Admin
+  /api/v1/purchase/close/{orderid}:
+    get:
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Closes an Order
+      tags:
+      - Purchase-Admin
+  /api/v1/purchase/item/price/:
+    put:
+      parameters:
+      - description: Params for Price Update
+        in: body
+        name: UpdateHandoutItemsPrice
+        required: true
+        schema:
+          $ref: '#/definitions/sqlcmodels.UpdateHandoutItemPriceParams'
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Updates the Price for a Handedoutitem across all handouts by the order.
+        It knows the order from the gived handoutid. It will return an error if the
+        order has been closed to prevent altering the order after the bill has been
+        created.
+      tags:
+      - Handouts
+  /api/v1/purchase/items/{id}/:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetUserOrdersByClosedRow'
+            type: array
+        "403":
+          description: Forbidden
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets All purchased Items for an Order. It will override the sent orerid
+        if the request is not made by an admin and the order does not belong to a
+        user
+      tags:
+      - Purchase
+  /api/v1/purchase/open/{orderid}:
+    get:
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Opens an Order
+      tags:
+      - Purchase-Admin
+  /api/v1/purchase/picklist/{orderid}:
+    get:
+      parameters:
+      - description: orderid
+        in: path
+        name: orderid
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Returns the pick-list ("Sammelliste") PDF for an order.
+      tags:
+      - Purchase-Admin
+  /api/v1/purchases/:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetOrdersRow'
+            type: array
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets All Purchases
+      tags:
+      - Purchase-Admin
+    post:
+      parameters:
+      - description: Params for Purchase Creation
+        in: body
+        name: CreatePurchase
+        required: true
+        schema:
+          $ref: '#/definitions/purchaseservice_v1.Data'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: integer
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Creates a new purchase
+      tags:
+      - Purchase
+  /api/v1/purchases/user/{id}/{closed}:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/sqlcmodels.GetUserOrdersByClosedRow'
+            type: array
+        "401":
+          description: Unauthorized
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Gets All Purchases for a User filtering for closed or not closed. It
+        will override the sent userid if the request is not made by an admin
+      tags:
+      - Purchase
+  /api/v1/user/{id}:
+    get:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/sqlcmodels.GetProfileByIDRow'
+      summary: Retrieves user based on given ID, if user is not admin they can only
+        get their own info
+      tags:
+      - users
+  /api/v1/user/me:
+    delete:
+      description: DSGVO Art. 17. Name/telephone become "Gelöschter Nutzer", the organisation
+        and order history are kept, the OIDC login is unlinked and the session cookie
+        is cleared. 409 "last_admin" if the user is the last unblocked admin.
+      responses:
+        "200":
+          description: OK
+        "409":
+          description: Conflict
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Lets the logged in user delete (anonymize) their own account
+      tags:
+      - users
+  /api/v1/user/updateinfo/:
+    put:
+      parameters:
+      - description: Params for Info Change
+        in: body
+        name: UpdateProfileInfos
+        required: true
+        schema:
+          $ref: '#/definitions/userservice_v1.UpdateProfileStruct'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+        "403":
+          description: Forbidden
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Let's User update general infos
+      tags:
+      - users
+  /api/v1/users/roles/admin:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/docs.Roles'
+            type: array
+        "401":
+          description: Unauthorized
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Returns the admin roles
+      tags:
+      - User
+  /api/v1/users/roles/all/:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/docs.Roles'
+            type: array
+        "401":
+          description: Unauthorized
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Admin Accounts can retrieve all possible assignable roles
+      tags:
+      - User
+  /api/v1/users/roles/clothes:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/docs.Roles'
+            type: array
+        "401":
+          description: Unauthorized
+        "500":
+          description: Internal Server Error
+      security:
+      - AuthCookie with token: []
+      summary: Returns the clothesMaster roles
+      tags:
+      - User
+swagger: "2.0"

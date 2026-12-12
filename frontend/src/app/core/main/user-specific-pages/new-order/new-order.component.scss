@@ -1,0 +1,36 @@
+.mengeFeld{
+    width: 40px;
+}
+
+.table{
+    width: 100%;
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+.fixActionRow {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  max-height: 65vh;
+  overflow: scroll;
+}
+
+.tableSearch {
+    display: flex;
+    align-items: center;
+}
+
+.mainheader{
+    align-items: center;
+    display: flex;
+}
+
+
+@media only screen and (max-width: 460px) {
+    .tableSearch {
+        display: block;
+    }
+  }

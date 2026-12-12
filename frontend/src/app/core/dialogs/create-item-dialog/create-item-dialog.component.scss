@@ -1,0 +1,75 @@
+.example-form {
+    min-width: 500px;
+    width: 100%;
+  }
+  
+  @media only screen and (max-width: 700px) {
+    .example-form {
+      min-width: 150px;
+      width: 100%;
+    }
+
+    }
+
+  .example-full-width {
+    width: 100%;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+.input{
+  padding: 10px;
+}
+
+.keyword{ 
+  width: fit-content;
+  background: grey;
+  color: white;
+  padding: 5px;
+  margin: 10px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .btn{
+    cursor: pointer;
+  }
+}
+
+.additionalsearchDiv{
+  border: 0.5px solid;
+  border-color: #2323;
+  border-radius: 5px;
+  label {
+    position: relative;
+    top: -1.4ex;
+    z-index: 1;
+    left: 0.3em;
+    background-color: white;
+    padding: 0 5px;
+    color: grey;
+  }
+}
+
+.existingKeywords{
+  display: flex;
+  // justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.newkeyword{
+  display: flex;
+  margin: 10px;
+  input{
+    margin-left: 10px;
+  }
+}
+
+/* hide the hover/focus tint on buttons (MDC replacement for .mat-button-focus-overlay) */
+.mat-mdc-button-persistent-ripple {
+  display: none;
+}

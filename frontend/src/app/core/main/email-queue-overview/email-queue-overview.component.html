@@ -1,0 +1,17 @@
+<malis-table
+  title="Email Versand Liste"
+  [columns]="tableColumns"
+  [rowsList]="mails"
+  [filterable]="true"
+  [pageSizeOptions]="[10, 20, 50]"
+  emptyText="Keine Mails in der Warteschlange"
+  viewId="email-queue"
+  [cardIcon]="cardIcon">
+  <ng-template malisCell="has_attachment" let-element let-value="value">
+    @if (value) {
+    <mat-icon (click)="downloadAttachment(element.emailid)" class="malis-click"
+      >download</mat-icon
+    >
+    }
+  </ng-template>
+</malis-table>

@@ -1,0 +1,35 @@
+// Account-type column: a small badge marks new OIDC accounts; a link icon
+// marks an OIDC account that has been merged with an old (pre-OIDC) profile.
+// No flex on the cell itself — that overrides Material's native vertical
+// centering and breaks the row. Inline + vertical-align keeps it in flow.
+.accountCell {
+    white-space: nowrap;
+}
+
+.oidcBadge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    color: #ffffff;
+    background: #1976d2;
+    vertical-align: middle;
+}
+
+.legacyLabel {
+    display: inline-block;
+    font-size: 11px;
+    color: rgba(0, 0, 0, 0.42);
+    vertical-align: middle;
+}
+
+.linkIcon {
+    vertical-align: middle;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    color: #388e3c;
+}

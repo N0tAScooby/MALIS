@@ -1,0 +1,52 @@
+<h2>Ausbuchung abschließen</h2>
+
+<!-- <p>{{this.data.item.wantedamount}}</p> -->
+<table>
+  <tr>
+    <td>gezählte Anzahl:</td>
+    <td>{{ this.data.item.wantedamount }}</td>
+  </tr>
+
+  <tr>
+    <td>vorgesehener Bestand:</td>
+    <td>{{ this.data.item.amount }}</td>
+  </tr>
+
+  @if (this.data.item.amount - this.data.item.wantedamount == 0) {
+  <tr class="green">
+    <td>Differenz:</td>
+    <td>{{ this.data.item.amount - this.data.item.wantedamount }}</td>
+  </tr>
+  } @if ((this.data.item.amount - this.data.item.wantedamount < 5) &&
+  this.data.item.amount - this.data.item.wantedamount != 0) {
+  <tr class="orange">
+    <td>Differenz:</td>
+    <td>{{ this.data.item.amount - this.data.item.wantedamount }}</td>
+  </tr>
+  } @if (this.data.item.amount - this.data.item.wantedamount > 5) {
+  <tr class="red">
+    <td>Differenz:</td>
+    <td>{{ this.data.item.amount - this.data.item.wantedamount }}</td>
+  </tr>
+  }
+</table>
+
+<div style="margin-left: 18px; margin-top: 15px">
+  @if (this.data.item.amount - this.data.item.wantedamount > 5) {
+  <p style="color: red">Achtung! Der Bestand weicht um mehr als 5 ab!</p>
+  }
+  <button
+    style="margin-right: 5px"
+    color="primary"
+    (click)="closeDialog()"
+    mat-button>
+    Abbrechen
+  </button>
+
+  <button
+    color="primary"
+    (click)="correctAmount(this.data.item.wantedamount)"
+    mat-raised-button>
+    Neuen Bestand auf {{ this.data.item.wantedamount }} korrigieren
+  </button>
+</div>

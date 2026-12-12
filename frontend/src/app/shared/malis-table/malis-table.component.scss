@@ -1,0 +1,104 @@
+:host { display: block; }
+
+.malis-table {
+  background: #fff;
+  border: 1px solid #e2dede;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 16px;
+}
+
+.malis-table__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 8px;
+  border-bottom: 1px solid #ece8e8;
+  flex-wrap: wrap;
+}
+
+.malis-table__title {
+  font-family: 'Roboto Condensed', Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.malis-table__spacer { flex: 1 1 auto; }
+
+.malis-table__viewtoggle { display: inline-flex; }
+.malis-table__viewbtn--on { color: var(--malis-primary) !important; background: var(--malis-primary-tint); border-radius: 8px; }
+
+.malis-table__scroll { overflow-x: auto; padding: 4px 16px 0; }
+.malis-table mat-paginator { padding: 0 16px; }
+
+table[mat-table] {
+  min-width: 100%;
+  width: 100%;
+}
+
+.malis-cell--right { text-align: right; }
+.malis-cell--center { text-align: center; }
+
+.malis-table__rowicon {
+  height: 30px;
+  max-width: 60px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.malis-table__cellicon { color: rgba(0, 0, 0, 0.7); }
+.malis-click { cursor: pointer; }
+
+.malis-row--click { cursor: pointer; }
+.malis-row--click:hover { background: rgba(0, 0, 0, 0.03); }
+
+.malis-table__emptycell { padding: 0 !important; }
+
+.malis-table__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.malis-table-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #dedbdb;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.malis-table-card--click { cursor: pointer; }
+.malis-table-card--click:hover { background: #f9f9f9; }
+
+.malis-table-card__icon {
+  width: 34px; height: 34px; border-radius: 6px;
+  background: #f4f4f4;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+.malis-table-card__icon img { max-width: 26px; max-height: 26px; }
+.malis-table-card__icon mat-icon { color: #555; }
+
+.malis-table-card__rows {
+  flex: 1; min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(90px, auto) 1fr;
+  gap: 2px 10px;
+  font-size: 12.5px;
+}
+.malis-table-card__k { color: rgba(0, 0, 0, 0.55); }
+.malis-table-card__v { min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.malis-table-card__aside {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex: none;
+}
+.malis-table-card__chevron { color: rgba(0, 0, 0, 0.4); }

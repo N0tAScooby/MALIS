@@ -1,0 +1,57 @@
+<mat-toolbar color="primary" style="color: white" class="example-toolbar">
+  <button
+    mat-icon-button
+    class="navToggle"
+    [attr.aria-label]="isExpanded ? 'Menü einklappen' : 'Menü ausklappen'"
+    (click)="toggleNav()">
+    <mat-icon>{{ isExpanded && !isMobile ? 'menu_open' : 'menu' }}</mat-icon>
+  </button>
+  <img
+    class="brandlogo correctcursor"
+    alt="Logo"
+    (click)="navigateOrders()"
+    src="branding/logo-light.png" />
+  <span class="example-spacer"></span>
+  <h1 class="app-name">{{ branding.config.name }}</h1>
+  <h1 class="app-name-mobile">{{ branding.config.shortName }}</h1>
+  <span class="example-spacer"></span>
+</mat-toolbar>
+<mat-sidenav-container class="example-container" autosize>
+  <mat-sidenav
+    #sidenav
+    class="example-sidenav"
+    mode="side"
+    [opened]="!isMobile || isExpanded">
+    <mat-nav-list>
+      @for (item of visibleNavItems(); track item.label) {
+        <mat-list-item
+          (click)="this.navigate(item.route)"
+          class="parent"
+          [class.parent--active]="isActive(item.route)"
+          [attr.title]="isExpanded ? null : item.label">
+          <div class="navRow">
+            <mat-icon class="material-icons-outlined">{{ item.icon }}</mat-icon>
+            @if (isExpanded) {
+            <span class="navRow__label">{{ item.label }}</span>
+            }
+          </div>
+        </mat-list-item>
+      }
+
+      <mat-list-item (click)="this.logout()" class="parent logoutbutton">
+        <div class="navRow">
+          <mat-icon class="material-icons-outlined">logout</mat-icon>
+          @if (isExpanded) {
+          <span class="navRow__label">Ausloggen</span>
+          }
+        </div>
+      </mat-list-item>
+    </mat-nav-list>
+    <mat-nav-list> </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- <div class="example-sidenav-content">
+              Main content that resizes properly
+            </div> -->
+  <router-outlet></router-outlet>
+</mat-sidenav-container>

@@ -1,0 +1,17 @@
+.mengeFeld{
+    width: 40px;
+}
+
+.table{
+    width: 100%;
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+.fixActionRow {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}

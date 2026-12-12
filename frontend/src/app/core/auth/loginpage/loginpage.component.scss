@@ -1,0 +1,119 @@
+.header{
+    text-align: center;
+    padding-top: 4%;
+    padding-inline: 20px;
+    word-break: break-word;
+    height: 25%;
+    line-height: 40px;
+    p{
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .nltext{
+      margin-top: 10px;
+    }
+  }
+
+// new
+
+.left {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.right {
+  width: 50%;
+  background-color: var(--malis-primary);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mainDiv{
+  height: 100%;
+  display: flex;
+}
+
+.rightCenter{
+  // padding: 30px;
+  padding: 4rem;
+  color: #c8c8c8;
+}
+
+.leftCenter{
+  padding: 4rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+.malisimg{
+  height: 100px;
+}
+
+.emblemTop{
+  position: absolute;
+  top: 15px;
+  left: calc(50% + 15px);
+  height: 150px;
+}
+
+.emblemBottom{
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  height: 150px;
+}
+
+.heading{
+  font-size: 45px;
+  line-height: 45px;
+  color: white;
+}
+
+.brandlogo{
+  width: 15rem !important;
+}
+
+.anmeldung{
+  color: black;
+  margin-top: 32px;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.registration{
+  font-weight: 500;
+  margin-top: 1rem; 
+  color: black;
+}
+
+.correctcursor{
+  cursor: pointer;
+}
+
+
+@media only screen and (max-width: 900px) {
+  .left{
+    width: 100%;
+  }
+  .right{
+    display: none;
+  }
+  .leftCenter{
+    margin-left: 5rem !important;
+    margin-right: 5rem !important;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .leftCenter{
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+  }
+}
+
+
+

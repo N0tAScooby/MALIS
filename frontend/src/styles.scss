@@ -1,0 +1,30 @@
+/* You can add global styles to this file, and also import other style files */
+@use './app/directives/mat-table-responsive.directive';
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* hide the hover/focus tint on buttons (MDC replacement for .mat-button-focus-overlay) */
+.mat-mdc-button-persistent-ripple {
+  display: none;
+}
+
+/* Globale Kompakt-Höhe für einzeilige mat-Formfelder: Material codiert 56px
+   hart und schreibt es in eigenem Kapselungs-Scope — daher !important.
+   Mehrzeilige Textareas bleiben unberührt (:has-Ausschluss). */
+.mdc-text-field--filled:not(:has(textarea)),
+.mdc-text-field--outlined:not(:has(textarea)) { height: 40px !important; }
+input.mdc-text-field__input { height: 26px !important; margin-top: 0 !important; font-size: 13px !important; }
+/* Innenabstand passend zur 40px-Höhe, sonst sitzt der Text unten in der Box
+   (Material polstert für 56px). Outline-Labels schweben auf dem Rahmen,
+   brauchen also keinen Platz im Feld. */
+.mat-mdc-form-field-infix:not(:has(textarea)) {
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+  min-height: 40px !important;
+}
+/* Leere Felder: Label vertikal mittig im 40px-Feld (Material rechnet mit 56px) */
+.mat-mdc-text-field-wrapper:not(:has(textarea))
+  .mdc-floating-label:not(.mdc-floating-label--float-above) {
+  top: 20px !important;
+}

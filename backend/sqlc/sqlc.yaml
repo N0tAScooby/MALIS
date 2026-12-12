@@ -1,0 +1,68 @@
+version: "2"
+sql:
+- schema: "schema/"
+  queries: "queries/"
+  engine: "postgresql"
+  gen:
+    go: 
+      emit_interface: false
+      package: "sqlcmodels"
+      out: "postgresql"
+      emit_json_tags: true
+      overrides:
+        - db_type: pg_catalog.varchar
+          go_type:
+            import: "gopkg.in/guregu/null.v4"
+            package: "null"
+            type: "String"
+          engine: "postgresql"
+          nullable: true
+        - db_type: text
+          go_type:
+            import: "gopkg.in/guregu/null.v4"
+            package: "null"
+            type: "String"
+          engine: "postgresql"
+          nullable: true
+        - db_type: pg_catalog.float4
+          go_type:
+            import: "gopkg.in/guregu/null.v4"
+            package: "null"
+            type: "Float"
+          engine: "postgresql"
+          nullable: true
+        - db_type: pg_catalog.int4
+          go_type:
+            import: "gopkg.in/guregu/null.v4"
+            package: "null"
+            type: "Int"
+          engine: "postgresql"
+          nullable: true
+        - db_type: pg_catalog.int8
+          go_type:
+            import: "gopkg.in/guregu/null.v4"
+            package: "null"
+            type: "Int"
+          engine: "postgresql"
+          nullable: true
+        - db_type: pg_catalog.timestamp
+          nullable: true
+          engine: "postgresql"
+          go_type:
+            import: "gopkg.in/guregu/null.v4"
+            package: "null"
+            type: "Time"
+        - db_type: pg_catalog.bool
+          nullable: true
+          engine: "postgresql"
+          go_type:
+            import: "gopkg.in/guregu/null.v4"
+            package: "null"
+            type: "Bool"
+        - db_type: pg_catalog.timestamptz
+          nullable: true
+          engine: "postgresql"
+          go_type:
+            import: "gopkg.in/guregu/null.v4"
+            package: "null"
+            type: "Time"

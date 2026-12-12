@@ -1,0 +1,64 @@
+<mat-card appearance="outlined" style="margin: 16px" class="mat-elevation-z8">
+  <h1 mat-dialog-title>Ausbuchung durchführen</h1>
+  <p>
+    Gebe hier für jeden Artikel die Anzahl ein, die du gezählt hast. Der Bestand
+    wird im Anschluss abgeglichen.
+  </p>
+  <div mat-dialog-content>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Größe</th>
+        <th>gezählte Anzahl</th>
+        <th></th>
+      </tr>
+      @for (item of workingList; track item) {
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.unitsize }}</td>
+        <td>
+          <malis-qty-stepper
+            [disabled]="item.isBooked"
+            [(ngModel)]="item.wantedamount" />
+        </td>
+        @if (!item.isBooked) {
+        <td>
+          <button
+            color="primary"
+            (click)="singleItemChanged(item)"
+            mat-raised-button>
+            Ausbuchen
+          </button>
+        </td>
+        } @if (item.isBooked) {
+        <td>
+          <button
+            color="primary"
+            (click)="removeItemFromWorkingList(item)"
+            mat-button>
+            Rückgänig
+          </button>
+        </td>
+        }
+      </tr>
+      }
+    </table>
+
+    <mat-form-field appearance="outline" style="width: 100%">
+      <mat-label>Kommentar</mat-label>
+      <input
+        type="text"
+        class="form-control"
+        matInput
+        name="value"
+        [(ngModel)]="comment" />
+    </mat-form-field>
+  </div>
+
+  <div mat-dialog-actions>
+    <button mat-button (click)="cancel()">Abbrechen</button>
+    <button color="primary" (click)="checkAllItemsSet()" mat-button>
+      Ausbuchung abschließen
+    </button>
+  </div>
+</mat-card>

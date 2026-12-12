@@ -1,0 +1,44 @@
+
+
+.loginDiv{
+  position: relative;
+  top: calc(25% - 270px);
+  width: 50%;
+  left: 25%;
+  height: fit-content;
+}
+
+.passwordInvalid{
+  color: var(--malis-primary);
+}
+  .mat-mdc-form-field {
+    width: 100%;
+    // min-width: 300px;
+  }
+
+.button {
+    display: flex;
+    justify-content: flex-end;
+    button{
+        width: -webkit-fill-available;
+    }
+}
+
+.correctcursor{
+  cursor: pointer;
+}
+
+.row{
+  width: 100%;
+  p{
+    display: inline-table;
+    width: calc(50% - 5px);
+    mat-form-field{
+      width: 100% !important;
+    }
+  }
+  .firstparagraph{
+    margin-right: 10px;
+  }
+}
+

@@ -1,0 +1,43 @@
+<div class="orderButtons">
+  <button
+    class="neworder newMedics"
+    style="color: white"
+    color="primary"
+    mat-raised-button
+    (click)="openMedicalDialog()">
+    <img class="mainIcons" alt="" src="branding/category1-light.svg" />
+    <span class="buttonText">{{ branding.config.categories[0].button }}</span>
+  </button>
+
+  <button
+    class="neworder newClothes"
+    style="color: white"
+    color="primary"
+    mat-raised-button
+    (click)="openClothesDialog()">
+    <img class="mainIcons" alt="" src="branding/category2-light.svg" />
+    <span class="buttonText">{{ branding.config.categories[1].button }}</span>
+  </button>
+</div>
+
+<malis-table
+  title="Bestellungen"
+  [columns]="tableColumns"
+  [rowsList]="allPurchases"
+  [filterable]="true"
+  [pageSizeOptions]="[25, 50, 100]"
+  [pageSize]="25"
+  emptyText="Keine Bestellungen"
+  viewId="orders"
+  (rowClick)="openOrder($event)">
+  <div tableActions class="statusSelect">
+    <span class="statusSelect__label">Bestellstatus</span>
+    <mat-select
+      [(ngModel)]="orderStatus"
+      (selectionChange)="filterOrders()">
+      <mat-option value="all">Alle</mat-option>
+      <mat-option value="open">Offene</mat-option>
+      <mat-option value="closed">Geschlossene</mat-option>
+    </mat-select>
+  </div>
+</malis-table>

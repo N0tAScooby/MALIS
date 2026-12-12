@@ -1,0 +1,33 @@
+# Dev-only OIDC provider (dex), standing in for the real one. The backend reaches
+# it as http://idp:5556/dex (OIDC_ISSUER), the browser as
+# http://localhost:5556/dex (OIDC_PUBLIC_ISSUER).
+
+issuer: http://idp:5556/dex
+
+storage:
+  type: memory
+
+web:
+  http: 0.0.0.0:5556
+
+# Allow username/password logins directly in dex (dev only).
+enablePasswordDB: true
+
+staticClients:
+  - id: malis
+    secret: malis-dev-secret
+    name: MALIS
+    redirectURIs:
+      - http://localhost:8080/auth/callback
+
+# Static dev users. Passwords are bcrypt hashes (see backend/enviroments/oidc.env
+# + OIDC_ADMIN_IDENTIFIERS). admin@malis.local is allowlisted as an admin.
+staticPasswords:
+  - email: admin@malis.local
+    hash: $2a$10$l.RZp1kvwZic4Vdfyceu0.NcSiy3gQvP8t.nPlrfgFG7.VjsOjWq6
+    username: admin
+    userID: malis-admin-1
+  - email: user@malis.local
+    hash: $2a$10$ZD0LtEV6/NZdPIFxMb5XQeVZ/AV.FY7AU5361W/g3zfbnSkMQZdyW
+    username: user
+    userID: malis-user-1

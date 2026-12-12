@@ -1,0 +1,135 @@
+@if (this.order) {
+<mat-card appearance="outlined">
+  <h2>Bestellung - Allgemeine Informationen</h2>
+  <h2>Verwendungszweck: {{ this.order.usage }}</h2>
+  <table>
+    <tr>
+      <td><mat-label>Datum: </mat-label></td>
+      <td>{{ this.order.date | date : 'short' : 'de' }}</td>
+    </tr>
+    <tr>
+      <td><mat-label>Kostenstelle: </mat-label></td>
+      @if (this.selectedBurdenAccount.kst) {
+      <td>
+        {{
+          this.selectedBurdenAccount.kst + ' ' + this.selectedBurdenAccount.name
+        }}
+      </td>
+      } @if (!this.selectedBurdenAccount.kst) {
+      <td>Nicht verfügbar</td>
+      }
+    </tr>
+    <tr>
+      <td><mat-label>Status: </mat-label></td>
+      <td>
+        @if (!this.order.isclosed) { In Bearbeitung } @if (this.order.isclosed)
+        { Bestellung abgeschlossen }
+      </td>
+    </tr>
+    <tr>
+      <td><mat-label>Kommentar: </mat-label></td>
+      <td>{{ this.order.comment }}</td>
+    </tr>
+  </table>
+</mat-card>
+}
+<mat-card appearance="outlined">
+  <h2>Bestellte Artikel (noch nicht ausgegeben):</h2>
+  @if (displayUnhandedOutItems.length > 0) {
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Größe</th>
+      <th>Bestellte Anzahl</th>
+      <!-- <th>Menge</th> -->
+    </tr>
+    @for (item of displayUnhandedOutItems; track item) {
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.unitsize }}</td>
+      <td>{{ item.amount }}</td>
+    </tr>
+    }
+  </table>
+  <!-- <button mat-button (click)="cancel()">Abbrechen</button> -->
+  <!-- <button color="primary"  *ngIf="!editing" (click)="additem()" mat-button >Anlegen</button> -->
+  <!-- <button color="primary" (click)="saveOrderStauts()" mat-button >Ausgeben</button> -->
+  } @if (displayUnhandedOutItems.length === 0) { Alle Artikel ausgegeben }
+</mat-card>
+
+<mat-card appearance="outlined">
+  <h2>Bereits ausgebuchte Artikel</h2>
+  @if (handedoutItems.length > 0) { @for (handout of this.groupedHandouts; track
+  handout) {
+  <mat-card appearance="outlined">
+    <h3>Ausgabe vom {{ handout.date | date : 'short' : 'de' }}</h3>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Größe</th>
+        <th>Menge</th>
+        <th>Preis in €</th>
+      </tr>
+      @for (item of handout.items; track item) {
+      <tr>
+        <td>{{ item.item }}</td>
+        <td>{{ item.unitsize }}</td>
+        <td>
+          <mat-label
+            >{{ item.handedoutamount }} / {{ item.orderedamount }}</mat-label
+          >
+        </td>
+        <td>
+          @if (isAdmin) {
+          <mat-form-field appearance="outline">
+            <input
+              type="number"
+              pattern="^\d+(?:\.\d{1,2})?$"
+              class="form-control"
+              matInput
+              name="value"
+              [(ngModel)]="item.priceperunit" />
+          </mat-form-field>
+          } @if (!isAdmin) {
+          <mat-label>
+            {{ item.priceperunit }}
+          </mat-label>
+          }
+        </td>
+      </tr>
+      }
+    </table>
+  </mat-card>
+  } } @if (handedoutItems.length === 0) { Noch keine Artikel ausgegeben }
+</mat-card>
+
+<mat-card appearance="outlined">
+  <h2>Rechnung</h2>
+  @if (!this.order.isclosed) {
+  <p>
+    Die Bestellung ist noch nicht abgeschlossen. Wenn die Bestellung
+    abgeschlossen ist, kann sie hier heruntergeladen werden.
+  </p>
+  } @if (this.order.isclosed) {
+  <p>
+    Die Bestellung ist abgeschlossen. Die Rechnung kann jetzt heruntergeladen
+    werden.
+  </p>
+  }
+  <button
+    [disabled]="!this.order.isclosed"
+    style="margin-left: 20px"
+    (click)="
+      this.createBillingPDF(
+        this.order.orderid,
+        this.customer_firstname,
+        this.customer_lastname,
+        this.customer_organisation
+      )
+    "
+    mat-raised-button
+    color="primary"
+    mat-button>
+    <mat-icon>download</mat-icon> Rechnung herunterladen
+  </button>
+</mat-card>

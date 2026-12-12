@@ -1,0 +1,23 @@
+<malis-table
+  title="Kostenstellen"
+  [columns]="tableColumns"
+  [rowsList]="allAccounts"
+  [filterable]="true"
+  [pageSizeOptions]="[10, 20, 50]"
+  emptyText="Keine Kostenstellen angelegt"
+  viewId="burden-accounts"
+  (cellAction)="onCellAction($event)">
+  <malis-action-bar
+    tableActions
+    (action)="onCellAction({ action: $event })"
+    align="right"
+    [actions]="[
+      {
+        action: 'create',
+        label: 'Neuen Eintrag erstellen',
+        icon: 'add',
+        mobileIconOnly: true
+      }
+    ]">
+  </malis-action-bar>
+</malis-table>

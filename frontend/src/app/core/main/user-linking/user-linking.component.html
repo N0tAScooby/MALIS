@@ -1,0 +1,97 @@
+<mat-card appearance="outlined" class="mainCard">
+  <mat-card-title>Neue OIDC-Benutzer (ohne Verknüpfung)</mat-card-title>
+  <mat-table [dataSource]="newUsers" class="linking-table">
+    <ng-container matColumnDef="select">
+      <mat-header-cell *matHeaderCellDef></mat-header-cell>
+      <mat-cell *matCellDef="let user">
+        @if (selectedNew?.oidc_subject === user.oidc_subject) {
+        <mat-icon>check_box</mat-icon>
+        } @if (selectedNew?.oidc_subject !== user.oidc_subject) {
+        <mat-icon>check_box_outline_blank</mat-icon>
+        }
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+      <mat-cell *matCellDef="let user"
+        >{{ user.firstname }} {{ user.lastname }}</mat-cell
+      >
+    </ng-container>
+
+    <ng-container matColumnDef="organisation">
+      <mat-header-cell *matHeaderCellDef>Organisation</mat-header-cell>
+      <mat-cell *matCellDef="let user">{{ user.organisation }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <mat-header-cell *matHeaderCellDef>E-mail</mat-header-cell>
+      <mat-cell *matCellDef="let user">{{
+        user.email ? user.email : '-'
+      }}</mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="newColumns"></mat-header-row>
+    <mat-row
+      *matRowDef="let user; columns: newColumns"
+      class="correctcursor"
+      (click)="selectNew(user)"></mat-row>
+  </mat-table>
+</mat-card>
+
+<mat-card appearance="outlined" class="mainCard">
+  <mat-card-title>Alte Benutzer (vor OIDC, ohne Verknüpfung)</mat-card-title>
+  <mat-table [dataSource]="oldUsers" class="linking-table">
+    <ng-container matColumnDef="select">
+      <mat-header-cell *matHeaderCellDef></mat-header-cell>
+      <mat-cell *matCellDef="let user">
+        @if (selectedOld?.profileid === user.profileid) {
+        <mat-icon>check_box</mat-icon>
+        } @if (selectedOld?.profileid !== user.profileid) {
+        <mat-icon>check_box_outline_blank</mat-icon>
+        }
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+      <mat-cell *matCellDef="let user"
+        >{{ user.firstname }} {{ user.lastname }}</mat-cell
+      >
+    </ng-container>
+
+    <ng-container matColumnDef="organisation">
+      <mat-header-cell *matHeaderCellDef>Organisation</mat-header-cell>
+      <mat-cell *matCellDef="let user">{{ user.organisation }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <mat-header-cell *matHeaderCellDef>E-mail</mat-header-cell>
+      <mat-cell *matCellDef="let user">{{
+        user.email ? user.email : '-'
+      }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="role">
+      <mat-header-cell *matHeaderCellDef>Rolle</mat-header-cell>
+      <mat-cell *matCellDef="let user">{{ user.role }}</mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="oldColumns"></mat-header-row>
+    <mat-row
+      *matRowDef="let user; columns: oldColumns"
+      class="correctcursor"
+      (click)="selectOld(user)"></mat-row>
+  </mat-table>
+</mat-card>
+
+<div class="button">
+  <button
+    type="button"
+    mat-raised-button
+    color="primary"
+    [disabled]="!canLink()"
+    (click)="link()">
+    Verknüpfen
+  </button>
+</div>

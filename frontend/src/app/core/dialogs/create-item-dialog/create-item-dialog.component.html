@@ -1,0 +1,137 @@
+@if (!editing) {
+<h1 mat-dialog-title>Neues Element hinzufügen</h1>
+} @if (editing) {
+<h1 mat-dialog-title>Element bearbeiten</h1>
+}
+
+<div mat-dialog-content>
+  <form class="example-form">
+    <div class="input">
+      <mat-form-field appearance="outline">
+        <mat-label>Artikel Nr.</mat-label>
+        <input
+          matInput
+          [(ngModel)]="item.manufacturer_id"
+          name="manufacturerId"
+          [value]="item.manufacturer_id" />
+      </mat-form-field>
+    </div>
+    <div class="input">
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input
+          matInput
+          [(ngModel)]="item.name"
+          name="name"
+          [value]="item.name" />
+      </mat-form-field>
+    </div>
+    <div class="input">
+      <mat-form-field appearance="outline">
+        <mat-label>Lieferant</mat-label>
+        <input
+          matInput
+          [(ngModel)]="item.deliverer"
+          name="deliverer"
+          [value]="item.deliverer" />
+      </mat-form-field>
+    </div>
+
+    <div class="input">
+      <mat-form-field appearance="outline">
+        <mat-label>Größe</mat-label>
+        <input
+          name="size"
+          matInput
+          [(ngModel)]="item.unitsize"
+          [value]="item.unitsize" />
+      </mat-form-field>
+    </div>
+
+    <div class="input">
+      <mat-form-field appearance="outline">
+        <mat-label>Anzahl</mat-label>
+        <input
+          matInput
+          [(ngModel)]="item.amount"
+          name="amount"
+          type="number"
+          class="form-control"
+          step="1"
+          min="0"
+          oninput="validity.valid||(value='');" />
+      </mat-form-field>
+    </div>
+
+    <div class="input">
+      <mat-form-field appearance="outline">
+        <mat-label>Gewünschter Mindestbestand</mat-label>
+        <input
+          matInput
+          [(ngModel)]="item.wantedamount"
+          name="wantedamount"
+          type="number"
+          class="form-control"
+          step="1"
+          min="0"
+          oninput="validity.valid||(value='');"
+          [value]="item.wantedamount" />
+      </mat-form-field>
+    </div>
+
+    <div class="input">
+      <!-- {{item.keywords}}
+      <mat-label>Alternative Suchwörter</mat-label> -->
+      <div class="additionalsearchDiv" appearance="outline">
+        <label for="first">Alternative Suchwörter</label>
+        <!-- <mat-label>Alternative Suchwörter</mat-label> -->
+        <!-- <button>asydf</button> -->
+        <div class="existingKeywords">
+          @if (this.item.keyowrdsArray?.length == 0) {
+          <p style="margin-left: 13px">Noch keine Suchwörter vorhanden</p>
+          } @for (keyword of item.keyowrdsArray; track keyword) {
+          <div class="keyword">
+            {{ keyword }}
+            <div class="btn" (click)="removeKeyword($event, keyword)">
+              <mat-icon>delete</mat-icon>
+            </div>
+          </div>
+          }
+        </div>
+        <div class="additionalsearchDiv newkeyword">
+          <input
+            matInput
+            [(ngModel)]="newKeyword"
+            name="keywords"
+            type="string"
+            class="form-control"
+            placeholder=" Neues Suchwort"
+            oninput="validity.valid||(value='');"
+            [value]="newKeyword" />
+          <button style="margin-right: 20px" (click)="addKeyword()" mat-button>
+            Hinzufügen
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="input">
+      <mat-label>Bestellbar</mat-label>
+      <mat-slide-toggle
+        name="bestellbar"
+        [(ngModel)]="item.isavailablefororder"
+        (click)="updateAvailability(item)"></mat-slide-toggle>
+    </div>
+  </form>
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button (click)="cancel()">Abbrechen</button>
+  @if (!editing) {
+  <button color="primary" (click)="additem()" mat-raised-button>Anlegen</button>
+  } @if (editing) {
+  <button color="primary" (click)="changeItem()" mat-raised-button>
+    Änderungen speichern
+  </button>
+  }
+</div>

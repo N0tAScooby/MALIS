@@ -1,0 +1,4 @@
+/* Zeilenumbrüche (\n) in der Meldung anzeigen, z. B. für Aufzählungen. */
+.dialogMessage {
+  white-space: pre-line;
+}

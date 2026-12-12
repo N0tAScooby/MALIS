@@ -1,0 +1,107 @@
+.example-container {
+    // height: 500px;
+    height: calc(100% - 65px);
+    border: 1px solid rgba(0, 0, 0, 0.5);
+  }
+  .example-sidenav-content {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+  .example-sidenav {
+     user-select: none;
+  }
+  .full-width {
+    width: 100%;
+  }
+  .menu-button {
+    transition: 300ms ease-in-out;
+    transform: rotate(0deg);
+  }
+  .menu-button.rotated {
+    transform: rotate(180deg);
+  }
+  .submenu {
+    overflow-y: hidden;
+    transition: transform 300ms ease;
+    transform: scaleY(0);
+    transform-origin: top;
+    padding-left: 30px;
+  }
+  .submenu.expanded {
+    transform: scaleY(1);
+  }
+
+  .example-toolbar{
+    height: 65px;
+  }
+
+.brandlogo{
+  height: 56px;
+  padding: 0 14px;
+  position: absolute;
+  left: 56px;
+}
+.navToggle{
+  color: #fff;
+  z-index: 1;
+}
+
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+.logoutbutton{
+  position: absolute;
+  bottom: 0px;
+}
+
+.app-name{
+  font-size: larger;
+}
+.app-name-mobile{
+  display: none;
+}
+
+@media only screen and (max-width: 900px) {
+  .brandlogo{
+    display: none;
+  }
+  .app-name-mobile{
+    display: block;
+  }
+  .app-name{
+    display: none;
+  }
+}
+
+.correctcursor{
+  cursor: pointer;
+}
+/* aktiver Nav-Punkt — hervorgehoben wie im Design-Entwurf */
+.parent--active {
+  .navRow__label { color: var(--malis-primary); font-weight: 500; }
+  mat-icon { color: var(--malis-primary) !important; }
+  border-right: 3px solid var(--malis-primary);
+}
+
+/* Icon links, Label daneben: eine eigene Flex-Zeile, damit Icon und Label
+   vertikal mittig zueinander stehen und das Label nur den Restplatz nimmt
+   (sonst schneidet Materials nowrap-Container es auf "…" ab). */
+.navRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 4px;
+}
+.navRow mat-icon {
+  flex: none;
+}
+.navRow__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

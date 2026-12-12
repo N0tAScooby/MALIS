@@ -1,0 +1,204 @@
+<div class="malis-table">
+  <div class="malis-table__toolbar">
+    @if (title) {
+      <span class="malis-table__title">{{ title }}</span>
+    }
+    <span class="malis-table__spacer"></span>
+    <ng-content select="[tableActions]" />
+    @if (filterable) {
+      <malis-search-field
+        [placeholder]="searchPlaceholder"
+        (filter)="onFilter($event)" />
+    }
+    @if (showViewToggle) {
+      <span class="malis-table__viewtoggle" role="group" aria-label="Ansicht">
+        <button
+          mat-icon-button
+          type="button"
+          [class.malis-table__viewbtn--on]="view === 'cards'"
+          title="Karten-Ansicht"
+          (click)="toggleView('cards')">
+          <mat-icon>grid_view</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          type="button"
+          [class.malis-table__viewbtn--on]="view === 'table'"
+          title="Tabellen-Ansicht"
+          (click)="toggleView('table')">
+          <mat-icon>table_rows</mat-icon>
+        </button>
+      </span>
+    }
+  </div>
+
+  @if (view === 'table') {
+    <div class="malis-table__scroll">
+      <table mat-table [dataSource]="dataSource">
+        @for (col of columns; track col.key) {
+          <ng-container [matColumnDef]="col.key">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              [style.width]="col.width"
+              [class.malis-cell--right]="col.align === 'right'"
+              [class.malis-cell--center]="col.align === 'center'">
+              {{ col.label }}
+            </th>
+            <td
+              mat-cell
+              *matCellDef="let row"
+              [class.malis-cell--right]="col.align === 'right'"
+              [class.malis-cell--center]="col.align === 'center'"
+              (click)="col.type === 'actions' || col.type === 'stepper' || col.type === 'toggle' ? $event.stopPropagation() : null">
+              @switch (col.type ?? 'text') {
+                @case ('date') {
+                  {{ cellValue(row, col) | date: 'short' }}
+                }
+                @case ('currency') {
+                  {{ cellValue(row, col) | number: '1.2-2' }} €
+                }
+                @case ('icon') {
+                  @let v = iconFor(row, col);
+                  @if (isImgIcon(v)) {
+                    <img class="malis-table__rowicon" [src]="v" alt="" />
+                  } @else {
+                    <mat-icon class="malis-table__cellicon">{{ v }}</mat-icon>
+                  }
+                }
+                @case ('img') {
+                  <img class="malis-table__rowicon" [src]="cellValue(row, col)" alt="" />
+                }
+                @case ('badge') {
+                  <malis-status-badge [state]="badgeOf(row, col)" variant="icon" />
+                }
+                @case ('toggle') {
+                  <mat-slide-toggle
+                    [checked]="!!cellValue(row, col)"
+                    (change)="onToggle(row, col, $event.checked)" />
+                }
+                @case ('stepper') {
+                  <malis-qty-stepper
+                    [value]="cellValue(row, col)"
+                    [min]="col.min ?? 0"
+                    (change)="onStepper(row, col, $event)" />
+                }
+                @case ('actions') {
+                  @for (act of col.actions ?? []; track act.action) {
+                    <button
+                      mat-icon-button
+                      type="button"
+                      [disabled]="act.disabled"
+                      [attr.aria-label]="act.label ?? act.action"
+                      [title]="act.label ?? act.action"
+                      (click)="onCellButton(act.action, row); $event.stopPropagation()">
+                      @if (act.icon) {
+                        <mat-icon>{{ act.icon }}</mat-icon>
+                      } @else {
+                        {{ act.label }}
+                      }
+                    </button>
+                  }
+                  <ng-container *ngTemplateOutlet="cellMap.get(col.key) ?? emptyTpl; context: { $implicit: row }" />
+                }
+                @case ('template') {
+                  <ng-container *ngTemplateOutlet="cellMap.get(col.key) ?? emptyTpl; context: { $implicit: row, value: cellValue(row, col) }" />
+                }
+                @default {
+                  {{ cellValue(row, col) }}
+                }
+              }
+            </td>
+          </ng-container>
+        }
+        <tr mat-header-row *matHeaderRowDef="displayed"></tr>
+        <tr
+          mat-row
+          *matRowDef="let row; columns: displayed"
+          [class.malis-row--click]="hasRowClick"
+          (click)="onRow(row)"></tr>
+        <tr *matNoDataRow>
+          <td [attr.colspan]="displayed.length" class="malis-table__emptycell">
+            <malis-empty-state [message]="emptyText" [hint]="emptyHint" />
+          </td>
+        </tr>
+      </table>
+    </div>
+    <mat-paginator
+      [pageSizeOptions]="pageSizeOptions"
+      [pageSize]="pageSize"
+      showFirstLastButtons />
+  } @else {
+    <div class="malis-table__cards">
+      @for (row of dataSource.filteredData; track $index) {
+        <div
+          class="malis-table-card"
+          [class.malis-table-card--click]="hasRowClick"
+          (click)="onRow(row)">
+          @if (cardIconOf(row); as icon) {
+            <span class="malis-table-card__icon">
+              @if (isImgIcon(icon)) {
+                <img [src]="icon" alt="" />
+              } @else {
+                <mat-icon>{{ icon }}</mat-icon>
+              }
+            </span>
+          }
+          <div class="malis-table-card__rows">
+            @for (col of cardColumns; track col.key) {
+              <span class="malis-table-card__k">{{ col.label }}</span>
+              <span class="malis-table-card__v">
+                @switch (col.type ?? 'text') {
+                  @case ('date') {
+                    {{ cellValue(row, col) | date: 'short' }}
+                  }
+                  @case ('currency') {
+                    {{ cellValue(row, col) | number: '1.2-2' }} €
+                  }
+                  @case ('icon') {
+                    @let v = iconFor(row, col);
+                    @if (isImgIcon(v)) {
+                      <img class="malis-table__rowicon" [src]="v" alt="" />
+                    } @else {
+                      <mat-icon class="malis-table__cellicon">{{ v }}</mat-icon>
+                    }
+                  }
+                  @case ('img') {
+                    <img class="malis-table__rowicon" [src]="cellValue(row, col)" alt="" />
+                  }
+                  @case ('badge') {
+                    <malis-status-badge [state]="badgeOf(row, col)" variant="badge" />
+                  }
+                  @case ('template') {
+                    <ng-container *ngTemplateOutlet="cellMap.get(col.key) ?? emptyTpl; context: { $implicit: row, value: cellValue(row, col) }" />
+                  }
+                  @default {
+                    {{ cellValue(row, col) }}
+                  }
+                }
+              </span>
+            }
+          </div>
+          @if (actionsColumn || hasRowClick) {
+            <div class="malis-table-card__aside">
+              @if (actionsColumn) {
+                <button
+                  mat-icon-button
+                  type="button"
+                  class="malis-table-card__asidebtn"
+                  (click)="onCardAside(row); $event.stopPropagation()">
+                  <mat-icon>{{ asideIcon() }}</mat-icon>
+                </button>
+              } @else {
+                <mat-icon class="malis-table-card__chevron">chevron_right</mat-icon>
+              }
+            </div>
+          }
+        </div>
+      }
+      @if (dataSource.filteredData.length === 0) {
+        <malis-empty-state [message]="emptyText" [hint]="emptyHint" />
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,32 @@
+<malis-table
+  title="Ausbuchung"
+  [columns]="tableColumns"
+  [rowsList]="allItems"
+  [filterable]="true"
+  [pageSizeOptions]="[10, 20, 50]"
+  emptyText="Keine Ausbuchungen vorhanden"
+  viewId="expiration-cleanout"
+  [cardIcon]="cardIcon"
+  (rowClick)="showDetails($event)"
+  (cellAction)="onCellAction($event)">
+  <malis-action-bar
+    tableActions
+    (action)="onCellAction({ action: $event })"
+    align="right"
+    [actions]="[
+      {
+        action: 'create',
+        label: 'Ausbuchung durchführen',
+        icon: 'add',
+        mobileIconOnly: true
+      },
+      {
+        action: 'report',
+        label: 'Bestandsbericht',
+        icon: 'description',
+        type: 'ghost',
+        mobileIconOnly: true
+      }
+    ]">
+  </malis-action-bar>
+</malis-table>

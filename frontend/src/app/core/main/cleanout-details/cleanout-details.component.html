@@ -1,0 +1,52 @@
+@if (this.cleanoutDetails) {
+<mat-card appearance="outlined" class="mat-elevation-z8 overviewTableDiv">
+  <h2>Ausbuchung - Allgemeine Informationen</h2>
+  <div class="wrapper">
+    <div class="details">
+      <table class="mat-table cdk-table table">
+        <tr>
+          <td><mat-label>Name: </mat-label></td>
+          <td>
+            {{ this.cleanoutDetails.Handout.admin_user_firstname }},
+            {{ this.cleanoutDetails.Handout.admin_user_lastname }}
+          </td>
+        </tr>
+        <tr>
+          <td><mat-label>Datum: </mat-label></td>
+          <td>
+            {{
+              this.cleanoutDetails.Handout.handoutdate | date : 'short' : 'de'
+            }}
+          </td>
+        </tr>
+        <tr>
+          <td><mat-label>Kommentar: </mat-label></td>
+          <td>{{ this.cleanoutDetails.Handout.handout_comment }}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</mat-card>
+}
+
+<mat-card appearance="outlined" class="mat-elevation-z8 overviewTableDiv">
+  <h2>Aussortierte Artikel</h2>
+  @if (this.cleanoutDetails) {
+  <table class="mat-table cdk-table table">
+    <tr>
+      <th>Name</th>
+      <th>Größe</th>
+      <th>Hersteller</th>
+      <th>Anzahl</th>
+    </tr>
+    @for (item of this.cleanoutDetails.Items; track item) {
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.unitsize }}</td>
+      <td>{{ item.deliverer }}</td>
+      <td>{{ item.amount }}</td>
+    </tr>
+    }
+  </table>
+  }
+</mat-card>

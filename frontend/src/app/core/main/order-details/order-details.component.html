@@ -1,0 +1,332 @@
+@if (this.order) {
+<div class="orderPage">
+  <!-- Kopf: Zurück, Titel + Status, Kurzinfo, Aktionen -->
+  <div class="orderHead">
+    <div class="orderHead__titles">
+      <a routerLink="/home/orders" class="orderHead__back">
+        <mat-icon>arrow_back</mat-icon> Zurück zu Bestellungen
+      </a>
+      <h2 class="orderHead__title">
+        {{ this.order.usage || 'Bestellung' }}
+        <malis-status-badge
+          [state]="order.isclosed ? 'closed' : 'open'"
+          variant="badge"
+          [label]="order.isclosed ? 'Abgeschlossen' : 'In Bearbeitung'" />
+      </h2>
+      <p class="orderHead__sub">
+        {{ this.order.firstname }} {{ this.order.lastname }}, {{ this.order.organisation }}.
+        Bestellt am {{ this.order.date | date : 'dd.MM.yy' }} um
+        {{ this.order.date | date : 'HH:mm' }}
+        @if (this.selectedBurdenAccount.kst) {
+        auf Kostenstelle {{ this.selectedBurdenAccount.kst }} {{ this.selectedBurdenAccount.name }}.
+        } @else { ohne Kostenstelle. }
+      </p>
+    </div>
+    <div class="orderHead__actions">
+      <button mat-stroked-button class="secondaryBtn" (click)="createPickListPDF()">
+        <mat-icon>checklist</mat-icon> Sammelliste
+      </button>
+      @if (!this.editing) {
+      <button mat-stroked-button class="ghostBtn" (click)="editOrder()">
+        <mat-icon>edit</mat-icon> Bearbeiten
+      </button>
+      } @if (!order.isclosed) {
+      <button mat-stroked-button class="ghostBtn" (click)="closeOrderStatus(order.orderid)">
+        <mat-icon>lock</mat-icon> Bestellung schließen
+      </button>
+      } @else {
+      <button mat-stroked-button class="ghostBtn" (click)="openOrderStatus(order.orderid)">
+        <mat-icon>lock_open</mat-icon> Bestellung öffnen
+      </button>
+      }
+    </div>
+  </div>
+
+  @if (!this.editing) {
+  <!-- Eine Tabelle für Ausgabe und Preise -->
+  <malis-section title="Artikel">
+    <div class="articleMeta">
+      <div class="usageRow">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="usageField">
+          <mat-label>Verwendungszweck</mat-label>
+          <input
+            matInput
+            type="text"
+            [(ngModel)]="this.order.usage"
+            [readonly]="this.order.isclosed"
+            (keyup.enter)="saveUsage(this.order.usage)" />
+        </mat-form-field>
+        @if (!this.order.isclosed) {
+        <button
+          mat-icon-button
+          class="saveIcon"
+          aria-label="Verwendungszweck speichern"
+          (click)="saveUsage(this.order.usage)">
+          <mat-icon>save</mat-icon>
+        </button>
+        }
+      </div>
+      @if (this.order.comment) {
+      <p class="articleMeta__comment">
+        <span class="muted">Kommentar:</span> {{ this.order.comment }}
+      </p>
+      }
+    </div>
+
+    @if (orderDetails.length > 0) {
+    <div class="articleScroll">
+      <table class="articleTable">
+        <thead>
+          <tr>
+            <th>Artikel</th>
+            <th>Größe</th>
+            <th class="num">Bestellt</th>
+            <th class="num">Offen</th>
+            <th>Jetzt ausgeben</th>
+            <th>Preis pro Einheit</th>
+            <th class="num">Summe</th>
+            <th class="num">Im Lager</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of orderDetails; track item.itemid) {
+          <tr [class.done]="openAmount(item) === 0">
+            <td class="c-name">
+              <div class="articleName">{{ item.name }}</div>
+              <div class="muted small">
+                {{ item.manufacturer_id }}<span class="mobileOnly">, {{ item.unitsize }}</span>
+              </div>
+            </td>
+            <td class="c-size" data-label="Größe">{{ item.unitsize }}</td>
+            <td class="num c-ordered" data-label="Bestellt">{{ item.amount }}</td>
+            <td class="num c-open" data-label="Offen">{{ openAmount(item) }}</td>
+            <td class="c-issue" data-label="Jetzt ausgeben">
+              @if (openAmount(item) === 0) {
+              <span class="muted small">vollständig ausgegeben</span>
+              } @else if (this.order.isclosed) {
+              <span class="muted">–</span>
+              } @else {
+              <malis-qty-stepper
+                [(ngModel)]="item.handedAmount"
+                [max]="openAmount(item)" />
+              @if (exceedsStock(item)) {
+              <div class="checked stalePrice">mehr als im Lager ({{ item.amountinstorage }})</div>
+              } }
+            </td>
+            <td class="c-price" data-label="Preis pro Einheit">
+              @if (this.order.isclosed) {
+              <span class="tabular">
+                {{ item.price ? (item.price | number : '1.2-2') + ' €' : 'kein Preis' }}
+              </span>
+              } @else {
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="priceField">
+                <input
+                  type="number"
+                  matInput
+                  step="0.01"
+                  min="0"
+                  aria-label="Preis pro Einheit"
+                  (ngModelChange)="this.userQuestionUpdate.next($event)"
+                  [(ngModel)]="item.price" />
+                <span matTextSuffix>€</span>
+              </mat-form-field>
+              }
+              <div
+                class="checked"
+                [class.stalePrice]="!item.price_updated_at || isPriceStale(item.price_updated_at)">
+                @if (item.price_updated_at) {
+                geprüft {{ item.price_updated_at | date : 'dd.MM.yyyy' }}@if (isPriceStale(item.price_updated_at)) {, veraltet}
+                } @else { noch nie geprüft }
+              </div>
+            </td>
+            <td class="num tabular c-sum" data-label="Summe">
+              {{ item.price ? (lineTotal(item) | number : '1.2-2') + ' €' : '–' }}
+            </td>
+            <td class="num c-stock" data-label="Im Lager" [class.stalePrice]="item.amountinstorage <= 0 && openAmount(item) > 0">
+              {{ item.amountinstorage }}@if (item.amountinstorage <= 0 && openAmount(item) > 0) {, leer}
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    } @else {
+    <p class="muted">Diese Bestellung enthält keine Artikel.</p>
+    }
+
+    <div class="articleFooter">
+      <div class="articleFooter__totals">
+        @if (!this.order.isclosed && openTotal > 0) {
+        <span><span class="muted">Jetzt ausgeben: </span><strong>{{ issueTotal }} Einheiten</strong></span>
+        }
+        <span><span class="muted">Noch offen: </span><strong>{{ openTotal }} Einheiten</strong></span>
+        <span>
+          <span class="muted">Bestellwert: </span>
+          <strong>{{ orderTotal | number : '1.2-2' }} €</strong>
+          @if (hasMissingPrices) { <span class="stalePrice small"> (Preise fehlen)</span> }
+        </span>
+      </div>
+      @if (this.order.isclosed) {
+      <span class="muted small">Bestellung ist geschlossen. Ausgabe und Preise sind gesperrt.</span>
+      } @else {
+      <div class="articleFooter__actions">
+        <button mat-stroked-button class="secondaryBtn" (click)="updateAllPrices()" [disabled]="!orderDetails.length">
+          <mat-icon>euro</mat-icon> Preise speichern
+        </button>
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="saveOrderStatus()"
+          [disabled]="issueTotal === 0">
+          <mat-icon>outbox</mat-icon> Artikel ausgeben
+        </button>
+      </div>
+      }
+    </div>
+  </malis-section>
+  } @else {
+  <!-- Bearbeiten: Mengen anpassen, Artikel löschen oder hinzufügen -->
+  <malis-section title="Bestellung bearbeiten">
+    <ng-container sectionActions>
+      <button mat-stroked-button class="secondaryBtn" (click)="openDialog()">
+        <mat-icon>add</mat-icon> Artikel hinzufügen
+      </button>
+      <button mat-raised-button color="primary" (click)="endEditing()">
+        <mat-icon>check</mat-icon> Bearbeitung beenden
+      </button>
+    </ng-container>
+    <p class="muted">
+      Für Artikel, von denen noch nichts ausgegeben wurde, kannst du die Anzahl anpassen oder sie
+      löschen.
+    </p>
+    <div class="articleScroll">
+      <table class="articleTable">
+        <thead>
+          <tr>
+            <th>Artikel</th>
+            <th>Größe</th>
+            <th>Bestellte Anzahl</th>
+            <th class="num">Aktionen</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of orderDetails; track item.itemid) {
+          <tr>
+            <td class="c-name">
+              <div class="articleName">{{ item.name }}</div>
+              <div class="muted small">
+                {{ item.manufacturer_id }}<span class="mobileOnly">, {{ item.unitsize }}</span>
+              </div>
+            </td>
+            <td class="c-size" data-label="Größe">{{ item.unitsize }}</td>
+            <td class="c-issue" data-label="Bestellte Anzahl"><malis-qty-stepper [(ngModel)]="item.amount" [min]="0" /></td>
+            <td class="num c-actions">
+              <div class="rowActions">
+                <button mat-stroked-button class="secondaryBtn" (click)="changeAmount(item)">
+                  Anzahl speichern
+                </button>
+                <button mat-icon-button aria-label="Artikel löschen" (click)="deleteItem(item)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </malis-section>
+  }
+
+  <!-- Rechnung und Verlauf nebeneinander -->
+  <div class="lowerGrid">
+    <malis-section title="Rechnung">
+      <div class="invoiceGrid">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Vorname</mat-label>
+          <input matInput [(ngModel)]="this.customer_firstname" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Nachname</mat-label>
+          <input matInput [(ngModel)]="this.customer_lastname" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Organisation</mat-label>
+          <input matInput [(ngModel)]="this.customer_organisation" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>E-Mail</mat-label>
+          <input matInput type="email" [(ngModel)]="this.customer_email" />
+        </mat-form-field>
+      </div>
+      <div class="invoiceActions">
+        <button
+          mat-stroked-button
+          class="secondaryBtn"
+          (click)="
+            createBillingPDF(
+              this.order.orderid,
+              this.customer_firstname,
+              this.customer_lastname,
+              this.customer_organisation,
+              true
+            )
+          ">
+          <mat-icon>download</mat-icon> Herunterladen
+        </button>
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="
+            mailBillingPDF(
+              this.order.orderid,
+              this.customer_firstname,
+              this.customer_lastname,
+              this.customer_organisation,
+              this.customer_email
+            )
+          ">
+          <mat-icon>mail</mat-icon> Per Mail senden
+        </button>
+      </div>
+    </malis-section>
+
+    <malis-section title="Verlauf">
+      <ol class="timeline">
+        @for (handout of groupedHandouts ?? []; track handout.handoutid) {
+        <li class="timeline__item">
+          <span class="timeline__dot timeline__dot--active"></span>
+          <div class="timeline__body">
+            <div class="timeline__title">
+              Ausgabe am {{ handout.date | date : 'dd.MM.yy, HH:mm' }}
+            </div>
+            @for (item of handout.items; track item.handeditemid) {
+            <div class="muted small">
+              {{ item.item }} ({{ item.unitsize }}): {{ item.handedoutamount }} von
+              {{ item.orderedamount }}
+            </div>
+            }
+          </div>
+          <button
+            mat-icon-button
+            aria-label="Ausgabe löschen"
+            [disabled]="this.order.isclosed"
+            (click)="deleteHandout(handout.handoutid)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </li>
+        }
+        <li class="timeline__item">
+          <span class="timeline__dot"></span>
+          <div class="timeline__body">
+            <div class="timeline__title">
+              Bestellung angelegt am {{ this.order.date | date : 'dd.MM.yy, HH:mm' }}
+            </div>
+            <div class="muted small">von {{ this.order.firstname }} {{ this.order.lastname }}</div>
+          </div>
+        </li>
+      </ol>
+    </malis-section>
+  </div>
+</div>
+}

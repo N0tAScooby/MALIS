@@ -1,0 +1,142 @@
+@if (this.data) {
+<mat-card appearance="outlined" style="margin: 16px" class="mat-elevation-z8">
+  <mat-card-title class="mainheader"
+    ><img
+      style="padding-right: 5px"
+      class="mainIcons"
+      alt=""
+      src="branding/category1.svg" />
+    {{ branding.config.categories[0].title }}</mat-card-title
+  >
+  <p>Hier werden alle bestellbaren Artikel aufgelistet.</p>
+  <!-- <h3>Alle betellbaren Artikel</h3> -->
+  <div class="tableSearch">
+    <mat-form-field appearance="outline" style="padding-left: 24px">
+      <mat-label>Suchen</mat-label>
+      <input
+        matInput
+        (keyup)="applyFilter($event)"
+        placeholder="Artikel durchsuchen"
+        #input />
+    </mat-form-field>
+    <div class="spacer"></div>
+    <div style="color: black">
+      <button mat-button color="white" (click)="scrollToShoppingCart()">
+        <mat-icon>arrow_downward</mat-icon> Runter zum Warenkorb
+        <!-- <mat-icon>shopping_cart</mat-icon> -->
+      </button>
+    </div>
+  </div>
+  <div mat-dialog-content class="fixActionRow">
+    <table mat-table class="table" [dataSource]="dataSource">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let element" class="correctcursor">
+          {{ element.name }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="size">
+        <th mat-header-cell *matHeaderCellDef>Größe</th>
+        <td mat-cell *matCellDef="let element" class="correctcursor">
+          {{ element.unitsize }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="amount">
+        <th style="width: 10%" mat-header-cell *matHeaderCellDef>Menge</th>
+        <td mat-cell *matCellDef="let element" style="display: inline-flex">
+          <malis-qty-stepper
+            [(ngModel)]="element.wantedamount"
+            (change)="this.setShoppingCart()" />
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+  <div class="spacer"></div>
+</mat-card>
+<mat-card appearance="outlined" style="margin: 16px" class="mat-elevation-z8">
+  <h2>Warenkorb</h2>
+  <!-- </mat-card> -->
+  <div mat-dialog-content class="fixActionRow" id="sc">
+    <table mat-table class="table" [dataSource]="shoppingCart">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let element" class="correctcursor">
+          {{ element.name }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="size">
+        <th mat-header-cell *matHeaderCellDef>Größe</th>
+        <td mat-cell *matCellDef="let element" class="correctcursor">
+          {{ element.unitsize }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="amount">
+        <th style="width: 10%" mat-header-cell *matHeaderCellDef>Menge</th>
+        <td mat-cell *matCellDef="let element" style="display: inline-flex">
+          <malis-qty-stepper
+            [(ngModel)]="element.wantedamount"
+            (change)="this.setShoppingCart()" />
+        </td>
+        <tr class="mat-row" *matNoDataRow>
+          <td
+            class="mat-cell"
+            style="text-align: center"
+            [attr.colspan]="displayedColumns.length">
+            <h3 style="margin-top: 5px">Der Warenkorb ist leer</h3>
+          </td>
+        </tr>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+  <!-- <ng-container *ngIf="shoppingCart.">
+</ng-container> -->
+</mat-card>
+<mat-card appearance="outlined" style="margin: 16px" class="mat-elevation-z8">
+  <div mat-dialog-actions>
+    <mat-form-field appearance="outline" style="width: 100%; display: block">
+      <mat-label>Nutzungszweck</mat-label>
+      <input
+        required="true"
+        type="text"
+        [maxLength]="512"
+        class="form-control"
+        matInput
+        name="value"
+        [(ngModel)]="usage" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" style="width: 70%; display: block">
+      <mat-label>Kostenstelle *</mat-label>
+      <mat-select
+        [(ngModel)]="selectedBurdenAccount"
+        value="Kostenstelle auswählen">
+        @for (burdenAccount of this.burdenAccounts; track burdenAccount) {
+        <mat-option [value]="burdenAccount">{{
+          burdenAccount.kst + '-' + burdenAccount.name
+        }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" style="width: 100%; display: block">
+      <mat-label>Kommentar</mat-label>
+      <input
+        type="text"
+        class="form-control"
+        matInput
+        name="value"
+        [(ngModel)]="comment" />
+    </mat-form-field>
+    <button mat-button (click)="cancel()">Abbrechen</button>
+    <button
+      color="primary"
+      (click)="createOrder()"
+      mat-raised-button
+      [disabled]="checkEmptyShoppingCart() < 1 || usage.length < 1">
+      Bestellung aufgeben
+    </button>
+  </div>
+</mat-card>
+}

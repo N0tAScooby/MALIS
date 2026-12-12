@@ -1,0 +1,357 @@
+.orderPage {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.muted {
+  color: rgba(0, 0, 0, 0.58);
+}
+.small {
+  font-size: 12px;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+// Veraltete Preise, fehlender Bestand: gedecktes Orange
+.stalePrice {
+  color: #a34f00;
+  font-weight: 500;
+}
+
+/* ---- Kopf ---- */
+.orderHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin: 0;
+}
+.orderHead__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.orderHead__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--malis-primary-dark);
+  text-decoration: none;
+}
+.orderHead__back mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+.orderHead__back:hover {
+  color: var(--malis-primary-darker);
+}
+.orderHead__title {
+  margin: 0;
+  font-family: 'Roboto Condensed', Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.orderHead__sub {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.58);
+}
+.orderHead__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.orderHead__actions button,
+.articleFooter button,
+.invoiceActions button,
+:host ::ng-deep .malis-section__head-actions button.mat-mdc-button-base {
+  height: 40px !important;
+}
+.secondaryBtn {
+  background: #fff !important;
+  color: #23262b !important;
+}
+.ghostBtn {
+  background: #fff !important;
+  color: var(--malis-primary-dark) !important;
+  border-color: var(--malis-primary-border) !important;
+}
+
+/* ---- Artikel ---- */
+.articleMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 6px;
+}
+.usageRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 1 400px;
+  min-width: 0;
+}
+.usageField {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.saveIcon {
+  color: var(--malis-primary);
+}
+.articleMeta__comment {
+  margin: 0;
+  font-size: 13px;
+}
+
+.articleScroll {
+  overflow-x: auto;
+  margin: 0 -8px;
+}
+.articleTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+.articleTable th {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.58);
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #dcd8d8;
+  white-space: nowrap;
+}
+.articleTable td {
+  font-size: 14px;
+  padding: 8px;
+  border-bottom: 1px solid #eeeaea;
+  vertical-align: middle;
+}
+.articleTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+.articleTable tr.done td {
+  color: rgba(0, 0, 0, 0.5);
+}
+.articleTable .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.articleName {
+  font-weight: 500;
+}
+.checked {
+  font-size: 12px;
+  margin-top: 3px;
+  color: rgba(0, 0, 0, 0.58);
+  white-space: nowrap;
+}
+.checked.stalePrice {
+  color: #a34f00;
+}
+.mobileOnly {
+  display: none;
+}
+.rowActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Preis: kompaktes Feld mit €-Suffix, ohne Browser-Pfeile */
+.priceField {
+  width: 116px;
+}
+.priceField input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.priceField input::-webkit-outer-spin-button,
+.priceField input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Fußleiste über die volle Kartenbreite */
+.articleFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px -16px -12px;
+  padding: 12px 16px;
+  background: #f9f9f9;
+  border-top: 1px solid #e4e0e0;
+}
+.articleFooter__totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-size: 14px;
+}
+.articleFooter__totals strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.articleFooter__actions,
+.invoiceActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* "Preise speichern" / "Artikel ausgeben" always sit on the right, also when
+   the footer wraps them onto their own line below the totals */
+.articleFooter__actions {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+/* ---- Rechnung + Verlauf ---- */
+.lowerGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  align-items: start;
+}
+.invoiceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.invoiceActions {
+  margin-top: 14px;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.timeline__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.timeline__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #c9c5c5;
+}
+.timeline__dot--active {
+  background: var(--malis-primary);
+}
+.timeline__body {
+  flex: 1;
+  min-width: 0;
+}
+.timeline__title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+.timeline__item button {
+  margin-top: -8px;
+}
+
+/* ---- Schmale Bildschirme: Kopf umbrechen, Artikel als Karten ---- */
+@media (max-width: 900px) {
+  .orderHead {
+    flex-wrap: wrap;
+  }
+  .orderHead__actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .orderPage {
+    padding: 8px 8px 16px;
+    gap: 12px;
+  }
+  .articleScroll {
+    overflow: visible;
+    margin: 0;
+  }
+  .articleTable thead {
+    display: none;
+  }
+  .articleTable,
+  .articleTable tbody {
+    display: block;
+  }
+  .articleTable tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eeeaea;
+  }
+  .articleTable tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .articleTable td {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .articleTable td.num {
+    text-align: left;
+  }
+  .articleTable td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    color: rgba(0, 0, 0, 0.55);
+    margin-bottom: 2px;
+  }
+  .mobileOnly { display: inline; }
+  .c-size { display: none !important; }
+  .c-name { grid-column: 1 / -1; order: 0; }
+  .c-ordered { order: 1; }
+  .c-open { order: 2; }
+  .c-stock { order: 3; }
+  .c-sum { order: 4; }
+  .c-issue { grid-column: span 2; order: 5; }
+  .c-price { grid-column: span 2; order: 6; }
+  .c-actions { grid-column: span 2; order: 7; align-self: end; }
+  .articleFooter__actions {
+    width: 100%;
+  }
+  .articleFooter__actions button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .lowerGrid {
+    grid-template-columns: 1fr;
+  }
+  .orderHead__actions {
+    justify-content: stretch;
+  }
+  .orderHead__actions button {
+    flex: 1 1 auto;
+  }
+}

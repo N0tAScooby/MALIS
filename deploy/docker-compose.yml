@@ -1,0 +1,65 @@
+# Production example. Copy this folder to the server, then:
+#   - copy every enviroments/*.env.example to *.env and fill it in
+#   - set MALIS_IMAGE_PREFIX in a .env file next to this file
+#   - put your logos into ./branding (see branding/README.md, all optional)
+# A reverse proxy with TLS has to forward /api and /auth to the backend
+# (127.0.0.1:8080) and everything else to the frontend (127.0.0.1:4200).
+networks:
+  backend-internal-network:
+    name: backend-internal-network
+    driver: bridge
+  outward-facing-network:
+    name: outward-facing-network
+    driver: bridge
+services:
+  postgres:
+    networks:
+      - backend-internal-network
+    container_name: postgres
+    image: postgres:14.25-alpine
+    restart: always
+    env_file:
+      - enviroments/database.env
+    volumes:
+      - db_volume:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  backend:
+    networks:
+      - backend-internal-network
+      - outward-facing-network
+    env_file:
+      - enviroments/database.env
+      - enviroments/server.env
+      - enviroments/smtpmail.env
+      - enviroments/oidc.env
+      - enviroments/branding.env
+    restart: always
+    image: ${MALIS_IMAGE_PREFIX:?set MALIS_IMAGE_PREFIX in .env}/backend:latest
+    ports:
+      - "127.0.0.1:8080:8080"
+    storage_opt:
+      size: '3G'
+    volumes:
+      - ./backend-logs:/logs
+      - ./branding:/branding:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    networks:
+      - outward-facing-network
+    restart: always
+    image: ${MALIS_IMAGE_PREFIX:?set MALIS_IMAGE_PREFIX in .env}/frontend:latest
+    ports:
+      - "127.0.0.1:4200:80"
+    volumes:
+      - ./branding:/usr/share/nginx/custom/branding:ro
+    depends_on:
+      - backend
+volumes:
+  db_volume:

@@ -1,0 +1,27 @@
+<div class="mainDiv">
+  <div class="left">
+    <div class="leftCenter" style="margin-left: 4rem">
+      <img class="brandlogo" alt="Logo" src="branding/logo.png" />
+
+      @if (!this.profileMissing) {
+      <div class="anmeldung">Anmeldung</div>
+      } @if (this.profileMissing) {
+      <div class="anmeldung">Registrierung</div>
+      } @if (!this.profileMissing) {
+      <app-login></app-login>
+      } @if (this.profileMissing) {
+      <app-register></app-register>
+      }
+    </div>
+  </div>
+
+  <div class="right">
+    <img class="emblemTop" alt="" src="assets/aesculapius.svg" />
+    <img class="emblemBottom" alt="" src="assets/aesculapius.svg" />
+    <div class="rightCenter">
+      <img class="malisimg" src="assets/malis-logo-grau.svg" />
+      <h2 class="heading">{{ branding.config.name }}</h2>
+      <p>{{ branding.config.description }}</p>
+    </div>
+  </div>
+</div>

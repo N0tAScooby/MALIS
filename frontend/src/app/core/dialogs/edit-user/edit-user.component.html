@@ -1,0 +1,63 @@
+<h2>Benutzer bearbeiten</h2>
+
+<table>
+  <tr>
+    <td>Vorname</td>
+    <td>{{ this.user.firstname }}</td>
+  </tr>
+
+  <tr>
+    <td>Nachname</td>
+    <td>{{ this.user.lastname }}</td>
+  </tr>
+
+  <tr>
+    <td>Organisation</td>
+    <td>{{ this.user.organisation }}</td>
+  </tr>
+
+  <tr>
+    <td>E-mail</td>
+    <td>{{ this.user.email }}</td>
+  </tr>
+
+  <tr>
+    <td>Telefonnummer</td>
+    <td>{{ this.user.telephone }}</td>
+  </tr>
+
+  <tr>
+    <td>Blockieren</td>
+    <mat-slide-toggle
+      [(ngModel)]="this.user.selectedBlocked"></mat-slide-toggle>
+  </tr>
+
+  <tr>
+    <td>Rolle</td>
+    <mat-select [(value)]="this.user.selectedRole">
+      <!-- <mat-option [value]="food.value">
+      {{food.viewValue}}
+    </mat-option> -->
+      <!-- <mat-option [value]="'USER'">Benutzer</mat-option> -->
+      <!-- <mat-option [value]="'ADMIN'">Administrator</mat-option> -->
+      @for (role of this.roles; track role) {
+      <mat-option [value]="role">{{ role }}</mat-option>
+      }
+    </mat-select>
+    <!-- <td>{{this.user.role}}</td> -->
+  </tr>
+</table>
+<div class="buttons" mat-dialog-actions>
+  <button
+    mat-button
+    color="warn"
+    class="anonymizeButton"
+    title="Name und Telefonnummer unwiderruflich anonymisieren, Login-Verknüpfung aufheben"
+    (click)="confirmAnonymize()">
+    Anonymisieren
+  </button>
+  <button mat-button (click)="close()">Abbrechen</button>
+  <button class="saveButton" color="primary" mat-button (click)="updateUser()">
+    Speichern
+  </button>
+</div>

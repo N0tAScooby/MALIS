@@ -1,0 +1,81 @@
+.order{
+    width: 100%;
+    mat-card{
+        width: 100%;
+    }
+}
+
+.neworder{
+    width: -webkit-fill-available;
+    margin: 16px;
+    // MDC buttons squeeze content to a fixed 36px container with a 20px
+    // label line-height, which clipped the 22px text and crushed the icons.
+    min-height: 50px;
+    font-size: 22px;
+    line-height: normal;
+    letter-spacing: normal;
+    white-space: pre-wrap;
+    max-width: 100%;
+    padding: 8px;
+}
+
+.orderButtons{
+    display: flex;
+}
+
+.mainIcons{
+    flex: none;
+    align-self: center;
+    height: 35px;
+    width: auto;
+    padding-right: 5px;
+    word-break: break-all !important;
+}
+/* the texts are configurable, so let the browser hyphenate long words */
+.buttonText{
+    hyphens: auto;
+    overflow-wrap: anywhere;
+}
+
+/* Auswahl des Bestellstatus in der malis-table-Werkzeugleiste */
+:host ::ng-deep .statusSelect{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    padding: 0 8px;
+    height: 40px;
+    background: transparent;
+}
+.statusSelect__label{
+    font-size: 11px;
+    color: rgba(0, 0, 0, 0.55);
+    white-space: nowrap;
+}
+:host ::ng-deep .statusSelect mat-select{
+    border: 0;
+    outline: 0;
+    font-size: 13px;
+    min-width: 90px;
+}
+
+@media only screen and (max-width: 420px) {
+    .orderButtons{
+        button{
+            font-size: 19px;
+            margin: 8px;
+        }
+    }
+}
+
+@media only screen and (max-width: 360px) {
+    .orderButtons{
+        .newMedics{
+            margin-right: 4px;
+        }
+        .newClothes{
+            margin-left: 4px;
+        }
+    }
+}

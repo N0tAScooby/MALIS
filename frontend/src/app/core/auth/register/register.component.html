@@ -1,0 +1,58 @@
+<div>
+  <div style="margin-top: 1.5rem;">
+    <h3>Folgende Informationen werden noch für die Registrierung benötigt:</h3>
+    <form [formGroup]="secondForm" (ngSubmit)="createprofile()">
+      <p>
+        <mat-form-field appearance="outline">
+          <input
+            type="text"
+            (input)="checkSecondFormValid()"
+            matInput
+            placeholder="Vorname"
+            formControlName="firstname" />
+        </mat-form-field>
+      </p>
+
+      <p>
+        <mat-form-field appearance="outline">
+          <input
+            type="text"
+            (input)="checkSecondFormValid()"
+            matInput
+            placeholder="Nachname"
+            formControlName="lastname" />
+        </mat-form-field>
+      </p>
+
+      <p>
+        <mat-form-field appearance="outline">
+          <input
+            type="text"
+            (input)="checkSecondFormValid()"
+            matInput
+            placeholder="Organisation"
+            formControlName="organisation" />
+        </mat-form-field>
+      </p>
+
+      <p>
+        <mat-form-field appearance="outline">
+          <input
+            type="text"
+            matInput
+            placeholder="Telefonnummer"
+            formControlName="telephone"
+            maxlength="20" />
+        </mat-form-field>
+      </p>
+
+      <button
+        type="submit"
+        style="width: 100%"
+        [disabled]="!registerBackupPossible"
+        mat-raised-button
+        color="primary">
+        Registrierung abschließen
+      </button>
+    </form>
+  </div>
