@@ -90,7 +90,7 @@ require (
 	github.com/swaggo/http-swagger v1.3.4
 	github.com/swaggo/swag v1.16.6
 	github.com/xhit/go-simple-mail/v2 v2.17.0
-	github.com/zitadel/oidc/v3 v3.53.2
+	github.com/zitadel/oidc/v3 v3.55.1
 	gopkg.in/guregu/null.v4 v4.0.0
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
 )
