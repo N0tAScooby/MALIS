@@ -1,0 +1,92 @@
+name: CI
+
+# Runs the tests and, for Dependabot pull requests with a minor or patch bump,
+# merges them once both test jobs have passed.
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main", "develop"]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      # The tests use a fake database; the configuration only has to be present.
+      - name: Test
+        run: |
+          set -a
+          for f in server oidc database smtpmail; do
+            # shellcheck source=/dev/null
+            . <(grep -E '^[A-Z]' "../deploy/enviroments/$f.env.example" | sed -E "s/=(.*)/='\1'/")
+          done
+          unset SERVER_LOGPATH
+          go test ./...
+      # Skipped: generated code (sqlc, swagger) and G104 (unchecked errors,
+      # almost all from w.Write). A single false positive is silenced in the code
+      # with "#nosec <rule> -- reason".
+      - name: Run Gosec Security Scanner
+        run: |
+          go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0
+          "$(go env GOPATH)/bin/gosec" -exclude-generated -exclude=G104 ./...
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      # The tests compile without AOT, so only the build catches template errors.
+      - run: npm run build
+
+  automerge:
+    needs: [backend, frontend]
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.base_ref == 'main' &&
+      github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # For grouped updates, update-type is the highest bump in the group.
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+      - name: Merge minor and patch updates
+        if: >-
+          steps.meta.outputs.update-type == 'version-update:semver-minor' ||
+          steps.meta.outputs.update-type == 'version-update:semver-patch'
+        run: |
+          gh pr merge --merge --match-head-commit "${{ github.event.pull_request.head.sha }}" \
+            "${{ github.event.pull_request.html_url }}"
+          # A merge made with the workflow token does not trigger the "push"
+          # workflows, so start them explicitly.
+          gh workflow run build-prod-images.yml --ref main
+          if [ "${{ steps.meta.outputs.package-ecosystem }}" = "npm_and_yarn" ]; then
+            gh workflow run deploy-demo.yml --ref main
+          fi
