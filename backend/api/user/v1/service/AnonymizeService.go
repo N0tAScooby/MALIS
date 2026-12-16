@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"github.com/N0tAScooby/MALIS/utils/I18n"
 	"strings"
 
 	authservice_v1 "github.com/N0tAScooby/MALIS/api/auth/v1/service"
@@ -69,7 +70,11 @@ func anonymizeInTx(qtx *sqlcmodels.Queries, profileID int32) error {
 		if err := qtx.AnonymizeSupertokensUserForProfile(ctx, pid); err != nil {
 			return fmt.Errorf("anonymize legacy user of profile %d: %w", pid, err)
 		}
-		if err := qtx.AnonymizeProfile(ctx, pid); err != nil {
+		if err := qtx.AnonymizeProfile(ctx, sqlcmodels.AnonymizeProfileParams{
+			Firstname: I18n.T("data.anonymizedFirstName"),
+			Lastname:  I18n.T("data.anonymizedLastName"),
+			Profileid: pid,
+		}); err != nil {
 			return fmt.Errorf("anonymize profile %d: %w", pid, err)
 		}
 	}

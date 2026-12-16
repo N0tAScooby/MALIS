@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"github.com/N0tAScooby/MALIS/utils/I18n"
 	"io"
 	"net/http"
 	"os"
@@ -552,7 +553,7 @@ func MailBillingPDF(w http.ResponseWriter, r *http.Request) {
 	// send mail to user
 	billingMail := MailingService.Mail{
 		Emailtype: "BillingMail",
-		Subject:   fmt.Sprintf("Rechnung %s - %s", Branding.Get().ShortName, organisation),
+		Subject:   I18n.T("mail.billing.subject", "brand", Branding.Get().ShortName, "organisation", organisation),
 		Admin:     null.NewInt(0, false),
 		Sentto:    mailaddress,
 		Html:      html,
@@ -622,7 +623,7 @@ func GetBillingPDF(w http.ResponseWriter, r *http.Request) {
 	defer os.Remove(path)
 
 	//Set header
-	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s_Rechnung_%06d\"", Branding.Get().FileNamePrefix(), invoiceNumber))
+	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s_%s_%06d\"", Branding.Get().FileNamePrefix(), I18n.FileName("filename.invoice"), invoiceNumber))
 	w.Header().Set("Content-type", "application/pdf")
 	if _, err := io.Copy(w, f); err != nil {
 		logger.Error().Msgf("attaching pdf to response failed: %v\n", err)
@@ -668,7 +669,7 @@ func GetPickListPDF(w http.ResponseWriter, r *http.Request) {
 	defer os.Remove(path)
 
 	//Set header
-	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s_Sammelliste_%06d\"", Branding.Get().FileNamePrefix(), orderid))
+	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s_%s_%06d\"", Branding.Get().FileNamePrefix(), I18n.FileName("filename.pickList"), orderid))
 	w.Header().Set("Content-type", "application/pdf")
 	if _, err := io.Copy(w, f); err != nil {
 		logger.Error().Msgf("attaching pdf to response failed: %v\n", err)

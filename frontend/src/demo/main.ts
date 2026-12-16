@@ -15,16 +15,22 @@ import { Router } from '@angular/router';
 
 import { AppComponent } from '../app/app.component';
 import { AppModule } from '../app/app.module';
+import { setLanguage } from '../app/i18n/i18n';
 import { AuthService } from '../app/services/auth-service/auth.service';
 import { BrandingService } from '../app/services/branding-service/branding.service';
 import { DataService } from '../app/services/data-service/data.service';
 import { NetworkService } from '../app/services/network-service/network.service';
 import {
+  currentProfile,
   DEMO_ROLES,
   DemoBackend,
   loadFixtures,
   switchProfile,
 } from './demo-backend';
+import { demoLanguage, ENGLISH, switchLanguage } from './language';
+
+/** Keeps the chosen role across the reload of a language switch. */
+const ROLE_KEY = 'malis_demo_role';
 
 /** There is no identity provider: "Anmelden" goes straight into the app. */
 @Injectable()
@@ -45,9 +51,33 @@ class DemoAuthService extends AuthService {
 /** Keeps the built-in default branding without asking a backend. */
 @Injectable()
 class DemoBrandingService extends BrandingService {
-  public override load(): Promise<void> {
+  public override async load(): Promise<void> {
     document.title = 'MALIS Demo';
-    return Promise.resolve();
+    if (demoLanguage() !== 'en') {
+      await setLanguage();
+      return;
+    }
+    await setLanguage(ENGLISH.locale, ENGLISH.frontend);
+
+    // the server side of the branding, here taken from the same file
+    const texts = ENGLISH.backend;
+    const categories = ['1', '2'].map(id => {
+      const name =
+        id === '1'
+          ? texts['branding.category1Name']
+          : texts['branding.category2Name'];
+      return {
+        shortName: name,
+        button: texts['branding.categoryButton'].replace('{name}', name),
+        title: texts['branding.categoryTitle'].replace('{name}', name),
+      };
+    });
+    this.config = {
+      ...this.config,
+      description: texts['branding.description'],
+      loginHint: texts['branding.loginHint'],
+      categories,
+    };
   }
 }
 
@@ -77,8 +107,13 @@ function showDemoBar(app: NgModuleRef<DemoModule>) {
   const label = document.createElement('label');
   label.textContent = 'Demo · view as ';
   const select = document.createElement('select');
+  select.setAttribute('aria-label', 'Role');
   for (const role of DEMO_ROLES) {
     select.add(new Option(role.label, String(role.profileid)));
+  }
+  const savedRole = sessionStorage.getItem(ROLE_KEY);
+  if (savedRole && DEMO_ROLES.some(r => String(r.profileid) === savedRole)) {
+    select.value = savedRole;
   }
   let current = select.value;
   select.addEventListener('change', async () => {
@@ -99,13 +134,29 @@ function showDemoBar(app: NgModuleRef<DemoModule>) {
   link.textContent = 'GitHub';
   link.style.color = '#fff';
 
-  bar.append(label, link);
+  const language = document.createElement('select');
+  language.setAttribute('aria-label', 'Language');
+  language.add(new Option('Deutsch', 'de'));
+  language.add(new Option('English', 'en'));
+  language.value = demoLanguage();
+  language.addEventListener('change', () => {
+    sessionStorage.setItem(ROLE_KEY, String(currentProfile()));
+    switchLanguage(language.value === 'en' ? 'en' : 'de');
+  });
+
+  bar.append(label, language, link);
   document.body.appendChild(bar);
 }
 
 enableProdMode();
 
 loadFixtures()
+  .then(() => {
+    const role = Number(sessionStorage.getItem(ROLE_KEY));
+    if (DEMO_ROLES.some(r => r.profileid === role)) {
+      switchProfile(role);
+    }
+  })
   .then(() =>
     platformBrowser().bootstrapModule(DemoModule, {
       applicationProviders: [provideZoneChangeDetection()],

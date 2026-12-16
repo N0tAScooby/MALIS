@@ -16,6 +16,8 @@ import {
   MalisCellEvent,
   MalisTableColumn,
 } from 'src/app/shared/malis-table/malis-table.component';
+import { formatDate } from '@angular/common';
+import { currentLocale, t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-expiration-cleanout',
@@ -30,30 +32,30 @@ export class ExpirationCleanoutComponent {
   public tableColumns: MalisTableColumn[] = [
     {
       key: 'forename',
-      label: 'Admin Vorname',
+      label: t('cleanout.adminFirstName'),
       get: (i: ExpirationCleanout) => i.admin_user_firstname,
     },
     {
       key: 'lastname',
-      label: 'Admin Nachname',
+      label: t('cleanout.adminLastName'),
       get: (i: ExpirationCleanout) => i.admin_user_lastname,
     },
     {
       key: 'comment',
-      label: 'Kommentar',
+      label: t('common.comment'),
       get: (i: ExpirationCleanout) => i.handout_comment,
     },
     {
       key: 'date',
-      label: 'Erstellungsdatum',
+      label: t('cleanout.created'),
       type: 'date',
       get: (i: ExpirationCleanout) => i.handoutdate,
     },
     {
       key: 'delete',
-      label: 'Löschen',
+      label: t('common.delete'),
       type: 'actions',
-      actions: [{ action: 'delete', icon: 'delete', label: 'Löschen' }],
+      actions: [{ action: 'delete', icon: 'delete', label: t('common.delete') }],
     },
   ];
 
@@ -86,7 +88,7 @@ export class ExpirationCleanoutComponent {
         this.downloadBillPdf(true, res);
       },
       err => {
-        this.messageService.showToast('Erstellen nicht möglich');
+        this.messageService.showToast(t('cleanout.createFailed'));
       }
     );
   }
@@ -97,10 +99,12 @@ export class ExpirationCleanoutComponent {
       const link = document.createElement('a');
       link.href = downloadURL;
       link.download =
-        'Inventur vom ' + new Date().toLocaleDateString('de-DE') + '.pdf';
+        t('cleanout.reportFileName', {
+          date: formatDate(new Date(), 'mediumDate', currentLocale()),
+        });
       link.click();
     } else {
-      this.messageService.showToast('Inventur wurde erfolgreich erstellt.');
+      this.messageService.showToast(t('cleanout.reportCreated'));
     }
   }
 
@@ -129,12 +133,12 @@ export class ExpirationCleanoutComponent {
 
   public deleteHandout(element: Handout) {
     const dial = this.messageService.showAlert({
-      title: 'Ausbuchung Rückgängig machen',
+      title: t('cleanout.undoTitle'),
       message:
-        'Dies macht die Ausbuchung rückgängig und fügt die Ausbuchung wiede dem Bestand zu',
+        t('cleanout.undoMessage'),
       buttons: [
-        { name: 'Abbrechen', value: 0, raised: true },
-        { name: 'Fortfahren', value: 1 },
+        { name: t('common.cancel'), value: 0, raised: true },
+        { name: t('cleanout.continue'), value: 1 },
       ],
     });
 
@@ -142,7 +146,7 @@ export class ExpirationCleanoutComponent {
       if (res.payload?.value === 1) {
         this.network.deleteHandout(element.handoutid).subscribe(res => {
           this.messageService.showToast(
-            'Ausbuchung erfolgreich rückgängig gemacht'
+            t('cleanout.undone')
           );
           this.receiveNewData();
         });

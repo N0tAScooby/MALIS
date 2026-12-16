@@ -12,10 +12,15 @@ import { Injectable } from '@angular/core';
 import { from, Observable, of, throwError } from 'rxjs';
 import { delay } from 'rxjs/operators';
 
+import { demoLanguage, translateSampleData } from './language';
+
 let db: Record<string, any> = {};
 
 export async function loadFixtures(): Promise<void> {
   db = await (await fetch('demo-data/fixtures.json')).json();
+  if (demoLanguage() === 'en') {
+    db = translateSampleData(db);
+  }
 }
 
 /** The sample person the visitor sees the app as, one per role. */
@@ -24,6 +29,8 @@ export const DEMO_ROLES = [
   { label: 'Warehouse team', profileid: 4 },
   { label: 'Member', profileid: 5 },
 ];
+
+export const currentProfile = (): number => db['/profile'].profileid;
 
 export function switchProfile(profileid: number) {
   db['/profile'] = db['/admin/users'].find(
@@ -249,10 +256,10 @@ function write(method: string, path: string, body: any) {
 }
 
 const PDFS: [RegExp, string][] = [
-  [/^\/purchase\/picklist\//, 'sammelliste.pdf'],
-  [/^\/purchase\/bill\/\d+$/, 'rechnung.pdf'],
-  [/^\/items\/inventoryprintout/, 'inventur.pdf'],
-  [/^\/mail\/attachment\//, 'rechnung.pdf'],
+  [/^\/purchase\/picklist\//, 'sammelliste'],
+  [/^\/purchase\/bill\/\d+$/, 'rechnung'],
+  [/^\/items\/inventoryprintout/, 'inventur'],
+  [/^\/mail\/attachment\//, 'rechnung'],
 ];
 
 @Injectable()
@@ -263,7 +270,7 @@ export class DemoBackend implements HttpInterceptor {
     const pdf = PDFS.find(([pattern]) => pattern.test(path));
     if (pdf) {
       return from(
-        fetch(`demo-data/${pdf[1]}`)
+        fetch(`demo-data/${pdf[1]}${demoLanguage() === 'en' ? '-en' : ''}.pdf`)
           .then(response => response.blob())
           .then(body => new HttpResponse({ status: 200, body }))
       );

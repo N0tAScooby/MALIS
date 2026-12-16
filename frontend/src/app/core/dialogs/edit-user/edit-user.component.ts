@@ -13,6 +13,7 @@ import {
 } from 'src/app/services/network-service/network.service';
 import { Order } from '../../main/orders/orders.component';
 import { EditOrderDialogComponent } from '../edit-order-dialog/edit-order-dialog.component';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-edit-user',
@@ -70,16 +71,14 @@ export class EditUserComponent implements OnInit {
   public confirmAnonymize() {
     this.messageService
       .showAlert({
-        title: 'Benutzer anonymisieren?',
+        title: t('editUser.confirmTitle'),
         message:
-          `${this.user.firstname} ${this.user.lastname} wird anonymisiert:\n\n` +
-          '• Vorname, Nachname und Telefonnummer werden unwiderruflich durch „Gelöschter Nutzer“ ersetzt.\n' +
-          '• Die Organisation bleibt für die Bestellhistorie erhalten.\n' +
-          '• Die Verknüpfung mit dem Login (inkl. E-Mail-Adresse) wird aufgehoben, der Benutzer kann sich mit diesem Profil nicht mehr anmelden.\n\n' +
-          'Dieser Schritt kann nicht rückgängig gemacht werden.',
+          t('editUser.confirmMessage', {
+          name: `${this.user.firstname} ${this.user.lastname}`,
+        }),
         buttons: [
-          { name: 'Abbrechen', value: 0 },
-          { name: 'Endgültig anonymisieren', value: 1, raised: true },
+          { name: t('common.cancel'), value: 0 },
+          { name: t('editUser.confirmButton'), value: 1, raised: true },
         ],
       })
       .subscribe(res => {
@@ -92,7 +91,7 @@ export class EditUserComponent implements OnInit {
   private anonymize() {
     this.network.adminAnonymizeUser(this.user.profileid).subscribe({
       next: () => {
-        this.messageService.showToast('Benutzer wurde anonymisiert.');
+        this.messageService.showToast(t('editUser.anonymized'));
         /*
          * saved → Benutzerliste wird neu geladen (anonymisierte Benutzer
          * liefert GET /admin/users nicht mehr aus).
@@ -102,8 +101,8 @@ export class EditUserComponent implements OnInit {
       error: (err: HttpErrorResponse) => {
         this.messageService.showToast(
           err.status === 403
-            ? 'Du kannst dich nicht selbst anonymisieren. Nutze dafür „Konto löschen“ unter „Meine Informationen“.'
-            : 'Benutzer konnte nicht anonymisiert werden.'
+            ? t('editUser.selfError')
+            : t('editUser.anonymizeFailed')
         );
       },
     });

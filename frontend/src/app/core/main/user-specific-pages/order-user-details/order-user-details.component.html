@@ -1,14 +1,14 @@
 @if (this.order) {
 <mat-card appearance="outlined">
-  <h2>Bestellung - Allgemeine Informationen</h2>
-  <h2>Verwendungszweck: {{ this.order.usage }}</h2>
+  <h2>{{ 'userOrder.infoTitle' | t }}</h2>
+  <h2>{{ 'userOrder.purpose' | t: { usage: this.order.usage } }}</h2>
   <table>
     <tr>
-      <td><mat-label>Datum: </mat-label></td>
-      <td>{{ this.order.date | date : 'short' : 'de' }}</td>
+      <td><mat-label>{{ 'userOrder.date' | t }} </mat-label></td>
+      <td>{{ this.order.date | date : 'short' }}</td>
     </tr>
     <tr>
-      <td><mat-label>Kostenstelle: </mat-label></td>
+      <td><mat-label>{{ 'userOrder.costCentre' | t }} </mat-label></td>
       @if (this.selectedBurdenAccount.kst) {
       <td>
         {{
@@ -16,31 +16,31 @@
         }}
       </td>
       } @if (!this.selectedBurdenAccount.kst) {
-      <td>Nicht verfügbar</td>
+      <td>{{ 'userOrder.notAvailable' | t }}</td>
       }
     </tr>
     <tr>
-      <td><mat-label>Status: </mat-label></td>
+      <td><mat-label>{{ 'userOrder.status' | t }} </mat-label></td>
       <td>
-        @if (!this.order.isclosed) { In Bearbeitung } @if (this.order.isclosed)
-        { Bestellung abgeschlossen }
+        @if (!this.order.isclosed) { {{ 'userOrder.inProgress' | t }} } @if (this.order.isclosed)
+        { {{ 'userOrder.completed' | t }} }
       </td>
     </tr>
     <tr>
-      <td><mat-label>Kommentar: </mat-label></td>
+      <td><mat-label>{{ 'userOrder.comment' | t }} </mat-label></td>
       <td>{{ this.order.comment }}</td>
     </tr>
   </table>
 </mat-card>
 }
 <mat-card appearance="outlined">
-  <h2>Bestellte Artikel (noch nicht ausgegeben):</h2>
+  <h2>{{ 'userOrder.pendingTitle' | t }}</h2>
   @if (displayUnhandedOutItems.length > 0) {
   <table>
     <tr>
-      <th>Name</th>
-      <th>Größe</th>
-      <th>Bestellte Anzahl</th>
+      <th>{{ 'common.name' | t }}</th>
+      <th>{{ 'common.size' | t }}</th>
+      <th>{{ 'userOrder.orderedAmount' | t }}</th>
       <!-- <th>Menge</th> -->
     </tr>
     @for (item of displayUnhandedOutItems; track item) {
@@ -54,21 +54,21 @@
   <!-- <button mat-button (click)="cancel()">Abbrechen</button> -->
   <!-- <button color="primary"  *ngIf="!editing" (click)="additem()" mat-button >Anlegen</button> -->
   <!-- <button color="primary" (click)="saveOrderStauts()" mat-button >Ausgeben</button> -->
-  } @if (displayUnhandedOutItems.length === 0) { Alle Artikel ausgegeben }
+  } @if (displayUnhandedOutItems.length === 0) { {{ 'userOrder.allIssued' | t }} }
 </mat-card>
 
 <mat-card appearance="outlined">
-  <h2>Bereits ausgebuchte Artikel</h2>
+  <h2>{{ 'userOrder.issuedTitle' | t }}</h2>
   @if (handedoutItems.length > 0) { @for (handout of this.groupedHandouts; track
   handout) {
   <mat-card appearance="outlined">
-    <h3>Ausgabe vom {{ handout.date | date : 'short' : 'de' }}</h3>
+    <h3>{{ 'userOrder.handoutOf' | t: { date: (handout.date | date: 'short') } }}</h3>
     <table>
       <tr>
-        <th>Name</th>
-        <th>Größe</th>
-        <th>Menge</th>
-        <th>Preis in €</th>
+        <th>{{ 'common.name' | t }}</th>
+        <th>{{ 'common.size' | t }}</th>
+        <th>{{ 'common.amount' | t }}</th>
+        <th>{{ 'common.priceInEuro' | t }}</th>
       </tr>
       @for (item of handout.items; track item) {
       <tr>
@@ -100,20 +100,18 @@
       }
     </table>
   </mat-card>
-  } } @if (handedoutItems.length === 0) { Noch keine Artikel ausgegeben }
+  } } @if (handedoutItems.length === 0) { {{ 'userOrder.noneIssued' | t }} }
 </mat-card>
 
 <mat-card appearance="outlined">
-  <h2>Rechnung</h2>
+  <h2>{{ 'userOrder.invoice' | t }}</h2>
   @if (!this.order.isclosed) {
   <p>
-    Die Bestellung ist noch nicht abgeschlossen. Wenn die Bestellung
-    abgeschlossen ist, kann sie hier heruntergeladen werden.
+    {{ 'userOrder.invoicePending' | t }}
   </p>
   } @if (this.order.isclosed) {
   <p>
-    Die Bestellung ist abgeschlossen. Die Rechnung kann jetzt heruntergeladen
-    werden.
+    {{ 'userOrder.invoiceReady' | t }}
   </p>
   }
   <button
@@ -130,6 +128,6 @@
     mat-raised-button
     color="primary"
     mat-button>
-    <mat-icon>download</mat-icon> Rechnung herunterladen
+    <mat-icon>download</mat-icon> {{ 'userOrder.downloadInvoice' | t }}
   </button>
 </mat-card>

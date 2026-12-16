@@ -7,6 +7,7 @@ import {
   User,
 } from 'src/app/services/network-service/network.service';
 import { BrandingService } from 'src/app/services/branding-service/branding.service';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-personal',
@@ -70,7 +71,7 @@ export class PersonalComponent {
         },
         err => {
           this.message.showToast(
-            'Daten aktualisieren fehlgeschlagen. Es wurde vermutlich ein Pflichfeld vergessen.'
+            t('personal.updateFailed')
           );
         }
       );
@@ -80,18 +81,14 @@ export class PersonalComponent {
   public confirmDeleteAccount() {
     this.message
       .showAlert({
-        title: 'Konto endgültig löschen?',
+        title: t('personal.confirmTitle'),
         message:
-          'Wenn du dein Konto löschst, passiert Folgendes:\n\n' +
-          '• Vorname, Nachname und Telefonnummer werden unwiderruflich anonymisiert (sie werden durch „Gelöschter Nutzer“ ersetzt).\n' +
-          '• Deine Organisation bleibt gespeichert, damit bisherige Bestellungen und Ausgaben nachvollziehbar bleiben.\n' +
-          '• Die Verknüpfung mit deinem Login (' +
-          this.branding.config.accountName +
-          ') samt E-Mail-Adresse wird aufgehoben und du wirst abgemeldet.\n\n' +
-          'Dieser Schritt kann nicht rückgängig gemacht werden. Meldest du dich später erneut an, musst du ein neues Profil anlegen.',
+          t('personal.confirmMessage', {
+          account: this.branding.config.accountName,
+        }),
         buttons: [
-          { name: 'Abbrechen', value: 0 },
-          { name: 'Konto endgültig löschen', value: 1, raised: true },
+          { name: t('common.cancel'), value: 0 },
+          { name: t('personal.confirmButton'), value: 1, raised: true },
         ],
       })
       .subscribe(res => {
@@ -106,7 +103,7 @@ export class PersonalComponent {
     this.network.deleteOwnAccount().subscribe({
       next: () => {
         this.deleting = false;
-        this.message.showToast('Dein Konto wurde gelöscht.');
+        this.message.showToast(t('personal.deleted'));
         // Backend hat das Session-Cookie bereits entfernt.
         this.auth.endSession();
       },
@@ -118,15 +115,15 @@ export class PersonalComponent {
         ) {
           this.message
             .showAlert({
-              title: 'Konto kann nicht gelöscht werden',
+              title: t('personal.lastAdminTitle'),
               message:
-                'Du bist der letzte Administrator. Bitte ernenne zuerst einen weiteren Administrator, bevor du dein Konto löschst.',
-              buttons: [{ name: 'OK', value: 0, raised: true }],
+                t('personal.lastAdminMessage'),
+              buttons: [{ name: t('common.ok'), value: 0, raised: true }],
             })
             .subscribe();
         } else {
           this.message.showToast(
-            'Konto konnte nicht gelöscht werden. Bitte versuche es später erneut.'
+            t('personal.deleteFailed')
           );
         }
       },

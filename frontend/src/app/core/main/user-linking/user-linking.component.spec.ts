@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { UserLinkingComponent } from './user-linking.component';
+import { RoleLabelPipe, TPipe } from 'src/app/i18n/i18n';
 import { MessageService } from 'src/app/services/message-service/message.service';
 import {
   provideHttpClient,
@@ -20,7 +21,14 @@ describe('UserLinkingComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [UserLinkingComponent],
-      imports: [MatTableModule, MatCardModule, MatButtonModule, MatIconModule],
+      imports: [
+        MatTableModule,
+        MatCardModule,
+        MatButtonModule,
+        MatIconModule,
+        TPipe,
+        RoleLabelPipe,
+      ],
       providers: [
         MessageService,
         provideHttpClient(withXhr(), withInterceptorsFromDi()),

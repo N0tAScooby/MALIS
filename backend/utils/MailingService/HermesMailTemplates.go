@@ -2,6 +2,7 @@ package MailingService
 
 import (
 	"github.com/N0tAScooby/MALIS/utils/Branding"
+	"github.com/N0tAScooby/MALIS/utils/I18n"
 	"github.com/matcornic/hermes/v2"
 )
 
@@ -14,7 +15,7 @@ var HermesMail = hermes.Hermes{
 		Link:        brand.PublicURL + "/",
 		Logo:        brand.PublicURL + "/branding/logo-light.png",
 		Copyright:   "   ",
-		TroubleText: "Falls der {ACTION}-Knopf bei ihnen nicht funktioniert, kopieren Sie folgenden Link und fügen Sie ihn in einem Browser ein."},
+		TroubleText: I18n.T("mail.troubleText")},
 }
 
 var MailTemplates = hermesMails{
@@ -33,69 +34,69 @@ type hermesMails struct {
 var orderReceivedMail = hermes.Email{
 	Body: hermes.Body{
 		Name:       "",
-		Intros:     []string{"Vielen Dank für deine Bestellung. Hier findest du deine bestellte Ware aufgelistet."},
+		Intros:     []string{I18n.T("mail.order.intro")},
 		Dictionary: []hermes.Entry{},
 		Table: hermes.Table{
 			Data: [][]hermes.Entry{},
 			Columns: hermes.Columns{
 				CustomAlignment: map[string]string{
-					"Menge": "right",
+					I18n.T("mail.column.amount"): "right",
 				},
 			},
 		},
 		Actions: []hermes.Action{{
-			Instructions: "Du kannst deine Bestellung hier einsehen:",
+			Instructions: I18n.T("mail.order.instructions"),
 			Button: hermes.Button{
 				Color: brand.PrimaryColor,
-				Text:  "Zur Bestellung",
+				Text:  I18n.T("mail.order.button"),
 				Link:  brand.PublicURL + "/home/orders",
 			},
 		}},
 		Outros:    []string{},
-		Greeting:  "Mit freundlichen Grüßen",
-		Title:     "MALIS Bestellbestätigung",
-		Signature: "Mit freundlichen Grüßen",
+		Greeting:  I18n.T("mail.greeting"),
+		Title:     I18n.T("mail.order.title", "product", brand.MailProductName),
+		Signature: I18n.T("mail.greeting"),
 	},
 }
 
 var billingMail = hermes.Email{
 	Body: hermes.Body{
 		Name:       "",
-		Intros:     []string{"Rechung / Lieferschein für Bestellung"},
+		Intros:     []string{I18n.T("mail.billing.intro")},
 		Dictionary: []hermes.Entry{},
 		Table: hermes.Table{
 			Data:    [][]hermes.Entry{},
 			Columns: hermes.Columns{},
 		},
 		Actions: []hermes.Action{{
-			Instructions: "Du kannst die Rechnung / Lieferschein auch in deinem Account sehen.",
+			Instructions: I18n.T("mail.billing.instructions"),
 			Button: hermes.Button{
 				Color: brand.PrimaryColor,
-				Text:  "Zum Login",
+				Text:  I18n.T("mail.billing.button"),
 				Link:  brand.PublicURL + "/login",
 			},
 		}},
 		Outros:       []string{},
-		Title:        "MALIS Rechnung / Lieferschein",
-		Greeting:     "Mit freundlichen Grüßen",
+		Title:        I18n.T("mail.billing.title", "product", brand.MailProductName),
+		Greeting:     I18n.T("mail.greeting"),
 		FreeMarkdown: "",
-		Signature:    "Mit freundlichen Grüßen",
+		Signature:    I18n.T("mail.greeting"),
 	},
 }
 
 var openOrderReminderMail = hermes.Email{
 	Body: hermes.Body{
 		Name:       "",
-		Intros:     []string{"Zu Bearbeitende Bestellungen"},
+		Intros:     []string{I18n.T("mail.reminder.intro")},
 		Dictionary: []hermes.Entry{},
 		Table: hermes.Table{
 			Data:    [][]hermes.Entry{},
 			Columns: hermes.Columns{},
 		},
 		Outros:       []string{},
-		Title:        "MALIS Wöchentliche Bestellungseinsicht",
-		Greeting:     "Mit freundlichen Grüßen",
+		Title:        I18n.T("mail.reminder.title", "product", brand.MailProductName),
+		Greeting:     I18n.T("mail.greeting"),
 		FreeMarkdown: "",
-		Signature:    "Mit freundlichen Grüßen",
+		Signature:    I18n.T("mail.greeting"),
 	},
 }

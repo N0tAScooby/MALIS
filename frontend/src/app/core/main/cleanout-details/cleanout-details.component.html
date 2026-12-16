@@ -1,26 +1,26 @@
 @if (this.cleanoutDetails) {
 <mat-card appearance="outlined" class="mat-elevation-z8 overviewTableDiv">
-  <h2>Ausbuchung - Allgemeine Informationen</h2>
+  <h2>{{ 'cleanout.infoTitle' | t }}</h2>
   <div class="wrapper">
     <div class="details">
       <table class="mat-table cdk-table table">
         <tr>
-          <td><mat-label>Name: </mat-label></td>
+          <td><mat-label>{{ 'common.name' | t }}: </mat-label></td>
           <td>
             {{ this.cleanoutDetails.Handout.admin_user_firstname }},
             {{ this.cleanoutDetails.Handout.admin_user_lastname }}
           </td>
         </tr>
         <tr>
-          <td><mat-label>Datum: </mat-label></td>
+          <td><mat-label>{{ 'common.date' | t }}: </mat-label></td>
           <td>
             {{
-              this.cleanoutDetails.Handout.handoutdate | date : 'short' : 'de'
+              this.cleanoutDetails.Handout.handoutdate | date : 'short'
             }}
           </td>
         </tr>
         <tr>
-          <td><mat-label>Kommentar: </mat-label></td>
+          <td><mat-label>{{ 'common.comment' | t }}: </mat-label></td>
           <td>{{ this.cleanoutDetails.Handout.handout_comment }}</td>
         </tr>
       </table>
@@ -30,14 +30,14 @@
 }
 
 <mat-card appearance="outlined" class="mat-elevation-z8 overviewTableDiv">
-  <h2>Aussortierte Artikel</h2>
+  <h2>{{ 'cleanout.removedItems' | t }}</h2>
   @if (this.cleanoutDetails) {
   <table class="mat-table cdk-table table">
     <tr>
-      <th>Name</th>
-      <th>Größe</th>
-      <th>Hersteller</th>
-      <th>Anzahl</th>
+      <th>{{ 'common.name' | t }}</th>
+      <th>{{ 'common.size' | t }}</th>
+      <th>{{ 'cleanout.manufacturer' | t }}</th>
+      <th>{{ 'common.count' | t }}</th>
     </tr>
     @for (item of this.cleanoutDetails.Items; track item) {
     <tr>

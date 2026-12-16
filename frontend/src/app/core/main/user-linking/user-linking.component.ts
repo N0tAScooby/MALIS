@@ -5,6 +5,7 @@ import {
   OldUserForMerge,
 } from 'src/app/services/network-service/network.service';
 import { MessageService } from 'src/app/services/message-service/message.service';
+import { t } from 'src/app/i18n/i18n';
 
 // Admin "User Linking" page: merge a new OIDC user onto an old (pre-OIDC)
 // profile so the old order/handout history becomes visible to the new identity.
@@ -45,7 +46,7 @@ export class UserLinkingComponent implements OnInit {
       },
       () => {
         this.message.showToast(
-          'Benutzer zum Verknüpfen konnten nicht geladen werden.'
+          t('linking.loadFailed')
         );
       }
     );
@@ -71,11 +72,11 @@ export class UserLinkingComponent implements OnInit {
       .linkUser(this.selectedNew!.oidc_subject, this.selectedOld!.profileid)
       .subscribe(
         () => {
-          this.message.showToast('Benutzer erfolgreich verknüpft.');
+          this.message.showToast(t('linking.linked'));
           this.loadData();
         },
         () => {
-          this.message.showToast('Verknüpfen fehlgeschlagen.');
+          this.message.showToast(t('linking.failed'));
         }
       );
   }

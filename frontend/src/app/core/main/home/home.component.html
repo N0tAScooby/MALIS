@@ -2,7 +2,7 @@
   <button
     mat-icon-button
     class="navToggle"
-    [attr.aria-label]="isExpanded ? 'Menü einklappen' : 'Menü ausklappen'"
+    [attr.aria-label]="(isExpanded ? 'nav.collapse' : 'nav.expand') | t"
     (click)="toggleNav()">
     <mat-icon>{{ isExpanded && !isMobile ? 'menu_open' : 'menu' }}</mat-icon>
   </button>
@@ -42,7 +42,7 @@
         <div class="navRow">
           <mat-icon class="material-icons-outlined">logout</mat-icon>
           @if (isExpanded) {
-          <span class="navRow__label">Ausloggen</span>
+          <span class="navRow__label">{{ 'nav.logout' | t }}</span>
           }
         </div>
       </mat-list-item>

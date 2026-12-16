@@ -19,6 +19,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { MalisSearchFieldComponent } from '../malis-search-field';
 import { MalisAction } from '../malis-action-bar';
 import { MalisBadgeState } from '../malis-status-badge';
+import { t } from 'src/app/i18n/i18n';
 
 @Directive({ selector: '[malisCell]', standalone: false })
 export class MalisCellDef {
@@ -91,10 +92,10 @@ export class MalisTableComponent implements AfterContentInit, AfterViewInit, OnC
 
   @Input() title = '';
   @Input() filterable = false;
-  @Input() searchPlaceholder = 'Tabelle durchsuchen';
+  @Input() searchPlaceholder = t('common.searchTable');
   @Input() pageSizeOptions: number[] = [10, 20, 50];
   @Input() pageSize = 10;
-  @Input() emptyText = 'Keine Einträge';
+  @Input() emptyText = t('common.noEntries');
   @Input() emptyHint = '';
 
   /** 'auto' = Tabelle ab 769px, Karten darunter; beides jederzeit umschaltbar. */

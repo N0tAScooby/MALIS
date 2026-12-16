@@ -29,6 +29,7 @@ import { AddItemToOrderComponent } from '../../dialogs/add-items-to-order-dialog
 import { MatDialog } from '@angular/material/dialog';
 import { FormControl } from '@angular/forms';
 import { MalisDialogService } from 'src/app/shared/malis-dialog.service';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-order-details',
@@ -80,7 +81,7 @@ export class OrderDetailsComponent implements OnInit {
               this.customer_organisation = order.organisation;
             }
             if (!order) {
-              this.messageService.showToast('Bestellung nicht gefunden.');
+              this.messageService.showToast(t('orderDetails.notFound'));
               return;
             }
             this.getOrderDetails(orderid);
@@ -102,7 +103,7 @@ export class OrderDetailsComponent implements OnInit {
   public deleteHandout(handoutid: number) {
     this.network.deleteHandout(handoutid).subscribe(
       res => {
-        this.messageService.showToast('Ausgabe gelöscht');
+        this.messageService.showToast(t('orderDetails.handoutDeleted'));
         this.getOrderDetails(this.order.orderid.toString());
       },
       err => {
@@ -233,7 +234,7 @@ export class OrderDetailsComponent implements OnInit {
       .updateOrderUsage(this.order.orderid, this.order.usage)
       .subscribe(
         res => {
-          this.messageService.showToast('Verwendungszweck angepasst');
+          this.messageService.showToast(t('orderDetails.usageSaved'));
         },
         err => {
           this.messageService.showToast('err.error');
@@ -251,7 +252,7 @@ export class OrderDetailsComponent implements OnInit {
       }
     }
     if (items.length === 0) {
-      this.messageService.showToast('Bitte zuerst eine Ausgabemenge wählen.');
+      this.messageService.showToast(t('orderDetails.chooseAmount'));
       return;
     }
     this.handout.bookHandout(
@@ -282,7 +283,7 @@ export class OrderDetailsComponent implements OnInit {
     this.network
       .updatePrice(itemid, this.order.orderid, price)
       .subscribe(res => {
-        this.messageService.showToast('Preis erfolgreich gesetzt');
+        this.messageService.showToast(t('orderDetails.priceSaved'));
       });
   }
 
@@ -318,7 +319,7 @@ export class OrderDetailsComponent implements OnInit {
       },
       err => {
         this.messageService.showToast(
-          'Sammelliste konnte nicht erstellt werden.'
+          t('orderDetails.pickListFailed')
         );
       }
     );
@@ -342,19 +343,19 @@ export class OrderDetailsComponent implements OnInit {
           const errMsg = await err.error.text(); // wtf javascript!?
           if (errMsg === 'invalid_mail') {
             this.messageService.showToast(
-              'Diese Mailaddresse ist keine gütlige Email'
+              t('orderDetails.invalidMail')
             );
           } else if (errMsg === 'order_unfulfilled') {
             this.messageService.showToast(
-              'Nicht alle Artikel wurden ausgehändigt.'
+              t('orderDetails.unfulfilled')
             );
           } else if (errMsg === 'items_missing_price') {
             this.messageService.showToast(
-              'Nicht alle Artikel wurden mit Preisen versehen.'
+              t('orderDetails.missingPrices')
             );
           } else {
             this.messageService.showToast(
-              'Rechnung kann nicht versandt werden: ' + errMsg
+              t('orderDetails.invoiceFailed', { error: errMsg })
             );
           }
         }
@@ -374,7 +375,7 @@ export class OrderDetailsComponent implements OnInit {
     email: string
   ) {
     if (email.length === 0) {
-      this.messageService.showToast('Bitte Email angeben zum Versenden!');
+      this.messageService.showToast(t('orderDetails.enterMail'));
       return;
     }
     this.network
@@ -382,7 +383,7 @@ export class OrderDetailsComponent implements OnInit {
       .subscribe(
         res => {
           this.messageService.showToast(
-            'Rechnung wird per Mail an ' + email + ' gesendet.'
+            t('orderDetails.invoiceSent', { email })
           );
           this.closeOrder();
         },
@@ -390,19 +391,19 @@ export class OrderDetailsComponent implements OnInit {
           const errMsg = await err.error.text(); // wtf javascript!?
           if (errMsg === 'invalid_mail') {
             this.messageService.showToast(
-              'Diese Mailaddresse ist keine gütlige Email'
+              t('orderDetails.invalidMail')
             );
           } else if (errMsg === 'order_unfulfilled') {
             this.messageService.showToast(
-              'Nicht alle Artikel wurden ausgehändigt.'
+              t('orderDetails.unfulfilled')
             );
           } else if (errMsg === 'items_missing_price') {
             this.messageService.showToast(
-              'Nicht alle Artikel wurden mit Preisen versehen.'
+              t('orderDetails.missingPrices')
             );
           } else {
             this.messageService.showToast(
-              'Rechnung kann nicht versandt werden: ' + errMsg
+              t('orderDetails.invoiceFailed', { error: errMsg })
             );
           }
         }
@@ -413,7 +414,7 @@ export class OrderDetailsComponent implements OnInit {
     this.network.openOrderStatus(id).subscribe(res => {
       this.order.isclosed = false;
       this.data.setOrderState(this.order.orderid, false);
-      this.messageService.showToast('Bestellung geöffnet');
+      this.messageService.showToast(t('orderDetails.reopened'));
     });
   }
 
@@ -421,17 +422,17 @@ export class OrderDetailsComponent implements OnInit {
     this.network.closeOrderStatus(id).subscribe(res => {
       this.order.isclosed = true;
       this.data.setOrderState(this.order.orderid, true);
-      this.messageService.showToast('Bestellung geschlossen');
+      this.messageService.showToast(t('orderDetails.closedToast'));
     });
   }
 
   public editOrder() {
     if (this.order.isclosed) {
       this.messageService.showAlert({
-        title: 'Bestellung geschlossen',
+        title: t('orderDetails.closedTitle'),
         message:
-          'Die Besetllung ist geschlossen! Um die Bestellung zu bearbeiten, öffne die Bestellung wieder!',
-        buttons: [{ name: 'Ok', value: 0, raised: true }],
+          t('orderDetails.closedEditMessage'),
+        buttons: [{ name: t('common.ok'), value: 0, raised: true }],
       });
     } else {
       this.editing = true;
@@ -444,21 +445,21 @@ export class OrderDetailsComponent implements OnInit {
       .subscribe(
         res => {
           this.messageService.showToast(
-            'Die Anzahl wurde erfolgreich auf ' + item.amount + ' gesetzt!'
+            t('orderDetails.amountSaved', { amount: item.amount })
           );
         },
         err => {
           if (err.error == 'order_closed') {
             // this.messageService.showToast('Bestellung ist geschlossen! ')
             this.messageService.showAlert({
-              title: 'Besetllung geschlossen',
+              title: t('orderDetails.closedAmountTitle'),
               message:
-                'Die Bestellung ist geschlossen. Um die Anzahl anzupassen, öffne die Bestellung wieder.',
-              buttons: [{ name: 'Ok', raised: true, value: 0 }],
+                t('orderDetails.closedAmountMessage'),
+              buttons: [{ name: t('common.ok'), raised: true, value: 0 }],
             });
           } else {
             this.messageService.showToast(
-              'Die neue Anzahl konnte nicht gesetzt werden!'
+              t('orderDetails.amountFailed')
             );
           }
         }
@@ -475,13 +476,13 @@ export class OrderDetailsComponent implements OnInit {
         const idx = this.orderDetails.findIndex(a => a == item);
         if (idx != -1) {
           this.orderDetails.splice(idx, 1);
-          this.messageService.showToast(item.name + ' erfolgreich gelöscht.');
+          this.messageService.showToast(t('orderDetails.itemDeleted', { name: item.name }));
         }
       },
       err => {
         if (err.error == 'cant_delete') {
           this.messageService.showToast(
-            'Der Eintrag kann nicht gelöscht werden, da bereits mind. 1 Artikel ausgegeben wurde.'
+            t('orderDetails.cantDelete')
           );
         }
       }

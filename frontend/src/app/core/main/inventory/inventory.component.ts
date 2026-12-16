@@ -16,6 +16,7 @@ import {
   MalisCellEvent,
   MalisTableColumn,
 } from 'src/app/shared/malis-table/malis-table.component';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-inventory',
@@ -33,20 +34,20 @@ export class InventoryComponent {
   /** Spalten der Bestandstabelle — Sonderzellen (Bestand, Warnicon, Preise)
    *  kommen über [malisCell]-Templates im HTML. */
   public tableColumns: MalisTableColumn[] = [
-    { key: 'manufacturerId', label: 'Artikel Nr.', get: (i: Item) => i.manufacturer_id },
-    { key: 'name', label: 'Name' },
-    { key: 'deliverer', label: 'Lieferant' },
-    { key: 'unitsize', label: 'Größe' },
-    { key: 'isavailablefororder', label: 'Bestellbar', type: 'toggle' },
-    { key: 'amount', label: 'Bestand', type: 'template' },
-    { key: 'warnLowAmount', label: 'Mindestbestand', type: 'template', align: 'center' },
-    { key: 'price', label: 'Preis', type: 'template', align: 'right' },
-    { key: 'priceChecked', label: 'Preis geprüft', type: 'template' },
+    { key: 'manufacturerId', label: t('item.number'), get: (i: Item) => i.manufacturer_id },
+    { key: 'name', label: t('common.name') },
+    { key: 'deliverer', label: t('item.supplier') },
+    { key: 'unitsize', label: t('common.size') },
+    { key: 'isavailablefororder', label: t('item.orderable'), type: 'toggle' },
+    { key: 'amount', label: t('inventory.stock'), type: 'template' },
+    { key: 'warnLowAmount', label: t('inventory.minimumStock'), type: 'template', align: 'center' },
+    { key: 'price', label: t('inventory.price'), type: 'template', align: 'right' },
+    { key: 'priceChecked', label: t('inventory.priceChecked'), type: 'template' },
     {
       key: 'delete',
-      label: 'Löschen',
+      label: t('common.delete'),
       type: 'actions',
-      actions: [{ action: 'delete', icon: 'delete', label: 'Löschen' }],
+      actions: [{ action: 'delete', icon: 'delete', label: t('common.delete') }],
     },
   ];
 
@@ -93,12 +94,14 @@ export class InventoryComponent {
               .subscribe(
                 changed => {
                   this.messageService.showToast(
-                    item.name + ' ' + item.unitsize + ' wurde aktualisiert'
+                    t('inventory.updated', {
+                      name: item.name + ' ' + item.unitsize,
+                    })
                   );
                 },
                 err => {
                   this.messageService.showToast(
-                    'Fehler bei der Aktualisierung'
+                    t('inventory.updateFailed')
                   );
                 }
               );
@@ -127,13 +130,13 @@ export class InventoryComponent {
               err => {
                 if (err.error === 'item_exists') {
                   this.messageService.showAlert({
-                    message: 'Diese Artikelnummer existiert bereits!',
-                    title: 'Vorhandener Artikel',
-                    buttons: [{ name: 'Ok', value: 0 }],
+                    message: t('inventory.existsMessage'),
+                    title: t('inventory.existsTitle'),
+                    buttons: [{ name: t('common.ok'), value: 0 }],
                   });
                 } else {
                   this.messageService.showToast(
-                    'Ups! Etwas ist schiefgelaufen: ' + err.error
+                    t('common.somethingWrong', { error: err.error })
                   );
                 }
               }
@@ -193,13 +196,14 @@ export class InventoryComponent {
         let str = '';
         if (element.isavailablefororder) {
           str =
-            element.name + ' ' + element.unitsize + ' ist wieder bestellbar';
+            t('inventory.orderableAgain', {
+            name: element.name + ' ' + element.unitsize,
+          });
         } else {
           str =
-            element.name +
-            ' ' +
-            element.unitsize +
-            ' ist nicht mehr bestellbar';
+            t('inventory.notOrderable', {
+            name: element.name + ' ' + element.unitsize,
+          });
         }
         this.messageService.showToast(str);
       });
@@ -207,16 +211,14 @@ export class InventoryComponent {
 
   public deleteItem(element: Item) {
     const dial = this.messageService.showAlert({
-      title: 'Eintrag löschen',
+      title: t('common.entryDelete'),
       message:
-        'Willst du das Inventarelement ' +
-        element.name +
-        ' ' +
-        element.unitsize +
-        ' wirklich löschen?',
+        t('inventory.confirmDelete', {
+          name: element.name + ' ' + element.unitsize,
+        }),
       buttons: [
-        { name: 'Abbrechen', value: 0, raised: true },
-        { name: 'Löschen', value: 1 },
+        { name: t('common.cancel'), value: 0, raised: true },
+        { name: t('common.delete'), value: 1 },
       ],
     });
 
@@ -224,10 +226,9 @@ export class InventoryComponent {
       if (res.payload?.value === 1) {
         this.network.deleteItem(element.itemid).subscribe(res => {
           this.messageService.showToast(
-            element.name +
-              ' ' +
-              element.unitsize +
-              ' wurde erfolgreich gelöscht.'
+            t('inventory.deleted', {
+              name: element.name + ' ' + element.unitsize,
+            })
           );
           this.receiveNewData();
         });

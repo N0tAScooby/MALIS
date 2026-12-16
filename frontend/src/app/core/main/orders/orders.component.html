@@ -21,23 +21,23 @@
 </div>
 
 <malis-table
-  title="Bestellungen"
+  [title]="'orders.title' | t"
   [columns]="tableColumns"
   [rowsList]="allPurchases"
   [filterable]="true"
   [pageSizeOptions]="[25, 50, 100]"
   [pageSize]="25"
-  emptyText="Keine Bestellungen"
+  [emptyText]="'orders.empty' | t"
   viewId="orders"
   (rowClick)="openOrder($event)">
   <div tableActions class="statusSelect">
-    <span class="statusSelect__label">Bestellstatus</span>
+    <span class="statusSelect__label">{{ 'orders.statusFilter' | t }}</span>
     <mat-select
       [(ngModel)]="orderStatus"
       (selectionChange)="filterOrders()">
-      <mat-option value="all">Alle</mat-option>
-      <mat-option value="open">Offene</mat-option>
-      <mat-option value="closed">Geschlossene</mat-option>
+      <mat-option value="all">{{ 'orders.all' | t }}</mat-option>
+      <mat-option value="open">{{ 'orders.open' | t }}</mat-option>
+      <mat-option value="closed">{{ 'orders.closed' | t }}</mat-option>
     </mat-select>
   </div>
 </malis-table>

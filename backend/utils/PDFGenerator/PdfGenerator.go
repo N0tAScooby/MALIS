@@ -3,6 +3,7 @@ package pdfgenerator
 import (
 	"encoding/base64"
 	"fmt"
+	"github.com/N0tAScooby/MALIS/utils/I18n"
 	"strings"
 
 	"github.com/N0tAScooby/MALIS/utils/Branding"
@@ -105,7 +106,7 @@ func (i *InventoryPrintout) ReturnInventoryPrintoutPDFBytes() ([]byte, error) {
 
 	AddTitle(m, i.Title, "", "")
 
-	AddInventoryTable(m, i.InventoryItems, "Inventur")
+	AddInventoryTable(m, i.InventoryItems, I18n.T("pdf.inventory.tableName"))
 
 	buf, err := m.Output()
 	if err != nil {
@@ -147,7 +148,7 @@ func AddInventoryFooter(m pdf.Maroto, printoutDate string) {
 				})
 			})
 			m.Col(3, func() {
-				m.Text("Lagerbestand vom:", props.Text{
+				m.Text(I18n.T("pdf.stockAsOf"), props.Text{
 					Top:   6,
 					Style: consts.BoldItalic,
 					Size:  8,
@@ -194,7 +195,7 @@ func AddInventoryTable(m pdf.Maroto, inventoryitems [][]string, title string) {
 }
 
 func getInventoryTableHeader() []string {
-	return []string{"Artikel Nr.", "Artikel", "Variante", "Menge"}
+	return []string{I18n.T("pdf.column.itemNumber"), I18n.T("pdf.column.item"), I18n.T("pdf.column.variant"), I18n.T("pdf.column.amount")}
 }
 
 func (b *BillingData) ReturnBillingPDFBytes() ([]byte, error) {
@@ -206,7 +207,7 @@ func (b *BillingData) ReturnBillingPDFBytes() ([]byte, error) {
 
 	AddTitle(m, b.Title, b.Usage, b.BurdenAccountName)
 
-	AddBillingTable(m, b.OrderedItems, b.Total, "Bestellte Ware:")
+	AddBillingTable(m, b.OrderedItems, b.Total, I18n.T("pdf.orderedGoods"))
 
 	buf, err := m.Output()
 	if err != nil {
@@ -228,7 +229,7 @@ func AddBillingHeader(m pdf.Maroto, customer BillingCustomer, admin BillingCusto
 
 		m.Row(12, func() {
 			m.Col(5, func() {
-				m.Text(fmt.Sprintf("Rechnungsnummer: %04d", invoiceNumber), props.Text{
+				m.Text(I18n.T("pdf.invoiceNumber", "number", fmt.Sprintf("%04d", invoiceNumber)), props.Text{
 					Size:        10,
 					Top:         5,
 					Align:       consts.Left,
@@ -238,7 +239,7 @@ func AddBillingHeader(m pdf.Maroto, customer BillingCustomer, admin BillingCusto
 			})
 			m.ColSpace(2)
 			m.Col(5, func() {
-				m.Text("Bearbeitet von:", props.Text{
+				m.Text(I18n.T("pdf.processedBy"), props.Text{
 					Size:        10,
 					Align:       consts.Right,
 					Extrapolate: false,
@@ -263,7 +264,7 @@ func AddBillingHeader(m pdf.Maroto, customer BillingCustomer, admin BillingCusto
 		})
 		m.Row(12, func() {
 			m.Col(4, func() {
-				m.Text("Bestellt von:", props.Text{
+				m.Text(I18n.T("pdf.orderedBy"), props.Text{
 					Size:        10,
 					Align:       consts.Left,
 					Extrapolate: false,
@@ -311,7 +312,7 @@ func AddBillingFooter(m pdf.Maroto, orderDate string, handoutDate string) {
 				})
 			})
 			m.Col(3, func() {
-				m.Text("Ausgehändigt am:", props.Text{
+				m.Text(I18n.T("pdf.issuedOn"), props.Text{
 					Top:   6,
 					Style: consts.BoldItalic,
 					Size:  8,
@@ -359,7 +360,7 @@ func AddTitle(m pdf.Maroto, title string, usage string, burdenAccountName string
 
 	m.Row(10, func() {
 		m.Col(12, func() {
-			m.Text("Kostenstelle: "+burdenAccountName, props.Text{
+			m.Text(I18n.T("pdf.costCentre", "name", burdenAccountName), props.Text{
 				Top:   3,
 				Style: consts.Bold,
 				Align: consts.Center,
@@ -417,7 +418,7 @@ func AddBillingTable(m pdf.Maroto, orderedItems [][]string, total string, title 
 	m.Row(20, func() {
 		m.ColSpace(8)
 		m.Col(2, func() {
-			m.Text("Insgesamt:", props.Text{
+			m.Text(I18n.T("pdf.grandTotal"), props.Text{
 				Top:   5,
 				Style: consts.Bold,
 				Size:  10,
@@ -437,7 +438,7 @@ func AddBillingTable(m pdf.Maroto, orderedItems [][]string, total string, title 
 }
 
 func getBillingTableHeader() []string {
-	return []string{"Artikel Nr.", "Artikel", "Variante", "Menge", "Stück", "Gesamt"}
+	return []string{I18n.T("pdf.column.itemNumber"), I18n.T("pdf.column.item"), I18n.T("pdf.column.variant"), I18n.T("pdf.column.amount"), I18n.T("pdf.column.unitPrice"), I18n.T("pdf.column.total")}
 }
 
 // PickListData is the input for the "Sammelliste" PDF: no prices, but a blank
@@ -461,7 +462,7 @@ func (p *PickListData) ReturnPickListPDFBytes() ([]byte, error) {
 
 	AddTitle(m, p.Title, p.Usage, p.BurdenAccountName)
 
-	AddPickListTable(m, p.PickItems, "Bestellte Ware:")
+	AddPickListTable(m, p.PickItems, I18n.T("pdf.orderedGoods"))
 
 	buf, err := m.Output()
 	if err != nil {
@@ -483,7 +484,7 @@ func AddPickListHeader(m pdf.Maroto, customer BillingCustomer, orderNumber int64
 
 		m.Row(12, func() {
 			m.Col(5, func() {
-				m.Text(fmt.Sprintf("Bestellnummer: %06d", orderNumber), props.Text{
+				m.Text(I18n.T("pdf.orderNumber", "number", fmt.Sprintf("%06d", orderNumber)), props.Text{
 					Size:        10,
 					Top:         5,
 					Align:       consts.Left,
@@ -493,7 +494,7 @@ func AddPickListHeader(m pdf.Maroto, customer BillingCustomer, orderNumber int64
 			})
 			m.ColSpace(2)
 			m.Col(5, func() {
-				m.Text("Bestellt von:", props.Text{
+				m.Text(I18n.T("pdf.orderedBy"), props.Text{
 					Size:        10,
 					Align:       consts.Right,
 					Extrapolate: false,
@@ -519,7 +520,7 @@ func AddPickListHeader(m pdf.Maroto, customer BillingCustomer, orderNumber int64
 		})
 		m.Row(8, func() {
 			m.Col(5, func() {
-				m.Text("Bestellt am:", props.Text{
+				m.Text(I18n.T("pdf.orderedOn"), props.Text{
 					Size:        10,
 					Align:       consts.Left,
 					Extrapolate: false,
@@ -592,7 +593,7 @@ func AddPickListTable(m pdf.Maroto, pickItems [][]string, title string) {
 }
 
 func getPickListTableHeader() []string {
-	return []string{"Artikel Nr.", "Artikel", "Variante", "Bestellt", "Ausgegeben"}
+	return []string{I18n.T("pdf.column.itemNumber"), I18n.T("pdf.column.item"), I18n.T("pdf.column.variant"), I18n.T("pdf.column.ordered"), I18n.T("pdf.column.issued")}
 }
 
 func getDarkGrayColor() color.Color {

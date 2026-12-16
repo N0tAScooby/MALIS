@@ -1,10 +1,10 @@
 <malis-table
-  title="Benutzer"
+  [title]="'users.title' | t"
   [columns]="tableColumns"
   [rowsList]="allusers"
   [filterable]="true"
   [pageSizeOptions]="[10, 20, 50]"
-  emptyText="Keine Benutzer gefunden"
+  [emptyText]="'users.empty' | t"
   viewId="users"
   [cardIcon]="cardIcon"
   (rowClick)="editUser($event)"
@@ -12,13 +12,13 @@
   <ng-template malisCell="account" let-element let-value="value">
     <span class="accountCell">
       @if (element.is_oidc) {
-      <span class="oidcBadge" title="OIDC-Konto (neu)">{{
+      <span class="oidcBadge" [title]="'users.oidcHint' | t">{{
         branding.config.accountName
       }}</span>
       } @if (!element.is_oidc) {
-      <span class="legacyLabel">Alt</span>
+      <span class="legacyLabel">{{ 'users.legacy' | t }}</span>
       } @if (element.linked_to_old) {
-      <mat-icon class="linkIcon" title="Mit altem Profil verknüpft">link</mat-icon>
+      <mat-icon class="linkIcon" [title]="'users.linkedHint' | t">link</mat-icon>
       }
     </span>
   </ng-template>

@@ -1,10 +1,10 @@
 <malis-table
-  title="Email Versand Liste"
+  [title]="'mails.title' | t"
   [columns]="tableColumns"
   [rowsList]="mails"
   [filterable]="true"
   [pageSizeOptions]="[10, 20, 50]"
-  emptyText="Keine Mails in der Warteschlange"
+  [emptyText]="'mails.empty' | t"
   viewId="email-queue"
   [cardIcon]="cardIcon">
   <ng-template malisCell="has_attachment" let-element let-value="value">

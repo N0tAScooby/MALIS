@@ -16,6 +16,7 @@ import {
   MalisCellEvent,
   MalisTableColumn,
 } from 'src/app/shared/malis-table/malis-table.component';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-burden-accounts',
@@ -28,13 +29,13 @@ export class BurdenAccountsComponent {
   public allAccounts: BurdenAccount[] = [];
 
   public tableColumns: MalisTableColumn[] = [
-    { key: 'kst', label: 'KST' },
-    { key: 'name', label: 'Name' },
+    { key: 'kst', label: t('costCentre.number') },
+    { key: 'name', label: t('common.name') },
     {
       key: 'delete',
-      label: 'Löschen',
+      label: t('common.delete'),
       type: 'actions',
-      actions: [{ action: 'delete', icon: 'delete', label: 'Löschen' }],
+      actions: [{ action: 'delete', icon: 'delete', label: t('common.delete') }],
     },
   ];
 
@@ -77,7 +78,7 @@ export class BurdenAccountsComponent {
               },
               err => {
                 this.messageService.showToast(
-                  'Ups! Etwas ist schiefgelaufen: ' + err.error
+                  t('common.somethingWrong', { error: err.error })
                 );
               }
             );
@@ -94,16 +95,14 @@ export class BurdenAccountsComponent {
 
   public deleteBurdenAccount(element: BurdenAccount) {
     const dial = this.messageService.showAlert({
-      title: 'Eintrag löschen',
+      title: t('common.entryDelete'),
       message:
-        'Willst du die Kostenstelle ' +
-        element.kst +
-        ' ' +
-        element.name +
-        ' wirklich löschen?',
+        t('costCentre.confirmDelete', {
+          name: element.kst + ' ' + element.name,
+        }),
       buttons: [
-        { name: 'Abbrechen', value: 0, raised: true },
-        { name: 'Löschen', value: 1 },
+        { name: t('common.cancel'), value: 0, raised: true },
+        { name: t('common.delete'), value: 1 },
       ],
     });
 
@@ -113,7 +112,9 @@ export class BurdenAccountsComponent {
           .deleteBurdenAccount(element.burden_account_id)
           .subscribe(res => {
             this.messageService.showToast(
-              element.kst + ' ' + element.name + ' wurde erfolgreich gelöscht.'
+              t('costCentre.deleted', {
+                name: element.kst + ' ' + element.name,
+              })
             );
             this.receiveNewData();
           });

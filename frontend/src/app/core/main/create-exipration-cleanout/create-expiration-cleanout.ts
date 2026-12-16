@@ -22,6 +22,7 @@ import {
   NetworkService,
 } from 'src/app/services/network-service/network.service';
 import { ExpirationDialogComponent } from '../../dialogs/expiration-dialog/expiration-dialog.component';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-create-order-dialog',
@@ -63,11 +64,11 @@ export class CreateExpirationCleanoutComponent {
 
   public cancel() {
     const alert = this.messageService.showAlert({
-      title: 'Ausbuchung abbrechen?',
-      message: 'Willst du die Ausbuchung abbrechen?',
+      title: t('cleanout.cancelTitle'),
+      message: t('cleanout.cancelMessage'),
       buttons: [
-        { name: 'Zurück zur Ausbuchung', value: 1, raised: true },
-        { name: 'Ausbuchung abbrechen', value: 0 },
+        { name: t('cleanout.back'), value: 1, raised: true },
+        { name: t('cleanout.cancel'), value: 0 },
       ],
     });
     alert.subscribe(res => {
@@ -122,7 +123,7 @@ export class CreateExpirationCleanoutComponent {
         this.data.setExpirationWorkingList(null);
         this.router.navigate(['home/expirationcleanout']);
       },
-      'Ausbuchung erfolgreich hinzugefügt.'
+      t('cleanout.added')
     );
   }
 
@@ -133,12 +134,12 @@ export class CreateExpirationCleanoutComponent {
     const isBokked = this.workingList.find(a => !a.isBooked);
     if (isBokked) {
       const alert = this.messageService.showAlert({
-        title: 'Ausbuchung ausführen',
+        title: t('cleanout.runTitle'),
         message:
-          'Es wurde für mind. 1 Eintrag kein Bestand aktulasiert. Möchtest du die Ausbuchung trotzdem durchführen?',
+          t('cleanout.runMessage'),
         buttons: [
-          { name: 'Abbrechen', value: 0, raised: true },
-          { name: 'Ausbuchung durchführen', value: 1, raised: false },
+          { name: t('common.cancel'), value: 0, raised: true },
+          { name: t('cleanout.run'), value: 1, raised: false },
         ],
       });
       alert.subscribe(res => {

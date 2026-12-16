@@ -1,4 +1,7 @@
 {
   "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "resolveJsonModule": true
+  },
   "files": ["src/demo/main.ts", "src/polyfills.ts"]
 }

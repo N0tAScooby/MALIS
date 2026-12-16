@@ -8,21 +8,21 @@
       src="branding/category1.svg" />
     {{ branding.config.categories[0].title }}</mat-card-title
   >
-  <p>Hier werden alle bestellbaren Artikel aufgelistet.</p>
+  <p>{{ 'newOrder.intro' | t }}</p>
   <!-- <h3>Alle betellbaren Artikel</h3> -->
   <div class="tableSearch">
     <mat-form-field appearance="outline" style="padding-left: 24px">
-      <mat-label>Suchen</mat-label>
+      <mat-label>{{ 'common.search' | t }}</mat-label>
       <input
         matInput
         (keyup)="applyFilter($event)"
-        placeholder="Artikel durchsuchen"
+        [placeholder]="'common.searchItems' | t"
         #input />
     </mat-form-field>
     <div class="spacer"></div>
     <div style="color: black">
       <button mat-button color="white" (click)="scrollToShoppingCart()">
-        <mat-icon>arrow_downward</mat-icon> Runter zum Warenkorb
+        <mat-icon>arrow_downward</mat-icon> {{ 'newOrder.toCart' | t }}
         <!-- <mat-icon>shopping_cart</mat-icon> -->
       </button>
     </div>
@@ -30,19 +30,19 @@
   <div mat-dialog-content class="fixActionRow">
     <table mat-table class="table" [dataSource]="dataSource">
       <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <th mat-header-cell *matHeaderCellDef>{{ 'common.name' | t }}</th>
         <td mat-cell *matCellDef="let element" class="correctcursor">
           {{ element.name }}
         </td>
       </ng-container>
       <ng-container matColumnDef="size">
-        <th mat-header-cell *matHeaderCellDef>Größe</th>
+        <th mat-header-cell *matHeaderCellDef>{{ 'common.size' | t }}</th>
         <td mat-cell *matCellDef="let element" class="correctcursor">
           {{ element.unitsize }}
         </td>
       </ng-container>
       <ng-container matColumnDef="amount">
-        <th style="width: 10%" mat-header-cell *matHeaderCellDef>Menge</th>
+        <th style="width: 10%" mat-header-cell *matHeaderCellDef>{{ 'common.amount' | t }}</th>
         <td mat-cell *matCellDef="let element" style="display: inline-flex">
           <malis-qty-stepper
             [(ngModel)]="element.wantedamount"
@@ -56,24 +56,24 @@
   <div class="spacer"></div>
 </mat-card>
 <mat-card appearance="outlined" style="margin: 16px" class="mat-elevation-z8">
-  <h2>Warenkorb</h2>
+  <h2>{{ 'newOrder.cart' | t }}</h2>
   <!-- </mat-card> -->
   <div mat-dialog-content class="fixActionRow" id="sc">
     <table mat-table class="table" [dataSource]="shoppingCart">
       <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <th mat-header-cell *matHeaderCellDef>{{ 'common.name' | t }}</th>
         <td mat-cell *matCellDef="let element" class="correctcursor">
           {{ element.name }}
         </td>
       </ng-container>
       <ng-container matColumnDef="size">
-        <th mat-header-cell *matHeaderCellDef>Größe</th>
+        <th mat-header-cell *matHeaderCellDef>{{ 'common.size' | t }}</th>
         <td mat-cell *matCellDef="let element" class="correctcursor">
           {{ element.unitsize }}
         </td>
       </ng-container>
       <ng-container matColumnDef="amount">
-        <th style="width: 10%" mat-header-cell *matHeaderCellDef>Menge</th>
+        <th style="width: 10%" mat-header-cell *matHeaderCellDef>{{ 'common.amount' | t }}</th>
         <td mat-cell *matCellDef="let element" style="display: inline-flex">
           <malis-qty-stepper
             [(ngModel)]="element.wantedamount"
@@ -84,7 +84,7 @@
             class="mat-cell"
             style="text-align: center"
             [attr.colspan]="displayedColumns.length">
-            <h3 style="margin-top: 5px">Der Warenkorb ist leer</h3>
+            <h3 style="margin-top: 5px">{{ 'newOrder.cartEmpty' | t }}</h3>
           </td>
         </tr>
       </ng-container>
@@ -98,7 +98,7 @@
 <mat-card appearance="outlined" style="margin: 16px" class="mat-elevation-z8">
   <div mat-dialog-actions>
     <mat-form-field appearance="outline" style="width: 100%; display: block">
-      <mat-label>Nutzungszweck</mat-label>
+      <mat-label>{{ 'order.usage' | t }}</mat-label>
       <input
         required="true"
         type="text"
@@ -109,10 +109,10 @@
         [(ngModel)]="usage" />
     </mat-form-field>
     <mat-form-field appearance="outline" style="width: 70%; display: block">
-      <mat-label>Kostenstelle *</mat-label>
+      <mat-label>{{ 'newOrder.costCentre' | t }}</mat-label>
       <mat-select
         [(ngModel)]="selectedBurdenAccount"
-        value="Kostenstelle auswählen">
+        [value]="'newOrder.chooseCostCentre' | t">
         @for (burdenAccount of this.burdenAccounts; track burdenAccount) {
         <mat-option [value]="burdenAccount">{{
           burdenAccount.kst + '-' + burdenAccount.name
@@ -121,7 +121,7 @@
       </mat-select>
     </mat-form-field>
     <mat-form-field appearance="outline" style="width: 100%; display: block">
-      <mat-label>Kommentar</mat-label>
+      <mat-label>{{ 'common.comment' | t }}</mat-label>
       <input
         type="text"
         class="form-control"
@@ -129,13 +129,13 @@
         name="value"
         [(ngModel)]="comment" />
     </mat-form-field>
-    <button mat-button (click)="cancel()">Abbrechen</button>
+    <button mat-button (click)="cancel()">{{ 'common.cancel' | t }}</button>
     <button
       color="primary"
       (click)="createOrder()"
       mat-raised-button
       [disabled]="checkEmptyShoppingCart() < 1 || usage.length < 1">
-      Bestellung aufgeben
+      {{ 'newOrder.submit' | t }}
     </button>
   </div>
 </mat-card>

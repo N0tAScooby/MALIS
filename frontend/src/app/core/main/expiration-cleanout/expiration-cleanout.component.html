@@ -1,10 +1,10 @@
 <malis-table
-  title="Ausbuchung"
+  [title]="'cleanout.title' | t"
   [columns]="tableColumns"
   [rowsList]="allItems"
   [filterable]="true"
   [pageSizeOptions]="[10, 20, 50]"
-  emptyText="Keine Ausbuchungen vorhanden"
+  [emptyText]="'cleanout.empty' | t"
   viewId="expiration-cleanout"
   [cardIcon]="cardIcon"
   (rowClick)="showDetails($event)"
@@ -16,13 +16,13 @@
     [actions]="[
       {
         action: 'create',
-        label: 'Ausbuchung durchführen',
+        label: ('cleanout.start' | t),
         icon: 'add',
         mobileIconOnly: true
       },
       {
         action: 'report',
-        label: 'Bestandsbericht',
+        label: ('cleanout.stockReport' | t),
         icon: 'description',
         type: 'ghost',
         mobileIconOnly: true

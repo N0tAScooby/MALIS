@@ -4,9 +4,9 @@
       <img class="brandlogo" alt="Logo" src="branding/logo.png" />
 
       @if (!this.profileMissing) {
-      <div class="anmeldung">Anmeldung</div>
+      <div class="anmeldung">{{ 'login.title' | t }}</div>
       } @if (this.profileMissing) {
-      <div class="anmeldung">Registrierung</div>
+      <div class="anmeldung">{{ 'login.registrationTitle' | t }}</div>
       } @if (!this.profileMissing) {
       <app-login></app-login>
       } @if (this.profileMissing) {

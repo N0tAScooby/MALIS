@@ -5,6 +5,7 @@ package Branding
 
 import (
 	"fmt"
+	"github.com/N0tAScooby/MALIS/utils/I18n"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -14,9 +15,9 @@ import (
 )
 
 const (
-	defaultName           = "MALIS"
-	defaultPrimaryColor   = "#1f5f99"
-	defaultDir            = "/branding"
+	defaultName         = "MALIS"
+	defaultPrimaryColor = "#1f5f99"
+	defaultDir          = "/branding"
 )
 
 // Category holds the texts of one of the two order categories. Their icons are
@@ -53,16 +54,16 @@ var hexColor = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
 // Get reads the branding from the environment.
 func Get() Branding {
 	b := Branding{
-		Name:           env("BRAND_NAME", defaultName),
-		PrimaryColor:   color("BRAND_PRIMARY_COLOR", defaultPrimaryColor),
-		Description:    env("BRAND_DESCRIPTION", "Portal für Bestellungen aus dem Lager."),
-		LoginHint:      env("BRAND_LOGIN_HINT", "Anmeldung mit dem Konto deiner Organisation."),
-		AccountName:    env("BRAND_ACCOUNT_NAME", "SSO"),
-		Address:        env("BRAND_ADDRESS", ""),
-		PublicURL:      strings.TrimRight(env("PUBLIC_URL", env("OIDC_FRONTEND_URL", "http://localhost:4200")), "/"),
-		Dir:            env("BRANDING_DIR", defaultDir),
+		Name:         env("BRAND_NAME", defaultName),
+		PrimaryColor: color("BRAND_PRIMARY_COLOR", defaultPrimaryColor),
+		Description:  env("BRAND_DESCRIPTION", I18n.T("branding.description")),
+		LoginHint:    env("BRAND_LOGIN_HINT", I18n.T("branding.loginHint")),
+		AccountName:  env("BRAND_ACCOUNT_NAME", "SSO"),
+		Address:      env("BRAND_ADDRESS", ""),
+		PublicURL:    strings.TrimRight(env("PUBLIC_URL", env("OIDC_FRONTEND_URL", "http://localhost:4200")), "/"),
+		Dir:          env("BRANDING_DIR", defaultDir),
 	}
-	b.Categories = [2]Category{category(1, "Material"), category(2, "Ausrüstung")}
+	b.Categories = [2]Category{category(1, I18n.T("branding.category1Name")), category(2, I18n.T("branding.category2Name"))}
 	// the dark colour of mails and PDFs follows the primary colour unless set
 	b.SecondaryColor = color("BRAND_SECONDARY_COLOR", darken(b.PrimaryColor, 45))
 	b.ShortName = env("BRAND_SHORT_NAME", b.Name)
@@ -117,8 +118,8 @@ func category(id int, defaultName string) Category {
 	name := env(prefix+"NAME", defaultName)
 	return Category{
 		ShortName: name,
-		Button:    env(prefix+"BUTTON", name+" bestellen"),
-		Title:     env(prefix+"TITLE", "Neue Bestellung: "+name),
+		Button:    env(prefix+"BUTTON", I18n.T("branding.categoryButton", "name", name)),
+		Title:     env(prefix+"TITLE", I18n.T("branding.categoryTitle", "name", name)),
 	}
 }
 

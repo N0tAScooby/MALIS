@@ -8,6 +8,7 @@ import {
   ItemBackend,
   NetworkService,
 } from 'src/app/services/network-service/network.service';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -79,13 +80,13 @@ export class AddItemToOrderComponent {
       err => {
         if (err.error === 'order_closed') {
           this.messageService.showAlert({
-            message: 'Diese Bestellung wurde bereits geschlossen',
-            title: 'Geschlossene Bestellung',
-            buttons: [{ name: 'Ok', value: 0 }],
+            message: t('addItems.closedMessage'),
+            title: t('addItems.closedTitle'),
+            buttons: [{ name: t('common.ok'), value: 0 }],
           });
         } else {
           this.messageService.showToast(
-            'Ups! Etwas ist schiefgelaufen: ' + err.error
+            t('common.somethingWrong', { error: err.error })
           );
         }
       }

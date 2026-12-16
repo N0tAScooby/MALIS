@@ -1,0 +1,72 @@
+package I18n
+
+// german holds every backend text. It is the fallback for anything a
+// strings.json does not override; languages/en.json must list the same keys.
+var german = map[string]string{
+	// default texts of the BRAND_* settings
+	"branding.description":    "Portal für Bestellungen aus dem Lager.",
+	"branding.loginHint":      "Anmeldung mit dem Konto deiner Organisation.",
+	"branding.category1Name":  "Material",
+	"branding.category2Name":  "Ausrüstung",
+	"branding.categoryButton": "{name} bestellen",
+	"branding.categoryTitle":  "Neue Bestellung: {name}",
+
+	// written into the database when a user is anonymized
+	"data.anonymizedFirstName": "Gelöschter",
+	"data.anonymizedLastName":  "Nutzer",
+
+	"mail.greeting":             "Mit freundlichen Grüßen",
+	"mail.troubleText":          "Falls der {ACTION}-Knopf bei ihnen nicht funktioniert, kopieren Sie folgenden Link und fügen Sie ihn in einem Browser ein.",
+	"mail.order.title":          "{product} Bestellbestätigung",
+	"mail.order.intro":          "Vielen Dank für deine Bestellung. Hier findest du deine bestellte Ware aufgelistet.",
+	"mail.order.instructions":   "Du kannst deine Bestellung hier einsehen:",
+	"mail.order.button":         "Zur Bestellung",
+	"mail.order.subject":        "Neue Bestellung-{usage}",
+	"mail.order.attachment":     "Bestellungsbestätigung.pdf",
+	"mail.billing.title":        "{product} Rechnung / Lieferschein",
+	"mail.billing.intro":        "Rechung / Lieferschein für Bestellung",
+	"mail.billing.instructions": "Du kannst die Rechnung / Lieferschein auch in deinem Account sehen.",
+	"mail.billing.button":       "Zum Login",
+	"mail.billing.subject":      "Rechnung {brand} - {organisation}",
+	"mail.billing.attachment":   "Rechnung.pdf",
+	"mail.reminder.title":       "{product} Wöchentliche Bestellungseinsicht",
+	"mail.reminder.intro":       "Zu Bearbeitende Bestellungen",
+	"mail.reminder.subject":     "Offene Bestellungen",
+	"mail.column.item":          "Artikel",
+	"mail.column.variant":       "Variante",
+	"mail.column.amount":        "Menge",
+	"mail.column.organisation":  "Organisation",
+	"mail.column.usage":         "Nutzungszweck",
+	"mail.column.orderedBy":     "Besteller",
+	"mail.column.date":          "Datum",
+
+	"pdf.money":               "{amount}€",
+	"pdf.column.itemNumber":   "Artikel Nr.",
+	"pdf.column.item":         "Artikel",
+	"pdf.column.variant":      "Variante",
+	"pdf.column.amount":       "Menge",
+	"pdf.column.unitPrice":    "Stück",
+	"pdf.column.total":        "Gesamt",
+	"pdf.column.ordered":      "Bestellt",
+	"pdf.column.issued":       "Ausgegeben",
+	"pdf.orderedGoods":        "Bestellte Ware:",
+	"pdf.grandTotal":          "Insgesamt:",
+	"pdf.costCentre":          "Kostenstelle: {name}",
+	"pdf.costCentreMissing":   "Nicht verfügbar",
+	"pdf.processedBy":         "Bearbeitet von:",
+	"pdf.orderedBy":           "Bestellt von:",
+	"pdf.orderedOn":           "Bestellt am:",
+	"pdf.issuedOn":            "Ausgehändigt am:",
+	"pdf.stockAsOf":           "Lagerbestand vom:",
+	"pdf.invoiceNumber":       "Rechnungsnummer: {number}",
+	"pdf.orderNumber":         "Bestellnummer: {number}",
+	"pdf.invoice.title":       "Rechnung / Lieferschein",
+	"pdf.pickList.title":      "Übersichtsliste",
+	"pdf.inventory.title":     "Inventur vom {date}",
+	"pdf.inventory.tableName": "Inventur",
+
+	// download names suggested by the server
+	"filename.invoice":   "Rechnung",
+	"filename.pickList":  "Sammelliste",
+	"filename.inventory": "Inventur",
+}
