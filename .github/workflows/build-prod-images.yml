@@ -11,6 +11,10 @@ permissions:
   contents: read
   packages: write
 
+# One publish at a time, so an older commit cannot overwrite "latest".
+concurrency:
+  group: publish-images
+
 jobs:
   publish:
     runs-on: ubuntu-latest

@@ -11,3 +11,9 @@ updates:
     schedule:
       interval: "daily"
     target-branch: "main"
+    # Packages that must move together go into one pull request
+    groups:
+      angular:
+        patterns: ["@angular/*"]
+      lint:
+        patterns: ["angular-eslint", "@angular-eslint/*", "typescript-eslint", "eslint*"]
