@@ -1,6 +1,6 @@
 <div>
   <div style="margin-top: 1.5rem;">
-    <h3>Folgende Informationen werden noch für die Registrierung benötigt:</h3>
+    <h3>{{ 'register.intro' | t }}</h3>
     <form [formGroup]="secondForm" (ngSubmit)="createprofile()">
       <p>
         <mat-form-field appearance="outline">
@@ -8,7 +8,7 @@
             type="text"
             (input)="checkSecondFormValid()"
             matInput
-            placeholder="Vorname"
+            [placeholder]="'common.firstName' | t"
             formControlName="firstname" />
         </mat-form-field>
       </p>
@@ -19,7 +19,7 @@
             type="text"
             (input)="checkSecondFormValid()"
             matInput
-            placeholder="Nachname"
+            [placeholder]="'common.lastName' | t"
             formControlName="lastname" />
         </mat-form-field>
       </p>
@@ -30,7 +30,7 @@
             type="text"
             (input)="checkSecondFormValid()"
             matInput
-            placeholder="Organisation"
+            [placeholder]="'common.organisation' | t"
             formControlName="organisation" />
         </mat-form-field>
       </p>
@@ -40,7 +40,7 @@
           <input
             type="text"
             matInput
-            placeholder="Telefonnummer"
+            [placeholder]="'common.telephone' | t"
             formControlName="telephone"
             maxlength="20" />
         </mat-form-field>
@@ -52,7 +52,7 @@
         [disabled]="!registerBackupPossible"
         mat-raised-button
         color="primary">
-        Registrierung abschließen
+        {{ 'register.submit' | t }}
       </button>
     </form>
   </div>

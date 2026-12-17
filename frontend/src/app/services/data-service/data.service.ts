@@ -3,6 +3,8 @@ import { Order } from 'src/app/core/main/orders/orders.component';
 import { firstValueFrom } from 'rxjs';
 import { MessageService } from '../message-service/message.service';
 import { NetworkService } from '../network-service/network.service';
+import { formatDate } from '@angular/common';
+import { currentLocale, t } from 'src/app/i18n/i18n';
 
 @Injectable({
   providedIn: 'root',
@@ -84,12 +86,12 @@ export class DataService {
       const link = document.createElement('a');
       link.href = downloadURL;
       link.download =
-        'Rechnung für Bestellung vom ' +
-        DataService.formatDate(new Date(orderdate)) +
-        '.pdf';
+        t('file.invoice', {
+        date: DataService.formatDate(new Date(orderdate)),
+      });
       link.click();
     } else {
-      this.message.showToast('Rechnung wurde erfolgreich erstellt.');
+      this.message.showToast(t('file.invoiceCreated'));
     }
   }
 
@@ -98,21 +100,13 @@ export class DataService {
     const link = document.createElement('a');
     link.href = downloadURL;
     link.download =
-      'Sammelliste für Bestellung vom ' +
-      DataService.formatDate(new Date(orderdate)) +
-      '.pdf';
+      t('file.pickList', {
+        date: DataService.formatDate(new Date(orderdate)),
+      });
     link.click();
   }
 
-  static formatDate(inputDate: any) {
-    let date = inputDate.getDate();
-    let month = inputDate.getMonth() + 1;
-    const year = inputDate.getFullYear();
-
-    date = date.toString().padStart(2, '0');
-
-    month = month.toString().padStart(2, '0');
-
-    return `${date}/${month}/${year}`;
+  static formatDate(inputDate: Date) {
+    return formatDate(inputDate, t('format.fileDate'), currentLocale());
   }
 }

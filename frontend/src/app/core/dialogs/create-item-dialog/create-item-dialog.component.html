@@ -1,14 +1,14 @@
 @if (!editing) {
-<h1 mat-dialog-title>Neues Element hinzufügen</h1>
+<h1 mat-dialog-title>{{ 'itemDialog.addTitle' | t }}</h1>
 } @if (editing) {
-<h1 mat-dialog-title>Element bearbeiten</h1>
+<h1 mat-dialog-title>{{ 'itemDialog.editTitle' | t }}</h1>
 }
 
 <div mat-dialog-content>
   <form class="example-form">
     <div class="input">
       <mat-form-field appearance="outline">
-        <mat-label>Artikel Nr.</mat-label>
+        <mat-label>{{ 'item.number' | t }}</mat-label>
         <input
           matInput
           [(ngModel)]="item.manufacturer_id"
@@ -18,7 +18,7 @@
     </div>
     <div class="input">
       <mat-form-field appearance="outline">
-        <mat-label>Name</mat-label>
+        <mat-label>{{ 'common.name' | t }}</mat-label>
         <input
           matInput
           [(ngModel)]="item.name"
@@ -28,7 +28,7 @@
     </div>
     <div class="input">
       <mat-form-field appearance="outline">
-        <mat-label>Lieferant</mat-label>
+        <mat-label>{{ 'item.supplier' | t }}</mat-label>
         <input
           matInput
           [(ngModel)]="item.deliverer"
@@ -39,7 +39,7 @@
 
     <div class="input">
       <mat-form-field appearance="outline">
-        <mat-label>Größe</mat-label>
+        <mat-label>{{ 'common.size' | t }}</mat-label>
         <input
           name="size"
           matInput
@@ -50,7 +50,7 @@
 
     <div class="input">
       <mat-form-field appearance="outline">
-        <mat-label>Anzahl</mat-label>
+        <mat-label>{{ 'common.count' | t }}</mat-label>
         <input
           matInput
           [(ngModel)]="item.amount"
@@ -65,7 +65,7 @@
 
     <div class="input">
       <mat-form-field appearance="outline">
-        <mat-label>Gewünschter Mindestbestand</mat-label>
+        <mat-label>{{ 'itemDialog.minimumStock' | t }}</mat-label>
         <input
           matInput
           [(ngModel)]="item.wantedamount"
@@ -83,12 +83,12 @@
       <!-- {{item.keywords}}
       <mat-label>Alternative Suchwörter</mat-label> -->
       <div class="additionalsearchDiv" appearance="outline">
-        <label for="first">Alternative Suchwörter</label>
+        <label for="first">{{ 'itemDialog.keywords' | t }}</label>
         <!-- <mat-label>Alternative Suchwörter</mat-label> -->
         <!-- <button>asydf</button> -->
         <div class="existingKeywords">
           @if (this.item.keyowrdsArray?.length == 0) {
-          <p style="margin-left: 13px">Noch keine Suchwörter vorhanden</p>
+          <p style="margin-left: 13px">{{ 'itemDialog.noKeywords' | t }}</p>
           } @for (keyword of item.keyowrdsArray; track keyword) {
           <div class="keyword">
             {{ keyword }}
@@ -105,18 +105,18 @@
             name="keywords"
             type="string"
             class="form-control"
-            placeholder=" Neues Suchwort"
+            [placeholder]="'itemDialog.newKeyword' | t"
             oninput="validity.valid||(value='');"
             [value]="newKeyword" />
           <button style="margin-right: 20px" (click)="addKeyword()" mat-button>
-            Hinzufügen
+            {{ 'itemDialog.addKeyword' | t }}
           </button>
         </div>
       </div>
     </div>
 
     <div class="input">
-      <mat-label>Bestellbar</mat-label>
+      <mat-label>{{ 'item.orderable' | t }}</mat-label>
       <mat-slide-toggle
         name="bestellbar"
         [(ngModel)]="item.isavailablefororder"
@@ -126,12 +126,12 @@
 </div>
 
 <div mat-dialog-actions>
-  <button mat-button (click)="cancel()">Abbrechen</button>
+  <button mat-button (click)="cancel()">{{ 'common.cancel' | t }}</button>
   @if (!editing) {
-  <button color="primary" (click)="additem()" mat-raised-button>Anlegen</button>
+  <button color="primary" (click)="additem()" mat-raised-button>{{ 'common.create' | t }}</button>
   } @if (editing) {
   <button color="primary" (click)="changeItem()" mat-raised-button>
-    Änderungen speichern
+    {{ 'itemDialog.saveChanges' | t }}
   </button>
   }
 </div>

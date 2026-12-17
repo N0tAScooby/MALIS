@@ -12,6 +12,7 @@ import { DataService } from 'src/app/services/data-service/data.service';
 import { AuthService } from 'src/app/services/auth-service/auth.service';
 import { MessageService } from 'src/app/services/message-service/message.service';
 import { BrandingService } from 'src/app/services/branding-service/branding.service';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-orders',
@@ -55,7 +56,7 @@ export class OrdersComponent implements OnInit {
     const cols: MalisTableColumn[] = [
       {
         key: 'category',
-        label: 'Kategorie',
+        label: t('orders.category'),
         type: 'img',
         width: '60px',
         get: (o: Order) =>
@@ -63,20 +64,20 @@ export class OrdersComponent implements OnInit {
             ? 'branding/category2.svg'
             : 'branding/category1.svg',
       },
-      { key: 'date', label: 'Datum', type: 'date' },
-      { key: 'usage', label: 'Zweck', width: '38%' },
+      { key: 'date', label: t('common.date'), type: 'date' },
+      { key: 'usage', label: t('orders.purpose'), width: '38%' },
       {
         key: 'name',
-        label: 'Name',
+        label: t('common.name'),
         get: (o: Order) => `${o.firstname}, ${o.lastname}`,
       },
     ];
     if (isAdmin) {
-      cols.push({ key: 'organisation', label: 'Organisation' });
+      cols.push({ key: 'organisation', label: t('common.organisation') });
     }
     cols.push({
       key: 'progressStatus',
-      label: 'Status',
+      label: t('common.status'),
       type: 'badge',
       badgeState: (o: Order) => (o.isclosed ? 'closed' : 'open'),
     });

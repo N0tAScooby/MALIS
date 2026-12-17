@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { t } from 'src/app/i18n/i18n';
 
 /** Suchleiste mit Lupe — ersetzt die 10 kopierten "Suchen"-mat-form-fields. */
 @Component({
@@ -25,7 +26,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
   ],
 })
 export class MalisSearchFieldComponent implements OnDestroy {
-  @Input() placeholder = 'Tabelle durchsuchen';
+  @Input() placeholder = t('common.searchTable');
   @Input() debounceMs = 250;
   @Output() filter = new EventEmitter<string>();
 

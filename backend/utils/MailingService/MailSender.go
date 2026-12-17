@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/base64"
 	"fmt"
+	"github.com/N0tAScooby/MALIS/utils/I18n"
 	"io/ioutil"
 	"os"
 	"strings"
@@ -86,10 +87,10 @@ func QueueOpenOrderReminderMail(Q sqlcmodels.Queries, logger *Logger.Logger) {
 	for _, order := range openOrders {
 		if order.Category == 1 {
 			mailTable = append(mailTable, []hermes.Entry{
-				{Key: "Organisation", Value: order.Organisation},
-				{Key: "Nutzungszweck", Value: order.Usage.ValueOrZero()},
-				{Key: "Besteller", Value: fmt.Sprintf("%v %v", order.Firstname, order.Lastname)},
-				{Key: "Datum", Value: order.Date.Format("02.01.2006")},
+				{Key: I18n.T("mail.column.organisation"), Value: order.Organisation},
+				{Key: I18n.T("mail.column.usage"), Value: order.Usage.ValueOrZero()},
+				{Key: I18n.T("mail.column.orderedBy"), Value: fmt.Sprintf("%v %v", order.Firstname, order.Lastname)},
+				{Key: I18n.T("mail.column.date"), Value: I18n.Date(order.Date)},
 			})
 		}
 	}
@@ -101,7 +102,7 @@ func QueueOpenOrderReminderMail(Q sqlcmodels.Queries, logger *Logger.Logger) {
 
 	reminderMail := Mail{
 		Emailtype: "ReminderMail",
-		Subject:   "Offene Bestellungen",
+		Subject:   I18n.T("mail.reminder.subject"),
 		Admin:     null.NewInt(0, false),
 		Sentto:    "",
 		Html:      html,
@@ -126,10 +127,10 @@ func QueueOpenOrderReminderMail(Q sqlcmodels.Queries, logger *Logger.Logger) {
 	for _, order := range openOrders {
 		if order.Category == 2 {
 			mailTable = append(mailTable, []hermes.Entry{
-				{Key: "Organisation", Value: order.Organisation},
-				{Key: "Nutzungszweck", Value: order.Usage.ValueOrZero()},
-				{Key: "Besteller", Value: fmt.Sprintf("%v %v", order.Firstname, order.Lastname)},
-				{Key: "Datum", Value: order.Date.Format("02.01.2006")},
+				{Key: I18n.T("mail.column.organisation"), Value: order.Organisation},
+				{Key: I18n.T("mail.column.usage"), Value: order.Usage.ValueOrZero()},
+				{Key: I18n.T("mail.column.orderedBy"), Value: fmt.Sprintf("%v %v", order.Firstname, order.Lastname)},
+				{Key: I18n.T("mail.column.date"), Value: I18n.Date(order.Date)},
 			})
 		}
 	}
@@ -140,7 +141,7 @@ func QueueOpenOrderReminderMail(Q sqlcmodels.Queries, logger *Logger.Logger) {
 
 	reminderMail = Mail{
 		Emailtype: "ReminderMail",
-		Subject:   "Offene Bestellungen",
+		Subject:   I18n.T("mail.reminder.subject"),
 		Admin:     null.NewInt(0, false),
 		Sentto:    "",
 		Html:      html,
@@ -274,9 +275,9 @@ func SendMail(smtpClient *mail.SMTPClient, unsentMail sqlcmodels.GetUnsentMailsR
 
 		var fileName string
 		if unsentMail.Emailtype == "BillingMail" {
-			fileName = "Rechnung.pdf"
+			fileName = I18n.T("mail.billing.attachment")
 		} else if unsentMail.Emailtype == "OrderReceipt" {
-			fileName = "Bestellungsbestätigung.pdf"
+			fileName = I18n.T("mail.order.attachment")
 		}
 		file := mail.File{
 			FilePath: f.Name(),

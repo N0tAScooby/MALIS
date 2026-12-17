@@ -15,6 +15,7 @@ import { EditUserComponent } from '../../dialogs/edit-user/edit-user.component';
 import { MalisCellEvent, MalisTableColumn } from 'src/app/shared/malis-table/malis-table.component';
 import { Order } from '../orders/orders.component';
 import { BrandingService } from 'src/app/services/branding-service/branding.service';
+import { roleLabel, t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-users',
@@ -26,23 +27,23 @@ import { BrandingService } from 'src/app/services/branding-service/branding.serv
 export class UsersComponent implements OnInit {
   private allusers: User[] = [];
   public tableColumns: MalisTableColumn[] = [
-    { key: 'account', label: 'Konto', type: 'template' },
-    { key: 'lastname', label: 'Nachname' },
-    { key: 'firstname', label: 'Vorname' },
-    { key: 'organisation', label: 'Organisation' },
-    { key: 'email', label: 'E-mail' },
-    { key: 'telephone', label: 'Telefonnummer' },
-    { key: 'role', label: 'Rolle' },
+    { key: 'account', label: t('users.account'), type: 'template' },
+    { key: 'lastname', label: t('common.lastName') },
+    { key: 'firstname', label: t('common.firstName') },
+    { key: 'organisation', label: t('common.organisation') },
+    { key: 'email', label: t('common.email') },
+    { key: 'telephone', label: t('common.telephone') },
+    { key: 'role', label: t('common.role'), get: (u: User) => roleLabel(u.role) },
     {
       key: 'isblocked',
-      label: 'Ist Blockiert',
-      get: (u: User) => (u.isblocked ? 'Ja' : 'Nein'),
+      label: t('users.blocked'),
+      get: (u: User) => (u.isblocked ? t('common.yes') : t('common.no')),
     },
     {
       key: 'edit',
-      label: 'Bearbeiten',
+      label: t('common.edit'),
       type: 'actions',
-      actions: [{ action: 'edit', icon: 'edit', label: 'Bearbeiten' }],
+      actions: [{ action: 'edit', icon: 'edit', label: t('common.edit') }],
     },
   ];
   public cardIcon = (_row: User) => 'person';

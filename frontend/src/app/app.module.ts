@@ -39,9 +39,9 @@ import { createBurdenAccountDialogComponent } from './core/dialogs/create-burden
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { CreateOrderDialogComponent } from './core/dialogs/create-order-dialog/create-order-dialog.component';
-import { registerLocaleData } from '@angular/common';
-import localeDe from '@angular/common/locales/de';
-import localeDeExtra from '@angular/common/locales/extra/de';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { currentLocale } from './i18n/i18n';
+import { MalisPaginatorIntl } from './i18n/paginator-intl';
 import { EditOrderDialogComponent } from './core/dialogs/edit-order-dialog/edit-order-dialog.component';
 import { HandoutsComponent } from './core/main/handouts/handouts.component';
 import { OrderDetailsComponent } from './core/main/order-details/order-details.component';
@@ -63,8 +63,6 @@ import { BurdenAccountsComponent } from './core/main/burden-accounts/burden-acco
 import { NewClothesOrderComponent } from './core/main/user-specific-pages/new-clothes-order/new-clothes-order.component';
 import { UserLinkingComponent } from './core/main/user-linking/user-linking.component';
 import { BrandingService } from './services/branding-service/branding.service';
-
-registerLocaleData(localeDe, 'de-DE', localeDeExtra);
 
 @NgModule({
   declarations: [
@@ -123,7 +121,9 @@ registerLocaleData(localeDe, 'de-DE', localeDeExtra);
     MatSelectModule,
   ],
   providers: [
-    { provide: LOCALE_ID, useValue: 'de-DE' },
+    // read after the app initializer below has loaded the language
+    { provide: LOCALE_ID, useFactory: currentLocale },
+    { provide: MatPaginatorIntl, useClass: MalisPaginatorIntl },
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideAppInitializer(() => inject(BrandingService).load()),
   ],

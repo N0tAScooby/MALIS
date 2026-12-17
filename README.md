@@ -112,7 +112,8 @@ Backups, Updates und Serverumzüge beschreibt
 Namen, Texte, Bestellkategorien, Adresse und Farben sind
 `BRAND_*`-Umgebungsvariablen
 ([Beispiel](deploy/enviroments/branding.env.example)); Logos kommen nach
-[branding/](branding/README.md).
+[branding/](branding/README.md). Für Englisch oder eigene Formulierungen kommt
+dort eine `strings.json` dazu ([languages](languages/README.md), Englisch).
 
 ## Projektstruktur
 

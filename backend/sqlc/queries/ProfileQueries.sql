@@ -47,9 +47,9 @@ Update profile SET role=$1 WHERE profileid=$2;
 -- DSGVO: replaces all personal data of a profile. The organisation is kept so
 -- orders, handouts and invoices stay attributable; the role is reset and the
 -- profile blocked so it can never be used again.
-UPDATE profile SET firstname='Gelöschter', lastname='Nutzer', telephone=NULL,
+UPDATE profile SET firstname=sqlc.arg(firstname), lastname=sqlc.arg(lastname), telephone=NULL,
   role='user', isblocked=true, deleted_at=now()
-WHERE profileid=$1;
+WHERE profileid=sqlc.arg(profileid);
 
 -- name: AnonymizeSupertokensUserForProfile :exec
 UPDATE supertokens_emailpassword_users

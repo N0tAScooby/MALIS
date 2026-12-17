@@ -10,7 +10,7 @@ a self-hosted warehouse and ordering system for volunteer organisations.
 Members order what they need, the warehouse team hands it out, and stock,
 invoices and notifications follow.
 
-### [▶ Try the live demo](https://n0tascooby.github.io/MALIS/)
+### [▶ Try the live demo](https://n0tascooby.github.io/MALIS/?lang=en)
 
 *Runs entirely in your browser with fictional data. No account needed. Switch
 between administrator, warehouse team and member at the bottom right.*
@@ -25,7 +25,8 @@ between administrator, warehouse team and member at the bottom right.*
 
 </div>
 
-> The user interface is German.
+> MALIS is German by default. An English translation is included, see
+> [languages](languages/README.md).
 
 ## Features
 
@@ -111,7 +112,8 @@ For backups, updates and server moves see [docs/operations.md](docs/operations.m
 
 Names, texts, order categories, address and colours are `BRAND_*` environment
 variables ([example](deploy/enviroments/branding.env.example)); logos go into
-[branding/](branding/README.md).
+[branding/](branding/README.md). For English or your own wording add a
+`strings.json` there ([languages](languages/README.md)).
 
 ## Project layout
 

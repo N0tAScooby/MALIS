@@ -1,12 +1,12 @@
-<h1 mat-dialog-title>Bestellung fertigstellen</h1>
+<h1 mat-dialog-title>{{ 'completeOrder.title' | t }}</h1>
 <div mat-dialog-content>
   <table>
     <tr>
-      <th>Name</th>
-      <th>Größe</th>
-      <th>Alle vorhanden</th>
-      <th>Menge</th>
-      <th>Preis in €</th>
+      <th>{{ 'common.name' | t }}</th>
+      <th>{{ 'common.size' | t }}</th>
+      <th>{{ 'completeOrder.allAvailable' | t }}</th>
+      <th>{{ 'common.amount' | t }}</th>
+      <th>{{ 'common.priceInEuro' | t }}</th>
     </tr>
     @for (item of purchasedItems; track item) {
     <tr>
@@ -54,10 +54,10 @@
 </div>
 
 <div mat-dialog-actions>
-  <button mat-button (click)="cancel()">Abbrechen</button>
+  <button mat-button (click)="cancel()">{{ 'common.cancel' | t }}</button>
   <!-- <button mat-button (click)="cancel()">Abbrechen</button> -->
   <!-- <button color="primary"  *ngIf="!editing" (click)="additem()" mat-button >Anlegen</button> -->
   <button color="primary" (click)="saveOrderStauts()" mat-button>
-    Ausgeben
+    {{ 'completeOrder.issue' | t }}
   </button>
 </div>

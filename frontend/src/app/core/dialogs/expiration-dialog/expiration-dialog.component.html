@@ -1,31 +1,31 @@
-<h2>Ausbuchung abschließen</h2>
+<h2>{{ 'expiry.title' | t }}</h2>
 
 <!-- <p>{{this.data.item.wantedamount}}</p> -->
 <table>
   <tr>
-    <td>gezählte Anzahl:</td>
+    <td>{{ 'expiry.counted' | t }}</td>
     <td>{{ this.data.item.wantedamount }}</td>
   </tr>
 
   <tr>
-    <td>vorgesehener Bestand:</td>
+    <td>{{ 'expiry.expected' | t }}</td>
     <td>{{ this.data.item.amount }}</td>
   </tr>
 
   @if (this.data.item.amount - this.data.item.wantedamount == 0) {
   <tr class="green">
-    <td>Differenz:</td>
+    <td>{{ 'expiry.difference' | t }}</td>
     <td>{{ this.data.item.amount - this.data.item.wantedamount }}</td>
   </tr>
   } @if ((this.data.item.amount - this.data.item.wantedamount < 5) &&
   this.data.item.amount - this.data.item.wantedamount != 0) {
   <tr class="orange">
-    <td>Differenz:</td>
+    <td>{{ 'expiry.difference' | t }}</td>
     <td>{{ this.data.item.amount - this.data.item.wantedamount }}</td>
   </tr>
   } @if (this.data.item.amount - this.data.item.wantedamount > 5) {
   <tr class="red">
-    <td>Differenz:</td>
+    <td>{{ 'expiry.difference' | t }}</td>
     <td>{{ this.data.item.amount - this.data.item.wantedamount }}</td>
   </tr>
   }
@@ -33,20 +33,20 @@
 
 <div style="margin-left: 18px; margin-top: 15px">
   @if (this.data.item.amount - this.data.item.wantedamount > 5) {
-  <p style="color: red">Achtung! Der Bestand weicht um mehr als 5 ab!</p>
+  <p style="color: red">{{ 'expiry.warning' | t }}</p>
   }
   <button
     style="margin-right: 5px"
     color="primary"
     (click)="closeDialog()"
     mat-button>
-    Abbrechen
+    {{ 'common.cancel' | t }}
   </button>
 
   <button
     color="primary"
     (click)="correctAmount(this.data.item.wantedamount)"
     mat-raised-button>
-    Neuen Bestand auf {{ this.data.item.wantedamount }} korrigieren
+    {{ 'expiry.correct' | t: { amount: this.data.item.wantedamount } }}
   </button>
 </div>

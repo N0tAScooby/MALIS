@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"github.com/N0tAScooby/MALIS/utils/I18n"
 	"io/ioutil"
 	"time"
 
@@ -75,13 +76,13 @@ func GetInventoryPrintout(DBQueries *sqlcmodels.Queries, oidcSubject string) (st
 	}
 
 	inventoryStruct := pdfgenerator.InventoryPrintout{
-		Title: fmt.Sprintf("Inventur vom %s", time.Now().Format("02_01_2006")),
+		Title: I18n.T("pdf.inventory.title", "date", I18n.Date(time.Now())),
 		Admin: pdfgenerator.BillingCustomer{
 			Organisation: profile.Organisation,
 			Firstname:    profile.Firstname,
 			Lastname:     profile.Lastname,
 		},
-		PrintoutDate:   time.Now().Format("02.01.2006"),
+		PrintoutDate:   I18n.Date(time.Now()),
 		InventoryItems: inventoryItems,
 	}
 
@@ -90,7 +91,7 @@ func GetInventoryPrintout(DBQueries *sqlcmodels.Queries, oidcSubject string) (st
 		return "", err
 	}
 
-	f, err := ioutil.TempFile("./Inventurausdrucke", fmt.Sprintf("Inventur-%s.pdf", inventoryStruct.PrintoutDate))
+	f, err := ioutil.TempFile("./Inventurausdrucke", "Inventur-*.pdf")
 	if err != nil {
 		return "", err
 	}

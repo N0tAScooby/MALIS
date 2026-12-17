@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"github.com/N0tAScooby/MALIS/utils/I18n"
 	"io/ioutil"
 	"math"
 
@@ -101,9 +102,9 @@ func CreatePurchase(S *sql.DB, Q *sqlcmodels.Queries, params Data, oidcSubject, 
 		}
 
 		mailTable = append(mailTable, []hermes.Entry{
-			{Key: "Artikel", Value: itemInfo.Name},
-			{Key: "Variante", Value: itemInfo.Unitsize},
-			{Key: "Menge", Value: fmt.Sprintf("%d", item.Amount)},
+			{Key: I18n.T("mail.column.item"), Value: itemInfo.Name},
+			{Key: I18n.T("mail.column.variant"), Value: itemInfo.Unitsize},
+			{Key: I18n.T("mail.column.amount"), Value: fmt.Sprintf("%d", item.Amount)},
 		})
 
 		purchaseditemsparams = sqlcmodels.FillPurchasedItemsParams{
@@ -132,7 +133,7 @@ func CreatePurchase(S *sql.DB, Q *sqlcmodels.Queries, params Data, oidcSubject, 
 	// send mail to user
 	orderMail := MailingService.Mail{
 		Emailtype: "OrderReceipt",
-		Subject:   fmt.Sprintf("Neue Bestellung-%v", params.Usage),
+		Subject:   I18n.T("mail.order.subject", "usage", params.Usage),
 		Admin:     null.NewInt(0, false),
 		Sentto:    userInfoEmail,
 		Html:      html,
@@ -460,14 +461,14 @@ func GetPickListPDF(Q *sqlcmodels.Queries, orderid int32) (string, error) {
 	}
 
 	pickList := pdfgenerator.PickListData{
-		Title: "Übersichtsliste",
+		Title: I18n.T("pdf.pickList.title"),
 		Customer: pdfgenerator.BillingCustomer{
 			Organisation: order.Organisation,
 			Firstname:    order.Firstname,
 			Lastname:     order.Lastname,
 		},
 		OrderNumber:       int64(orderid),
-		OrderDate:         order.Date.Format("02.01.2006"),
+		OrderDate:         I18n.Date(order.Date),
 		Usage:             order.Usage.ValueOrZero(),
 		BurdenAccountName: "",
 		PickItems:         pickItems,
@@ -576,17 +577,15 @@ func createBillingDataStruct(Q *sqlcmodels.Queries, orderid int32, customer pdfg
 			row.Name,
 			row.Unitsize,
 			fmt.Sprint(row.Amount),
-			fmt.Sprintf("%.2f€", float64(priceCents)/100),
-			fmt.Sprintf("%.2f€", float64(itemTotalCents)/100),
+			money(priceCents),
+			money(itemTotalCents),
 		})
 
 		totalCents += itemTotalCents
 	}
 
-	totalEuros := float64(totalCents) / 100
-
 	var burdenAccount sqlcmodels.BurdenAccount
-	burdenAccount.Name = "Nicht verfügbar" // in case we don't have one this will display in the Bill
+	burdenAccount.Name = I18n.T("pdf.costCentreMissing") // in case we don't have one this will display in the Bill
 	if order.BurdenAccountID.Valid {
 		burdenAccount, err = Q.GetBurdenAccountByID(context.Background(), num.FromColumn(order.BurdenAccountID.ValueOrZero()))
 		if err != nil {
@@ -595,15 +594,20 @@ func createBillingDataStruct(Q *sqlcmodels.Queries, orderid int32, customer pdfg
 	}
 
 	return pdfgenerator.BillingData{
-		Title:             "Rechnung / Lieferschein",
+		Title:             I18n.T("pdf.invoice.title"),
 		Customer:          pdfgenerator.BillingCustomer{Organisation: customer.Organisation, Firstname: customer.Firstname, Lastname: customer.Lastname},
 		Admin:             pdfgenerator.BillingCustomer{Firstname: handout.Firstname, Lastname: handout.Lastname, Organisation: handout.Organisation},
-		OrderDate:         handout.Purchasedate.ValueOrZero().Format("02.01.2006"),
-		HandoutDate:       handout.Handoutdate.Format("02.01.2006"),
+		OrderDate:         I18n.Date(handout.Purchasedate.ValueOrZero()),
+		HandoutDate:       I18n.Date(handout.Handoutdate),
 		OrderedItems:      orderedItems,
-		Total:             fmt.Sprintf("%.2f€", totalEuros),
+		Total:             money(totalCents),
 		InvoiceNumber:     int64(orderid),
 		Usage:             order.Usage.ValueOrZero(),
 		BurdenAccountName: burdenAccount.Name,
 	}, nil
+}
+
+// money formats an amount in cents for the billing PDF.
+func money(cents int64) string {
+	return I18n.T("pdf.money", "amount", fmt.Sprintf("%.2f", float64(cents)/100))
 }

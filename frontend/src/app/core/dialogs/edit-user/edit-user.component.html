@@ -1,39 +1,39 @@
-<h2>Benutzer bearbeiten</h2>
+<h2>{{ 'editUser.title' | t }}</h2>
 
 <table>
   <tr>
-    <td>Vorname</td>
+    <td>{{ 'common.firstName' | t }}</td>
     <td>{{ this.user.firstname }}</td>
   </tr>
 
   <tr>
-    <td>Nachname</td>
+    <td>{{ 'common.lastName' | t }}</td>
     <td>{{ this.user.lastname }}</td>
   </tr>
 
   <tr>
-    <td>Organisation</td>
+    <td>{{ 'common.organisation' | t }}</td>
     <td>{{ this.user.organisation }}</td>
   </tr>
 
   <tr>
-    <td>E-mail</td>
+    <td>{{ 'common.email' | t }}</td>
     <td>{{ this.user.email }}</td>
   </tr>
 
   <tr>
-    <td>Telefonnummer</td>
+    <td>{{ 'common.telephone' | t }}</td>
     <td>{{ this.user.telephone }}</td>
   </tr>
 
   <tr>
-    <td>Blockieren</td>
+    <td>{{ 'editUser.block' | t }}</td>
     <mat-slide-toggle
       [(ngModel)]="this.user.selectedBlocked"></mat-slide-toggle>
   </tr>
 
   <tr>
-    <td>Rolle</td>
+    <td>{{ 'common.role' | t }}</td>
     <mat-select [(value)]="this.user.selectedRole">
       <!-- <mat-option [value]="food.value">
       {{food.viewValue}}
@@ -41,7 +41,7 @@
       <!-- <mat-option [value]="'USER'">Benutzer</mat-option> -->
       <!-- <mat-option [value]="'ADMIN'">Administrator</mat-option> -->
       @for (role of this.roles; track role) {
-      <mat-option [value]="role">{{ role }}</mat-option>
+      <mat-option [value]="role">{{ role | roleLabel }}</mat-option>
       }
     </mat-select>
     <!-- <td>{{this.user.role}}</td> -->
@@ -52,12 +52,12 @@
     mat-button
     color="warn"
     class="anonymizeButton"
-    title="Name und Telefonnummer unwiderruflich anonymisieren, Login-Verknüpfung aufheben"
+    [title]="'editUser.anonymizeHint' | t"
     (click)="confirmAnonymize()">
-    Anonymisieren
+    {{ 'editUser.anonymize' | t }}
   </button>
-  <button mat-button (click)="close()">Abbrechen</button>
+  <button mat-button (click)="close()">{{ 'common.cancel' | t }}</button>
   <button class="saveButton" color="primary" mat-button (click)="updateUser()">
-    Speichern
+    {{ 'common.save' | t }}
   </button>
 </div>

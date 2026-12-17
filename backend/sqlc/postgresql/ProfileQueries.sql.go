@@ -13,16 +13,22 @@ import (
 )
 
 const anonymizeProfile = `-- name: AnonymizeProfile :exec
-UPDATE profile SET firstname='Gelöschter', lastname='Nutzer', telephone=NULL,
+UPDATE profile SET firstname=$1, lastname=$2, telephone=NULL,
   role='user', isblocked=true, deleted_at=now()
-WHERE profileid=$1
+WHERE profileid=$3
 `
+
+type AnonymizeProfileParams struct {
+	Firstname string `json:"firstname"`
+	Lastname  string `json:"lastname"`
+	Profileid int32  `json:"profileid"`
+}
 
 // DSGVO: replaces all personal data of a profile. The organisation is kept so
 // orders, handouts and invoices stay attributable; the role is reset and the
 // profile blocked so it can never be used again.
-func (q *Queries) AnonymizeProfile(ctx context.Context, profileid int32) error {
-	_, err := q.db.ExecContext(ctx, anonymizeProfile, profileid)
+func (q *Queries) AnonymizeProfile(ctx context.Context, arg AnonymizeProfileParams) error {
+	_, err := q.db.ExecContext(ctx, anonymizeProfile, arg.Firstname, arg.Lastname, arg.Profileid)
 	return err
 }
 

@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
+import { setLanguage } from 'src/app/i18n/i18n';
 import { environment } from 'src/environments/environment';
 
-/** Installation specific texts and colour, configured on the backend (BRAND_*). */
+/** Installation specific texts, language and colour, configured on the backend. */
 export interface Category {
   button: string;
   title: string;
@@ -17,6 +18,9 @@ export interface Branding {
   primaryColor: string;
   /** texts for the stored category ids 1 and 2, in that order */
   categories: Category[];
+  /** from the installation's strings.json, absent for plain German */
+  locale?: string;
+  strings?: Record<string, string>;
 }
 
 const DEFAULT_BRANDING: Branding = {
@@ -55,8 +59,9 @@ export class BrandingService {
         this.config = { ...DEFAULT_BRANDING, ...(await response.json()) };
       }
     } catch (error) {
-      console.warn('Branding konnte nicht geladen werden', error);
+      console.warn('Could not load the branding', error);
     }
+    await setLanguage(this.config.locale, this.config.strings);
     document.title = this.config.name;
     document.documentElement.style.setProperty(
       '--malis-primary',

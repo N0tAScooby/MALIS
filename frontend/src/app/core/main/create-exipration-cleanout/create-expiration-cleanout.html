@@ -1,15 +1,14 @@
 <mat-card appearance="outlined" style="margin: 16px" class="mat-elevation-z8">
-  <h1 mat-dialog-title>Ausbuchung durchführen</h1>
+  <h1 mat-dialog-title>{{ 'cleanout.start' | t }}</h1>
   <p>
-    Gebe hier für jeden Artikel die Anzahl ein, die du gezählt hast. Der Bestand
-    wird im Anschluss abgeglichen.
+    {{ 'cleanout.intro' | t }}
   </p>
   <div mat-dialog-content>
     <table>
       <tr>
-        <th>Name</th>
-        <th>Größe</th>
-        <th>gezählte Anzahl</th>
+        <th>{{ 'common.name' | t }}</th>
+        <th>{{ 'common.size' | t }}</th>
+        <th>{{ 'cleanout.countedColumn' | t }}</th>
         <th></th>
       </tr>
       @for (item of workingList; track item) {
@@ -27,7 +26,7 @@
             color="primary"
             (click)="singleItemChanged(item)"
             mat-raised-button>
-            Ausbuchen
+            {{ 'cleanout.bookOut' | t }}
           </button>
         </td>
         } @if (item.isBooked) {
@@ -36,7 +35,7 @@
             color="primary"
             (click)="removeItemFromWorkingList(item)"
             mat-button>
-            Rückgänig
+            {{ 'cleanout.undo' | t }}
           </button>
         </td>
         }
@@ -45,7 +44,7 @@
     </table>
 
     <mat-form-field appearance="outline" style="width: 100%">
-      <mat-label>Kommentar</mat-label>
+      <mat-label>{{ 'common.comment' | t }}</mat-label>
       <input
         type="text"
         class="form-control"
@@ -56,9 +55,9 @@
   </div>
 
   <div mat-dialog-actions>
-    <button mat-button (click)="cancel()">Abbrechen</button>
+    <button mat-button (click)="cancel()">{{ 'common.cancel' | t }}</button>
     <button color="primary" (click)="checkAllItemsSet()" mat-button>
-      Ausbuchung abschließen
+      {{ 'cleanout.complete' | t }}
     </button>
   </div>
 </mat-card>

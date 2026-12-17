@@ -1,10 +1,10 @@
 <malis-table
-  title="Bestand"
+  [title]="'inventory.title' | t"
   [columns]="tableColumns"
   [rowsList]="allItems"
   [filterable]="true"
   [pageSizeOptions]="[10, 20, 50]"
-  emptyText="Keine Einträge im Bestand"
+  [emptyText]="'inventory.empty' | t"
   viewId="inventory"
   [cardIcon]="cardIcon"
   (rowClick)="editItem($event)"
@@ -16,7 +16,7 @@
     [actions]="[
       {
         action: 'create',
-        label: 'Neuen Eintrag erstellen',
+        label: ('common.entryCreate' | t),
         icon: 'add',
         mobileIconOnly: true
       }
@@ -41,7 +41,7 @@
 
   <ng-template malisCell="price" let-item>
     @if (item.price != null) {
-    <span>{{ item.price | number : '1.2-2' }} €</span>
+    <span>{{ 'format.money' | t: { amount: (item.price | number: '1.2-2') } }}</span>
     } @else {
     <span>—</span>
     }
@@ -49,9 +49,9 @@
 
   <ng-template malisCell="priceChecked" let-item>
     @if (item.price_updated_at) {
-    <span>{{ item.price_updated_at | date : 'dd.MM.yyyy' }}</span>
+    <span>{{ item.price_updated_at | date : 'mediumDate' }}</span>
     } @else {
-    nie
+    {{ 'inventory.never' | t }}
     }
   </ng-template>
 </malis-table>

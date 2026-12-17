@@ -1,8 +1,8 @@
 <mat-card appearance="outlined" class="mainCard">
-  <mat-card-title>Meine Informationen</mat-card-title>
+  <mat-card-title>{{ 'personal.title' | t }}</mat-card-title>
   <table style="width: 100%">
     <tr>
-      <td style="width: 50%">Name</td>
+      <td style="width: 50%">{{ 'common.name' | t }}</td>
       @if (!this.editing) {
       <td style="width: 50%">{{ user.firstname }} {{ user.lastname }}</td>
       } @if (this.editing) {
@@ -13,7 +13,7 @@
             class="form-control"
             matInput
             name="value"
-            placeholder="Vorname"
+            [placeholder]="'common.firstName' | t"
             [(ngModel)]="user.firstname" />
         </mat-form-field>
         <mat-form-field appearance="outline">
@@ -22,18 +22,18 @@
             class="form-control"
             matInput
             name="value"
-            placeholder="Nachname"
+            [placeholder]="'common.lastName' | t"
             [(ngModel)]="user.lastname" />
         </mat-form-field>
       </td>
       }
     </tr>
     <tr>
-      <td style="width: 50%">E-mail</td>
+      <td style="width: 50%">{{ 'common.email' | t }}</td>
       <td style="width: 50%">{{ user.email }}</td>
     </tr>
     <tr>
-      <td style="width: 50%">Organisation</td>
+      <td style="width: 50%">{{ 'common.organisation' | t }}</td>
       @if (!this.editing) {
       <td style="width: 50%">{{ user.organisation }}</td>
       } @if (this.editing) {
@@ -44,14 +44,14 @@
             class="form-control"
             matInput
             name="value"
-            placeholder="Organisation"
+            [placeholder]="'common.organisation' | t"
             [(ngModel)]="user.organisation" />
         </mat-form-field>
       </td>
       }
     </tr>
     <tr>
-      <td style="width: 50%">Telefonnummer</td>
+      <td style="width: 50%">{{ 'common.telephone' | t }}</td>
       @if (!this.editing) {
       <td style="width: 50%">{{ user.telephone }}</td>
       } @if (this.editing) {
@@ -62,7 +62,7 @@
             class="form-control"
             matInput
             name="value"
-            placeholder="Telefonnummer"
+            [placeholder]="'common.telephone' | t"
             [(ngModel)]="user.telephone"
             maxlength="20" />
         </mat-form-field>
@@ -74,11 +74,11 @@
   <div class="button">
     @if (!this.editing) {
     <button (click)="startEditing()" color="primary" type="submit" mat-button>
-      Persönliche Daten ändern
+      {{ 'personal.changeData' | t }}
     </button>
     } @if (this.editing) {
     <button (click)="startEditing()" color="primary" mat-button>
-      Abbrechen
+      {{ 'common.cancel' | t }}
     </button>
     } @if (this.editing) {
     <button
@@ -86,17 +86,17 @@
       color="primary"
       type="submit"
       mat-raised-button>
-      Geänderte Daten speichern
+      {{ 'personal.saveChanges' | t }}
     </button>
     }
   </div>
 </mat-card>
 
 <mat-card appearance="outlined" class="mainCard">
-  <mat-card-title>Konto löschen</mat-card-title>
+  <mat-card-title>{{ 'personal.deleteTitle' | t }}</mat-card-title>
   <mat-card-content>
     <p class="deleteInfo">
-      Du kannst dein Konto in MALIS jederzeit selbst löschen.
+      {{ 'personal.deleteInfo' | t }}
     </p>
   </mat-card-content>
   <div class="button">
@@ -107,7 +107,7 @@
       [disabled]="deleting || editing"
       (click)="confirmDeleteAccount()">
       <mat-icon>delete_forever</mat-icon>
-      Konto löschen
+      {{ 'personal.deleteTitle' | t }}
     </button>
   </div>
 </mat-card>

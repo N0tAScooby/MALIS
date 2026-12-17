@@ -1,14 +1,14 @@
 @if (!editing) {
-<h1 mat-dialog-title>Neues Element hinzufügen</h1>
+<h1 mat-dialog-title>{{ 'itemDialog.addTitle' | t }}</h1>
 } @if (editing) {
-<h1 mat-dialog-title>Element bearbeiten</h1>
+<h1 mat-dialog-title>{{ 'itemDialog.editTitle' | t }}</h1>
 }
 
 <div mat-dialog-content>
   <form class="example-form">
     <div class="input">
       <mat-form-field appearance="outline">
-        <mat-label>KST</mat-label>
+        <mat-label>{{ 'costCentre.number' | t }}</mat-label>
         <input
           matInput
           [(ngModel)]="burdenAccount.kst"
@@ -18,7 +18,7 @@
     </div>
     <div class="input">
       <mat-form-field appearance="outline">
-        <mat-label>Name</mat-label>
+        <mat-label>{{ 'common.name' | t }}</mat-label>
         <input
           matInput
           [(ngModel)]="burdenAccount.name"
@@ -30,8 +30,8 @@
 </div>
 
 <div mat-dialog-actions>
-  <button mat-button (click)="cancel()">Abbrechen</button>
+  <button mat-button (click)="cancel()">{{ 'common.cancel' | t }}</button>
   <button color="primary" (click)="addBurdenAccount()" mat-raised-button>
-    Anlegen
+    {{ 'common.create' | t }}
   </button>
 </div>

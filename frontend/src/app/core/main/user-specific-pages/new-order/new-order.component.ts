@@ -20,6 +20,7 @@ import {
   NetworkService,
 } from 'src/app/services/network-service/network.service';
 import { BrandingService } from 'src/app/services/branding-service/branding.service';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-new-order',
@@ -120,7 +121,7 @@ export class NewOrderComponent implements OnInit {
           // this.dialogRef.close({ cancel: false });
           this.router.navigate(['home/orders']);
           this.message.showToast(
-            'Die Bestellung wurde erfolgreich aufgegeben.'
+            t('newOrder.placed')
           );
           this.clearStorage();
           this.canLeave = true;
@@ -128,11 +129,11 @@ export class NewOrderComponent implements OnInit {
         err => {
           if (err.error == 'no_items_in_order') {
             this.message.showToast(
-              'Die Bestellung hat keine Einträge und wurde nicht erstellt.'
+              t('order.noItems')
             );
           } else if (err.error == 'item_not_for_order') {
             this.message.showToast(
-              'Die Bestellung enthält Einträge, welche nicht bestellt werden können.'
+              t('order.notOrderable')
             );
           }
         }
@@ -162,12 +163,12 @@ export class NewOrderComponent implements OnInit {
   confirmDialog() {
     return new Promise<boolean>(resolve => {
       const dialogRef = this.messageService.showAlert({
-        title: 'Bestellung abbrechen?',
+        title: t('newOrder.cancelTitle'),
         buttons: [
-          { name: 'Nein', value: 1, raised: true },
-          { name: 'Ja', value: 0, raised: false },
+          { name: t('common.no'), value: 1, raised: true },
+          { name: t('common.yes'), value: 0, raised: false },
         ],
-        message: 'Möchtest du die Bestellung abbrechen?',
+        message: t('newOrder.cancelMessage'),
       });
       dialogRef.subscribe(res => {
         if (res.payload?.value == 0) {

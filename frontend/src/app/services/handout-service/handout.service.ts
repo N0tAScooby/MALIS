@@ -5,6 +5,7 @@ import {
   NotEnoughItemsError,
 } from '../network-service/network.service';
 import { MessageService } from '../message-service/message.service';
+import { t } from 'src/app/i18n/i18n';
 
 // Books a handout and offers "Trotzdem buchen" (force=true) if stock is short.
 // Not part of NetworkService to avoid an import cycle with MessageService.
@@ -24,7 +25,7 @@ export class HandoutService {
   ): void {
     this.network.createHandout(params, false).subscribe(
       () => {
-        this.message.showToast(successMessage ?? 'Artikel erfolgreich ausgegeben');
+        this.message.showToast(successMessage ?? t('handout.issued'));
         onSuccess();
       },
       err => this.handleError(err, params, onSuccess, successMessage)
@@ -40,17 +41,19 @@ export class HandoutService {
     const body = err?.error as NotEnoughItemsError | undefined;
     if (body?.error === 'not_enough_items_in_storage' && body.shortages) {
       const list = body.shortages
-        .map(s => `${s.name}: ${s.in_storage}/${s.requested} vorrätig`)
+        .map(s => t('handout.shortage', {
+          name: s.name,
+          inStorage: s.in_storage,
+          requested: s.requested,
+        }))
         .join('\n');
       const ref = this.message.showAlert({
-        title: 'Nicht genug Artikel',
+        title: t('handout.shortageTitle'),
         message:
-          'Folgende Artikel sind nicht ausreichend im Lager:\n' +
-          list +
-          '\n\nTrotzdem buchen? Die betroffenen Artikel werden im Bestand auf 0 gesetzt.',
+          t('handout.shortageMessage', { list }),
         buttons: [
-          { name: 'Abbrechen', value: 0 },
-          { name: 'Trotzdem buchen', value: 1, raised: true },
+          { name: t('common.cancel'), value: 0 },
+          { name: t('handout.forceButton'), value: 1, raised: true },
         ],
       });
       ref.subscribe(res => {
@@ -58,13 +61,13 @@ export class HandoutService {
           this.network.createHandout(params, true).subscribe(
             () => {
               this.message.showToast(
-                successMessage ?? 'Artikel erfolgreich ausgegeben'
+                successMessage ?? t('handout.issued')
               );
               onSuccess();
             },
             forceErr => {
               this.message.showToast(
-                'Ups! Etwas ist schiefgelaufen: ' + forceErr.error
+                t('common.somethingWrong', { error: forceErr.error })
               );
             }
           );
@@ -73,6 +76,6 @@ export class HandoutService {
       return;
     }
 
-    this.message.showToast('Ups! Etwas ist schiefgelaufen: ' + err.error);
+    this.message.showToast(t('common.somethingWrong', { error: err.error }));
   }
 }

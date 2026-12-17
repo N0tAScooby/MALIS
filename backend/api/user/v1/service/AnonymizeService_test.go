@@ -29,13 +29,13 @@ func TestAnonymizeUserWithLinkedLegacyProfile(t *testing.T) {
 	mock.ExpectQuery(q("SELECT seu.email FROM supertokens_emailpassword_users")).WithArgs(10).
 		WillReturnRows(sqlmock.NewRows([]string{"email"}))
 	mock.ExpectExec(q("UPDATE supertokens_emailpassword_users")).WithArgs(10).WillReturnResult(sqlmock.NewResult(0, 0))
-	mock.ExpectExec(q("UPDATE profile SET firstname='Gelöschter', lastname='Nutzer'")).WithArgs(10).WillReturnResult(sqlmock.NewResult(0, 1))
+	mock.ExpectExec(q("UPDATE profile SET firstname=$1, lastname=$2")).WithArgs("Gelöschter", "Nutzer", 10).WillReturnResult(sqlmock.NewResult(0, 1))
 
 	// linked old SuperTokens profile of the same person
 	mock.ExpectQuery(q("SELECT seu.email FROM supertokens_emailpassword_users")).WithArgs(3).
 		WillReturnRows(sqlmock.NewRows([]string{"email"}).AddRow("old@example.org"))
 	mock.ExpectExec(q("UPDATE supertokens_emailpassword_users")).WithArgs(3).WillReturnResult(sqlmock.NewResult(0, 1))
-	mock.ExpectExec(q("UPDATE profile SET firstname='Gelöschter', lastname='Nutzer'")).WithArgs(3).WillReturnResult(sqlmock.NewResult(0, 1))
+	mock.ExpectExec(q("UPDATE profile SET firstname=$1, lastname=$2")).WithArgs("Gelöschter", "Nutzer", 3).WillReturnResult(sqlmock.NewResult(0, 1))
 
 	// login unlinked, mails emptied (deduplicated, lower-cased)
 	mock.ExpectExec(q("DELETE FROM oidc_identity WHERE profileid=$1")).WithArgs(10).WillReturnResult(sqlmock.NewResult(0, 1))
@@ -102,7 +102,7 @@ func expectAnonymizeProfile7(mock sqlmock.Sqlmock) {
 		WillReturnRows(sqlmock.NewRows(identityCols).AddRow("me", 7, nil, nil, time.Now(), time.Now()))
 	mock.ExpectQuery(q("SELECT seu.email")).WithArgs(7).WillReturnRows(sqlmock.NewRows([]string{"email"}))
 	mock.ExpectExec(q("UPDATE supertokens_emailpassword_users")).WithArgs(7).WillReturnResult(sqlmock.NewResult(0, 0))
-	mock.ExpectExec(q("UPDATE profile SET")).WithArgs(7).WillReturnResult(sqlmock.NewResult(0, 1))
+	mock.ExpectExec(q("UPDATE profile SET")).WithArgs("Gelöschter", "Nutzer", 7).WillReturnResult(sqlmock.NewResult(0, 1))
 	mock.ExpectExec(q("DELETE FROM oidc_identity")).WithArgs(7).WillReturnResult(sqlmock.NewResult(0, 1))
 }
 

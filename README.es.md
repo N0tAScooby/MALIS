@@ -10,7 +10,7 @@ un sistema autoalojado de almacén y pedidos para organizaciones de voluntariado
 Los miembros piden lo que necesitan, el equipo del almacén lo entrega, y las
 existencias, las facturas y los avisos se actualizan solos.
 
-### [▶ Probar la demo en vivo](https://n0tascooby.github.io/MALIS/)
+### [▶ Probar la demo en vivo](https://n0tascooby.github.io/MALIS/?lang=en)
 
 *Funciona por completo en el navegador con datos inventados, sin cuenta. Abajo a
 la derecha puedes cambiar entre administrador, equipo de almacén y miembro.*
@@ -25,7 +25,8 @@ la derecha puedes cambiar entre administrador, equipo de almacén y miembro.*
 
 </div>
 
-> La interfaz de la aplicación está en alemán. ¡Ánimo!
+> MALIS viene en alemán por defecto. Incluye una traducción al inglés, ver
+> [languages](languages/README.md) (en inglés).
 
 ## Funciones
 
@@ -112,7 +113,8 @@ Las copias de seguridad, actualizaciones y mudanzas de servidor se explican en
 
 Los nombres, textos, categorías, dirección y colores son variables de entorno
 `BRAND_*` ([ejemplo](deploy/enviroments/branding.env.example)); los logotipos van
-en [branding/](branding/README.md).
+en [branding/](branding/README.md). Para usar inglés o tus propios textos,
+añade allí un `strings.json` ([languages](languages/README.md), en inglés).
 
 ## Estructura del proyecto
 

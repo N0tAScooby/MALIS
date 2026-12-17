@@ -9,6 +9,7 @@ import {
   ItemBackend,
   NetworkService,
 } from 'src/app/services/network-service/network.service';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-create-order-dialog',
@@ -97,11 +98,11 @@ export class CreateOrderDialogComponent {
           err => {
             if (err.error == 'no_items_in_order') {
               this.message.showToast(
-                'Die Bestellung hat keine Einträge und wurde nicht erstellt.'
+                t('order.noItems')
               );
             } else if (err.error == 'item_not_for_order') {
               this.message.showToast(
-                'Die Bestellung enthält Einträge, welche nicht bestellt werden können.'
+                t('order.notOrderable')
               );
             }
           }

@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTableModule } from '@angular/material/table';
+import { RoleLabelPipe, TPipe } from '../i18n/i18n';
 import { MalisActionBarComponent } from './malis-action-bar';
 import { MalisEmptyStateComponent } from './malis-empty-state';
 import { MalisQtyStepperComponent } from './malis-qty-stepper';
@@ -30,6 +31,8 @@ const components = [
 @NgModule({
   declarations: components,
   imports: [
+    TPipe,
+    RoleLabelPipe,
     CommonModule,
     FormsModule,
     MatButtonModule,
@@ -50,6 +53,8 @@ const components = [
     MatPaginatorModule,
     MatSlideToggleModule,
     MatTableModule,
+    TPipe,
+    RoleLabelPipe,
     ...components,
   ],
 })

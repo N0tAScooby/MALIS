@@ -1,5 +1,5 @@
 <mat-card appearance="outlined" class="mainCard">
-  <mat-card-title>Neue OIDC-Benutzer (ohne Verknüpfung)</mat-card-title>
+  <mat-card-title>{{ 'linking.newUsers' | t }}</mat-card-title>
   <mat-table [dataSource]="newUsers" class="linking-table">
     <ng-container matColumnDef="select">
       <mat-header-cell *matHeaderCellDef></mat-header-cell>
@@ -13,19 +13,19 @@
     </ng-container>
 
     <ng-container matColumnDef="name">
-      <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef>{{ 'common.name' | t }}</mat-header-cell>
       <mat-cell *matCellDef="let user"
         >{{ user.firstname }} {{ user.lastname }}</mat-cell
       >
     </ng-container>
 
     <ng-container matColumnDef="organisation">
-      <mat-header-cell *matHeaderCellDef>Organisation</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef>{{ 'common.organisation' | t }}</mat-header-cell>
       <mat-cell *matCellDef="let user">{{ user.organisation }}</mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="email">
-      <mat-header-cell *matHeaderCellDef>E-mail</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef>{{ 'common.email' | t }}</mat-header-cell>
       <mat-cell *matCellDef="let user">{{
         user.email ? user.email : '-'
       }}</mat-cell>
@@ -40,7 +40,7 @@
 </mat-card>
 
 <mat-card appearance="outlined" class="mainCard">
-  <mat-card-title>Alte Benutzer (vor OIDC, ohne Verknüpfung)</mat-card-title>
+  <mat-card-title>{{ 'linking.oldUsers' | t }}</mat-card-title>
   <mat-table [dataSource]="oldUsers" class="linking-table">
     <ng-container matColumnDef="select">
       <mat-header-cell *matHeaderCellDef></mat-header-cell>
@@ -54,27 +54,27 @@
     </ng-container>
 
     <ng-container matColumnDef="name">
-      <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef>{{ 'common.name' | t }}</mat-header-cell>
       <mat-cell *matCellDef="let user"
         >{{ user.firstname }} {{ user.lastname }}</mat-cell
       >
     </ng-container>
 
     <ng-container matColumnDef="organisation">
-      <mat-header-cell *matHeaderCellDef>Organisation</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef>{{ 'common.organisation' | t }}</mat-header-cell>
       <mat-cell *matCellDef="let user">{{ user.organisation }}</mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="email">
-      <mat-header-cell *matHeaderCellDef>E-mail</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef>{{ 'common.email' | t }}</mat-header-cell>
       <mat-cell *matCellDef="let user">{{
         user.email ? user.email : '-'
       }}</mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="role">
-      <mat-header-cell *matHeaderCellDef>Rolle</mat-header-cell>
-      <mat-cell *matCellDef="let user">{{ user.role }}</mat-cell>
+      <mat-header-cell *matHeaderCellDef>{{ 'common.role' | t }}</mat-header-cell>
+      <mat-cell *matCellDef="let user">{{ user.role | roleLabel }}</mat-cell>
     </ng-container>
 
     <mat-header-row *matHeaderRowDef="oldColumns"></mat-header-row>
@@ -92,6 +92,6 @@
     color="primary"
     [disabled]="!canLink()"
     (click)="link()">
-    Verknüpfen
+    {{ 'linking.link' | t }}
   </button>
 </div>

@@ -4,14 +4,15 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"github.com/N0tAScooby/MALIS/utils/I18n"
 	"net/http"
 
 	service "github.com/N0tAScooby/MALIS/api/mail/v1/service"
-	num "github.com/N0tAScooby/MALIS/utils/Num"
-	db "github.com/N0tAScooby/MALIS/utils/DBConnectionManager"
 	"github.com/N0tAScooby/MALIS/utils/Branding"
+	db "github.com/N0tAScooby/MALIS/utils/DBConnectionManager"
 	"github.com/N0tAScooby/MALIS/utils/EnvManager"
 	"github.com/N0tAScooby/MALIS/utils/Logger"
+	num "github.com/N0tAScooby/MALIS/utils/Num"
 	"github.com/go-chi/chi/v5"
 )
 
@@ -83,7 +84,7 @@ func GetPDFAttachment(w http.ResponseWriter, r *http.Request) {
 	}
 
 	//Set header
-	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s_Rechnung\"", Branding.Get().FileNamePrefix()))
+	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s_%s\"", Branding.Get().FileNamePrefix(), I18n.FileName("filename.invoice")))
 	w.Header().Set("Content-type", "application/pdf")
 	w.Write([]byte(dec))
 	w.WriteHeader(http.StatusOK)

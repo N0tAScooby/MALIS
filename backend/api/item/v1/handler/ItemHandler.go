@@ -3,6 +3,7 @@ package item_v1
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/N0tAScooby/MALIS/utils/I18n"
 	"io"
 	"net/http"
 	"os"
@@ -123,7 +124,7 @@ func GetInventoryPrintout(w http.ResponseWriter, r *http.Request) {
 	defer os.Remove(path)
 
 	//Set header
-	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s_Inventur_%s\"", Branding.Get().FileNamePrefix(), time.Now().Format("02.01.2006")))
+	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s_%s_%s\"", Branding.Get().FileNamePrefix(), I18n.FileName("filename.inventory"), time.Now().Format("2006-01-02")))
 	w.Header().Set("Content-type", "application/pdf")
 	if _, err := io.Copy(w, f); err != nil {
 		logger.Error().Msgf("attaching pdf to response failed: %v\n", err)

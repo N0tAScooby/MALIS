@@ -16,6 +16,7 @@ interface MalisNavItem {
   roles?: ('admin' | 'clothesMaster')[];
 }
 import { BrandingService } from 'src/app/services/branding-service/branding.service';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-home',
@@ -48,14 +49,14 @@ export class HomeComponent {
   /** Sidenav aus Konfiguration — ersetzt 8 kopierte mat-list-item-Blöcke
    *  mit jeweils eigenem Rollen-@if. */
   public navItems: MalisNavItem[] = [
-    { label: 'Bestellungen', icon: 'assignment', route: 'orders' },
-    { label: 'Bestand', icon: 'inventory_2', route: 'inventory', roles: ['admin', 'clothesMaster'] },
-    { label: 'Ausbuchung', icon: 'inventory', route: 'expirationcleanout', roles: ['admin', 'clothesMaster'] },
-    { label: 'Kostenstellen', icon: 'attach_money', route: 'burdenaccounts', roles: ['admin', 'clothesMaster'] },
-    { label: 'Emailliste', icon: 'mails', route: 'mails', roles: ['admin', 'clothesMaster'] },
-    { label: 'Benutzer', icon: 'group', route: 'user', roles: ['admin'] },
-    { label: 'Benutzer verknüpfen', icon: 'link', route: 'user-linking', roles: ['admin'] },
-    { label: 'Meine Informationen', icon: 'person', route: 'personal' },
+    { label: t('nav.orders'), icon: 'assignment', route: 'orders' },
+    { label: t('nav.inventory'), icon: 'inventory_2', route: 'inventory', roles: ['admin', 'clothesMaster'] },
+    { label: t('nav.cleanout'), icon: 'inventory', route: 'expirationcleanout', roles: ['admin', 'clothesMaster'] },
+    { label: t('nav.costCentres'), icon: 'attach_money', route: 'burdenaccounts', roles: ['admin', 'clothesMaster'] },
+    { label: t('nav.mails'), icon: 'mails', route: 'mails', roles: ['admin', 'clothesMaster'] },
+    { label: t('nav.users'), icon: 'group', route: 'user', roles: ['admin'] },
+    { label: t('nav.userLinking'), icon: 'link', route: 'user-linking', roles: ['admin'] },
+    { label: t('nav.personal'), icon: 'person', route: 'personal' },
   ];
 
   public visibleNavItems(): MalisNavItem[] {

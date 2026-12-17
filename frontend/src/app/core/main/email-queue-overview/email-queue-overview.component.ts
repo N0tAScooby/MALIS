@@ -6,6 +6,7 @@ import {
   NetworkService,
 } from 'src/app/services/network-service/network.service';
 import { MalisTableColumn } from 'src/app/shared/malis-table/malis-table.component';
+import { t } from 'src/app/i18n/i18n';
 
 @Component({
   selector: 'app-email-queue-overview',
@@ -18,15 +19,15 @@ export class EmailQueueOverviewComponent {
   public mails: Mail[] = [];
 
   public tableColumns: MalisTableColumn[] = [
-    { key: 'emailid', label: 'Email Id' },
-    { key: 'emailtype', label: 'Typ' },
-    { key: 'subject', label: 'Subjekt' },
-    { key: 'created_at', label: 'Erstellt um', type: 'date' },
-    { key: 'sentto', label: 'Gesendet an' },
-    { key: 'has_attachment', label: 'Anhang', type: 'template', align: 'center' },
+    { key: 'emailid', label: t('mails.id') },
+    { key: 'emailtype', label: t('mails.type') },
+    { key: 'subject', label: t('mails.subject') },
+    { key: 'created_at', label: t('mails.created'), type: 'date' },
+    { key: 'sentto', label: t('mails.sentTo') },
+    { key: 'has_attachment', label: t('mails.attachment'), type: 'template', align: 'center' },
     {
       key: 'issent',
-      label: 'Gesendet',
+      label: t('mails.sent'),
       type: 'icon',
       align: 'center',
       get: (m: Mail) => !!m.issent,
@@ -34,7 +35,7 @@ export class EmailQueueOverviewComponent {
     },
     {
       key: 'wont_send',
-      label: 'Versand möglich',
+      label: t('mails.sendable'),
       type: 'icon',
       align: 'center',
       get: (m: Mail) => !!m.wont_send,
@@ -67,7 +68,7 @@ export class EmailQueueOverviewComponent {
     const downloadURL = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = downloadURL;
-    link.download = 'Rechnung.pdf';
+    link.download = t('mails.attachmentFileName');
     link.click();
   }
 
@@ -77,9 +78,11 @@ export class EmailQueueOverviewComponent {
 
       this.mails.forEach(mail => {
         if (mail.emailtype == 'BillingMail') {
-          mail.emailtype = 'Rechnung';
+          mail.emailtype = t('mails.typeBilling');
         } else if (mail.emailtype == 'OrderReceipt') {
-          mail.emailtype = 'Bestellbestätigung';
+          mail.emailtype = t('mails.typeOrderReceipt');
+        } else if (mail.emailtype === 'ReminderMail') {
+          mail.emailtype = t('mails.typeReminder');
         }
       });
     });

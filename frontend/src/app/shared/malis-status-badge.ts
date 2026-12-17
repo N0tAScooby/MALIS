@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { t } from 'src/app/i18n/i18n';
 
 export type MalisBadgeState = 'open' | 'closed';
 export type MalisBadgeVariant = 'icon' | 'badge' | 'text';
@@ -39,6 +40,6 @@ export class MalisStatusBadgeComponent {
   @Input() label = '';
 
   get resolvedLabel(): string {
-    return this.label || (this.state === 'open' ? 'Offen' : 'Geschlossen');
+    return this.label || t(this.state === 'open' ? 'status.open' : 'status.closed');
   }
 }
