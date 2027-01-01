@@ -1,0 +1,130 @@
+@use '@angular/material' as mat;
+@include mat.elevation-classes();
+@include mat.app-background();
+
+/* For use in src/lib/core/theming/_palette.scss */
+$md-mcgpalette0: (
+    50 : #e4ecf3,
+    100 : #bccfe0,
+    200 : #1f5f99,
+    300 : #5c8ab3,
+    400 : #3d74a6,
+    500 : #1f5f99,
+    600 : #1b5791,
+    700 : #174d86,
+    800 : #12437c,
+    900 : #0a326b,
+    A100 : #a2c4ff,
+    A200 : #6fa4ff,
+    A400 : #3c84ff,
+    A700 : #2274ff,
+    contrast: (
+        50 : #000000,
+        100 : #000000,
+        200 : #000000,
+        300 : #ffffff,
+        400 : #ffffff,
+        500 : #ffffff,
+        600 : #ffffff,
+        700 : #ffffff,
+        800 : #ffffff,
+        900 : #ffffff,
+        A100 : #000000,
+        A200 : #000000,
+        A400 : #000000,
+        A700 : #000000,
+    )
+);
+
+
+
+
+
+
+
+
+
+$primary: mat.m2-define-palette($md-mcgpalette0, 200);
+$accent: mat.m2-define-palette($md-mcgpalette0, 200);
+
+$theme: mat.m2-define-light-theme((
+  color: (primary: $primary, accent: $accent),
+  typography: mat.m2-define-typography-config(),
+  density: 0,
+));
+
+@include mat.all-component-themes($theme);
+@include mat.typography-hierarchy($theme);
+
+// Angular 13 cards were display:block. The MDC-era card is a column flex
+// container, which stretches every direct-child button to the full card
+// width (giant red slabs). Block semantics were what this app was designed
+// against, so restore them.
+.mat-mdc-card.mat-mdc-card {
+  display: block;
+  flex-direction: column;
+  // Angular-13-Karten hatten 16px Innenabstand, MDC-Karten haben keinen.
+  padding: 16px;
+}
+
+// Only the login page wraps content in mat-card-content; MDC adds its own
+// horizontal padding there, which would double up under block cards.
+.mat-mdc-card > .mat-mdc-card-content {
+  padding-inline: 0;
+}
+
+// The MDC button sets a hard height token, so text that wraps paints past
+// the button background and looks cut off. Content-size the buttons again,
+// with the density-appropriate compact size as the minimum. Icon buttons
+// are square state-layer elements — leave them alone.
+.mat-mdc-button-base.mat-mdc-button-base:not(.mat-mdc-icon-button) {
+  height: auto;
+  min-height: 32px;
+}
+
+// Plain (non mat-table) tables: let them scroll horizontally on small
+// screens instead of squeezing columns until content disappears.
+@media (max-width: 768px) {
+  table:not(.mat-mdc-table) {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.overviewTableDiv{
+  margin: 16px;
+}
+
+table{
+  // width: 100%;
+  th{
+    text-align: left;
+  }
+}
+
+button.mat-mdc-raised-button{
+  color: white !important;
+}
+
+td{
+  padding: 0 15px;
+}
+
+th{
+  padding: 0 15px;
+}
+
+
+
+@media only screen and (max-width: 450px) {
+  .userOrder{
+    width: 98vw !important;
+    max-width: 98vw !important;
+  }
+
+}
+.userOrder{
+  min-height: 90vh;
+  min-width: 80vw;
+  height: 98vh;
+}

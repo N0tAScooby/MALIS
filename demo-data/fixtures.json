@@ -1,0 +1,1578 @@
+{
+ "/config": {
+  "name": "MALIS",
+  "shortName": "MALIS",
+  "description": "Portal für Bestellungen aus dem Lager.",
+  "loginHint": "Anmeldung mit dem Konto deiner Organisation.",
+  "accountName": "SSO",
+  "primaryColor": "#1f5f99",
+  "categories": [
+   {
+    "button": "Material bestellen",
+    "title": "Neue Bestellung: Material",
+    "shortName": "Material"
+   },
+   {
+    "button": "Ausrüstung bestellen",
+    "title": "Neue Bestellung: Ausrüstung",
+    "shortName": "Ausrüstung"
+   }
+  ]
+ },
+ "/profile": {
+  "profileid": 1,
+  "organisation": "Bereitschaft Musterstadt",
+  "firstname": "Alex",
+  "lastname": "Muster",
+  "role": "admin",
+  "telephone": "000000099",
+  "isblocked": false,
+  "email": "admin@malis.local"
+ },
+ "/users/roles/all": {
+  "roles": [
+   "admin",
+   "user",
+   "hausel",
+   "klamottenmeister"
+  ]
+ },
+ "/users/roles/admin": {
+  "roles": [
+   "admin",
+   "hausel"
+  ]
+ },
+ "/users/roles/clothes": {
+  "roles": [
+   "klamottenmeister"
+  ]
+ },
+ "/items": [
+  {
+   "itemid": 13,
+   "manufacturer_id": "Ambu",
+   "deliverer": "MedSupply AG",
+   "name": "Beatmungsbeutel Erwachsene",
+   "unitsize": "1 Stück",
+   "amount": 4,
+   "wantedamount": 10,
+   "keywords": "beatmung;notfall",
+   "isavailablefororder": true,
+   "category": 1,
+   "price": 89,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 14,
+   "manufacturer_id": "Hartmann",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Dreiecktuch",
+   "unitsize": "1 Stück",
+   "amount": 80,
+   "wantedamount": 60,
+   "keywords": "verband;dreiecktuch",
+   "isavailablefororder": true,
+   "category": 1,
+   "price": 1.2,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 4,
+   "manufacturer_id": "Dispomed",
+   "deliverer": "MedSupply AG",
+   "name": "Einmalspritzen 5ml",
+   "unitsize": "100 Stück",
+   "amount": 0,
+   "wantedamount": 100,
+   "keywords": "spritzen;einweg",
+   "isavailablefororder": false,
+   "category": 1,
+   "price": 8.08,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 20,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Einsatzhose 52",
+   "unitsize": "1 Stück",
+   "amount": 10,
+   "wantedamount": 15,
+   "keywords": "hose;einsatzkleidung",
+   "isavailablefororder": true,
+   "category": 2,
+   "price": 79,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 19,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Einsatzjacke XL",
+   "unitsize": "1 Stück",
+   "amount": 8,
+   "wantedamount": 15,
+   "keywords": "jacke;einsatzkleidung",
+   "isavailablefororder": true,
+   "category": 2,
+   "price": 145,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 6,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Einwegkittel M",
+   "unitsize": "1 Stück",
+   "amount": 40,
+   "wantedamount": 80,
+   "keywords": "kittel;schutzkleidung",
+   "isavailablefororder": true,
+   "category": 2,
+   "price": null,
+   "price_updated_at": null
+  },
+  {
+   "itemid": 16,
+   "manufacturer_id": "Dräger",
+   "deliverer": "MedSupply AG",
+   "name": "FFP2-Maske",
+   "unitsize": "20 Stück",
+   "amount": 0,
+   "wantedamount": 40,
+   "keywords": "maske;atemschutz",
+   "isavailablefororder": true,
+   "category": 1,
+   "price": 9.5,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 3,
+   "manufacturer_id": "B.Braun",
+   "deliverer": "MedSupply AG",
+   "name": "Infusionsbesteck",
+   "unitsize": "1 Stück",
+   "amount": 15,
+   "wantedamount": 60,
+   "keywords": "infusion",
+   "isavailablefororder": true,
+   "category": 1,
+   "price": null,
+   "price_updated_at": null
+  },
+  {
+   "itemid": 5,
+   "manufacturer_id": "Becton",
+   "deliverer": "MedSupply AG",
+   "name": "Kanülen 0,8mm",
+   "unitsize": "100 Stück",
+   "amount": 300,
+   "wantedamount": 100,
+   "keywords": "kanülen",
+   "isavailablefororder": false,
+   "category": 1,
+   "price": null,
+   "price_updated_at": null
+  },
+  {
+   "itemid": 2,
+   "manufacturer_id": "Lohmann&Rauscher",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Kompressen steril 10x10",
+   "unitsize": "100 Stück",
+   "amount": 50,
+   "wantedamount": 150,
+   "keywords": "kompressen;steril",
+   "isavailablefororder": true,
+   "category": 1,
+   "price": 12.5,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 11,
+   "manufacturer_id": "Ansell",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Nitrilhandschuhe L",
+   "unitsize": "100 Stück",
+   "amount": 12,
+   "wantedamount": 300,
+   "keywords": "handschuhe;einweg;nitril",
+   "isavailablefororder": true,
+   "category": 1,
+   "price": 6.9,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 10,
+   "manufacturer_id": "Ansell",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Nitrilhandschuhe M",
+   "unitsize": "100 Stück",
+   "amount": 480,
+   "wantedamount": 300,
+   "keywords": "handschuhe;einweg;nitril",
+   "isavailablefororder": true,
+   "category": 1,
+   "price": 6.9,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 8,
+   "manufacturer_id": "Engelbert",
+   "deliverer": "TextilLogistik",
+   "name": "OP-Mütze grün",
+   "unitsize": "10 Stück",
+   "amount": 0,
+   "wantedamount": 50,
+   "keywords": "op-mütze",
+   "isavailablefororder": true,
+   "category": 2,
+   "price": null,
+   "price_updated_at": null
+  },
+  {
+   "itemid": 15,
+   "manufacturer_id": "Leukoplast",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Pflasterrolle 2,5cm",
+   "unitsize": "1 Rolle",
+   "amount": 35,
+   "wantedamount": 50,
+   "keywords": "pflaster;fixierung",
+   "isavailablefororder": true,
+   "category": 1,
+   "price": 2.35,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 23,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Poloshirt M",
+   "unitsize": "1 Stück",
+   "amount": 25,
+   "wantedamount": 30,
+   "keywords": "polo;shirt",
+   "isavailablefororder": true,
+   "category": 2,
+   "price": null,
+   "price_updated_at": null
+  },
+  {
+   "itemid": 12,
+   "manufacturer_id": "Söhngen",
+   "deliverer": "MedSupply AG",
+   "name": "Rettungsdecke gold/silber",
+   "unitsize": "1 Stück",
+   "amount": 250,
+   "wantedamount": 150,
+   "keywords": "rettungsdecke;wärme",
+   "isavailablefororder": true,
+   "category": 1,
+   "price": 0.79,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 7,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Schutzkittel L",
+   "unitsize": "1 Stück",
+   "amount": 5,
+   "wantedamount": 40,
+   "keywords": "kittel;schutzkleidung",
+   "isavailablefororder": true,
+   "category": 2,
+   "price": null,
+   "price_updated_at": null
+  },
+  {
+   "itemid": 21,
+   "manufacturer_id": "Haix",
+   "deliverer": "TextilLogistik",
+   "name": "Sicherheitsschuh 43",
+   "unitsize": "1 Paar",
+   "amount": 2,
+   "wantedamount": 6,
+   "keywords": "schuhe;s3",
+   "isavailablefororder": true,
+   "category": 2,
+   "price": 119,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 17,
+   "manufacturer_id": "Hartmann",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Sterillium 500ml",
+   "unitsize": "1 Flasche",
+   "amount": 22,
+   "wantedamount": 30,
+   "keywords": "desinfektion;hände",
+   "isavailablefororder": true,
+   "category": 1,
+   "price": 7.4,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 1,
+   "manufacturer_id": "Hartmann",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Verbandpäckchen 8cm",
+   "unitsize": "1 Stück",
+   "amount": 120,
+   "wantedamount": 200,
+   "keywords": "verband;erstversorgung",
+   "isavailablefororder": true,
+   "category": 1,
+   "price": 0.45,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 22,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Warnweste gelb",
+   "unitsize": "1 Stück",
+   "amount": 60,
+   "wantedamount": 40,
+   "keywords": "warnweste;sichtbarkeit",
+   "isavailablefororder": true,
+   "category": 2,
+   "price": 3.9,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/burdenaccounts": [
+  {
+   "burden_account_id": 1,
+   "kst": 1001,
+   "name": "Landratsamt Musterkreis",
+   "isdeleted": false,
+   "created_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "burden_account_id": 2,
+   "kst": 1002,
+   "name": "Stadt Musterstadt",
+   "isdeleted": false,
+   "created_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "burden_account_id": 3,
+   "kst": 2001,
+   "name": "Kreisverwaltung Beispiel",
+   "isdeleted": false,
+   "created_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "burden_account_id": 4,
+   "kst": 3001,
+   "name": "Landratsamt Beispielkreis",
+   "isdeleted": false,
+   "created_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "burden_account_id": 5,
+   "kst": 3002,
+   "name": "Kreisverband Musterkreis",
+   "isdeleted": false,
+   "created_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/admin/users": [
+  {
+   "profileid": 1,
+   "organisation": "Bereitschaft Musterstadt",
+   "email": "admin@malis.local",
+   "firstname": "Alex",
+   "lastname": "Muster",
+   "telephone": "000000099",
+   "isblocked": false,
+   "role": "admin",
+   "is_oidc": true,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 2,
+   "organisation": "Bereitschaft Musterstadt",
+   "email": null,
+   "firstname": "Anna",
+   "lastname": "Schmidt",
+   "telephone": "000000100",
+   "isblocked": false,
+   "role": "admin",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 3,
+   "organisation": "Bereitschaft Musterstadt",
+   "email": null,
+   "firstname": "Ben",
+   "lastname": "Weber",
+   "telephone": "000000101",
+   "isblocked": false,
+   "role": "hausel",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 4,
+   "organisation": "Bereitschaft Musterstadt",
+   "email": null,
+   "firstname": "Clara",
+   "lastname": "Fischer",
+   "telephone": "000000102",
+   "isblocked": false,
+   "role": "klamottenmeister",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 5,
+   "organisation": "Bereitschaft Beispielhausen",
+   "email": null,
+   "firstname": "Daniel",
+   "lastname": "Becker",
+   "telephone": "000000103",
+   "isblocked": false,
+   "role": "user",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 6,
+   "organisation": "Ortsgruppe Testdorf",
+   "email": null,
+   "firstname": "Eva",
+   "lastname": "Schulz",
+   "telephone": "000000104",
+   "isblocked": false,
+   "role": "user",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 7,
+   "organisation": "Bereitschaft Musterstadt",
+   "email": null,
+   "firstname": "Frank",
+   "lastname": "Müller",
+   "telephone": "000000105",
+   "isblocked": true,
+   "role": "user",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 8,
+   "organisation": "Bereitschaft Nordheim",
+   "email": null,
+   "firstname": "Greta",
+   "lastname": "Hofmann",
+   "telephone": "000000106",
+   "isblocked": false,
+   "role": "user",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 9,
+   "organisation": "Bereitschaft Nordheim",
+   "email": null,
+   "firstname": "Hannes",
+   "lastname": "Wagner",
+   "telephone": null,
+   "isblocked": false,
+   "role": "user",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 10,
+   "organisation": "Wasserwacht Beispielsee",
+   "email": null,
+   "firstname": "Ida",
+   "lastname": "Krüger",
+   "telephone": "000000107",
+   "isblocked": false,
+   "role": "user",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 11,
+   "organisation": "Bereitschaft Südheim",
+   "email": null,
+   "firstname": "Jonas",
+   "lastname": "Zimmermann",
+   "telephone": "000000108",
+   "isblocked": false,
+   "role": "user",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 12,
+   "organisation": "Rettungshundestaffel Musterkreis",
+   "email": null,
+   "firstname": "Katrin",
+   "lastname": "Braun",
+   "telephone": "000000109",
+   "isblocked": false,
+   "role": "user",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 13,
+   "organisation": "Zentrallager",
+   "email": null,
+   "firstname": "Lukas",
+   "lastname": "Hartmann",
+   "telephone": "000000110",
+   "isblocked": false,
+   "role": "klamottenmeister",
+   "is_oidc": false,
+   "linked_to_old": false
+  },
+  {
+   "profileid": 14,
+   "organisation": "Bereitschaft Ostheim",
+   "email": null,
+   "firstname": "Martin",
+   "lastname": "Vogel",
+   "telephone": "000000111",
+   "isblocked": false,
+   "role": "user",
+   "is_oidc": false,
+   "linked_to_old": false
+  }
+ ],
+ "/admin/users-for-merge": {
+  "new_users": [
+   {
+    "oidc_subject": "Cg1tYWxpcy1hZG1pbi0xEgVsb2NhbA",
+    "profileid": 1,
+    "email": "admin@malis.local",
+    "firstname": "Alex",
+    "lastname": "Muster",
+    "organisation": "Bereitschaft Musterstadt"
+   }
+  ],
+  "old_users": [
+   {
+    "profileid": 14,
+    "organisation": "Bereitschaft Ostheim",
+    "firstname": "Martin",
+    "lastname": "Vogel",
+    "telephone": "000000111",
+    "role": "user",
+    "email": "martin.vogel@example.org"
+   }
+  ]
+ },
+ "/mail/all": [
+  {
+   "emailid": 1,
+   "created_at": "2026-12-08T22:07:17.403361Z",
+   "emailtype": "ReminderMail",
+   "subject": "Offene Bestellungen",
+   "adminfirstname": "Anna",
+   "adminlastname": "Schmidt",
+   "sentto": "admin@malis.local",
+   "issent": true,
+   "retry_count": 0,
+   "wont_send": false,
+   "has_attachment": false
+  },
+  {
+   "emailid": 2,
+   "created_at": "2026-12-06T22:07:17.403361Z",
+   "emailtype": "BillingMail",
+   "subject": "Rechnung Zentrallager - Bereitschaft Südheim",
+   "adminfirstname": "Anna",
+   "adminlastname": "Schmidt",
+   "sentto": "jonas.zimmermann@example.org",
+   "issent": true,
+   "retry_count": 0,
+   "wont_send": false,
+   "has_attachment": false
+  },
+  {
+   "emailid": 3,
+   "created_at": "2026-12-03T22:07:17.403361Z",
+   "emailtype": "BillingMail",
+   "subject": "Rechnung Zentrallager - Wasserwacht Beispielsee",
+   "adminfirstname": "Anna",
+   "adminlastname": "Schmidt",
+   "sentto": "kein-postfach@invalid",
+   "issent": false,
+   "retry_count": 5,
+   "wont_send": true,
+   "has_attachment": false
+  },
+  {
+   "emailid": 4,
+   "created_at": "2026-11-28T22:07:17.403361Z",
+   "emailtype": "ReminderMail",
+   "subject": "Offene Bestellungen (Vorwoche)",
+   "adminfirstname": "Anna",
+   "adminlastname": "Schmidt",
+   "sentto": "admin@malis.local",
+   "issent": true,
+   "retry_count": 0,
+   "wont_send": false,
+   "has_attachment": false
+  },
+  {
+   "emailid": 5,
+   "created_at": "2026-08-10T22:07:17.403361Z",
+   "emailtype": "BillingMail",
+   "subject": "Rechnung Zentrallager - Altfall",
+   "adminfirstname": "Anna",
+   "adminlastname": "Schmidt",
+   "sentto": "alt@example.org",
+   "issent": true,
+   "retry_count": 0,
+   "wont_send": false,
+   "has_attachment": false
+  }
+ ],
+ "/handouts/cleanups": [
+  {
+   "handoutid": 9,
+   "admin_user_firstname": "Ben",
+   "admin_user_lastname": "Weber",
+   "expirationcleanup": true,
+   "handout_comment": "Verfallsbereinigung November",
+   "handoutdate": "2026-11-30T18:08:00Z"
+  },
+  {
+   "handoutid": 1,
+   "admin_user_firstname": "Anna",
+   "admin_user_lastname": "Schmidt",
+   "expirationcleanup": true,
+   "handout_comment": "Übungshandout Juni",
+   "handoutdate": "2026-06-16T17:12:00Z"
+  }
+ ],
+ "/handouts/all": [
+  {
+   "handoutid": 9,
+   "admin_user_firstname": "Ben",
+   "admin_user_lastname": "Weber",
+   "customer_firstname": "Ben",
+   "customer_lastname": "Weber",
+   "customer_organisation": "Bereitschaft Musterstadt",
+   "orderdate": null,
+   "order_comment": null,
+   "expirationcleanup": true,
+   "handout_comment": "Verfallsbereinigung November",
+   "handoutdate": "2026-11-30T18:08:00Z"
+  },
+  {
+   "handoutid": 7,
+   "admin_user_firstname": "Ben",
+   "admin_user_lastname": "Weber",
+   "customer_firstname": "Gelöschter",
+   "customer_lastname": "Nutzer",
+   "customer_organisation": "Bereitschaft Westheim",
+   "orderdate": "2026-11-28T13:25:00Z",
+   "order_comment": "Bestellung vor Kontolöschung",
+   "expirationcleanup": false,
+   "handout_comment": "Ausgabe vor Kontolöschung",
+   "handoutdate": "2026-11-29T17:54:00Z"
+  },
+  {
+   "handoutid": 5,
+   "admin_user_firstname": "Anna",
+   "admin_user_lastname": "Schmidt",
+   "customer_firstname": "Jonas",
+   "customer_lastname": "Zimmermann",
+   "customer_organisation": "Bereitschaft Südheim",
+   "orderdate": "2026-11-05T12:39:00Z",
+   "order_comment": "Rechnungsfertig: Fahrzeugausstattung",
+   "expirationcleanup": false,
+   "handout_comment": "Ausgabe Fahrzeugausstattung komplett",
+   "handoutdate": "2026-11-07T17:40:00Z"
+  },
+  {
+   "handoutid": 4,
+   "admin_user_firstname": "Ben",
+   "admin_user_lastname": "Weber",
+   "customer_firstname": "Ida",
+   "customer_lastname": "Krüger",
+   "customer_organisation": "Wasserwacht Beispielsee",
+   "orderdate": "2026-10-01T11:53:00Z",
+   "order_comment": "Wasserwacht Saisonende Nachfüllung",
+   "expirationcleanup": false,
+   "handout_comment": "Ausgabe Wasserwacht komplett",
+   "handoutdate": "2026-10-02T17:33:00Z"
+  },
+  {
+   "handoutid": 6,
+   "admin_user_firstname": "Lukas",
+   "admin_user_lastname": "Hartmann",
+   "customer_firstname": "Hannes",
+   "customer_lastname": "Wagner",
+   "customer_organisation": "Bereitschaft Nordheim",
+   "orderdate": "2026-09-12T11:30:00Z",
+   "order_comment": "Ausstattung neue Helfer",
+   "expirationcleanup": false,
+   "handout_comment": "Einkleidung Teil 1",
+   "handoutdate": "2026-09-15T17:47:00Z"
+  },
+  {
+   "handoutid": 3,
+   "admin_user_firstname": "Ben",
+   "admin_user_lastname": "Weber",
+   "customer_firstname": "Greta",
+   "customer_lastname": "Hofmann",
+   "customer_organisation": "Bereitschaft Nordheim",
+   "orderdate": "2026-09-03T11:07:00Z",
+   "order_comment": "Sanitätsdienst Altstadtfest",
+   "expirationcleanup": false,
+   "handout_comment": "Teilausgabe Altstadtfest",
+   "handoutdate": "2026-09-05T17:26:00Z"
+  },
+  {
+   "handoutid": 2,
+   "admin_user_firstname": "Anna",
+   "admin_user_lastname": "Schmidt",
+   "customer_firstname": "Eva",
+   "customer_lastname": "Schulz",
+   "customer_organisation": "Ortsgruppe Testdorf",
+   "orderdate": "2026-06-20T09:58:00Z",
+   "order_comment": "Eilbedürftige Nachbestellung",
+   "expirationcleanup": false,
+   "handout_comment": "Handout Sanitätsdienst",
+   "handoutdate": "2026-06-21T17:19:00Z"
+  },
+  {
+   "handoutid": 1,
+   "admin_user_firstname": "Anna",
+   "admin_user_lastname": "Schmidt",
+   "customer_firstname": "Daniel",
+   "customer_lastname": "Becker",
+   "customer_organisation": "Bereitschaft Beispielhausen",
+   "orderdate": "2026-06-15T09:35:00Z",
+   "order_comment": "Bestellung Katastrophenschutz",
+   "expirationcleanup": true,
+   "handout_comment": "Übungshandout Juni",
+   "handoutdate": "2026-06-16T17:12:00Z"
+  },
+  {
+   "handoutid": 8,
+   "admin_user_firstname": "Anna",
+   "admin_user_lastname": "Schmidt",
+   "customer_firstname": "Martin",
+   "customer_lastname": "Vogel",
+   "customer_organisation": "Bereitschaft Ostheim",
+   "orderdate": "2022-05-10T13:48:00Z",
+   "order_comment": "Altbestellung (Legacy-Benutzer)",
+   "expirationcleanup": false,
+   "handout_comment": "Legacy-Ausgabe 2022",
+   "handoutdate": "2022-05-12T18:01:00Z"
+  }
+ ],
+ "/purchases": [
+  {
+   "burden_account_id": 5,
+   "orderid": 11,
+   "date": "2026-11-28T13:25:00Z",
+   "usage": "Sanitätsdienst",
+   "comment": "Bestellung vor Kontolöschung",
+   "category": 1,
+   "isclosed": true,
+   "profileid": 15,
+   "firstname": "Gelöschter",
+   "lastname": "Nutzer",
+   "organisation": "Bereitschaft Westheim"
+  },
+  {
+   "burden_account_id": 1,
+   "orderid": 10,
+   "date": "2026-11-20T13:02:00Z",
+   "usage": "Einkleidung",
+   "comment": "Winterkleidung Bereitschaft",
+   "category": 2,
+   "isclosed": false,
+   "profileid": 5,
+   "firstname": "Daniel",
+   "lastname": "Becker",
+   "organisation": "Bereitschaft Beispielhausen"
+  },
+  {
+   "burden_account_id": 4,
+   "orderid": 9,
+   "date": "2026-11-05T12:39:00Z",
+   "usage": "RTW-Bestückung",
+   "comment": "Rechnungsfertig: Fahrzeugausstattung",
+   "category": 1,
+   "isclosed": false,
+   "profileid": 11,
+   "firstname": "Jonas",
+   "lastname": "Zimmermann",
+   "organisation": "Bereitschaft Südheim"
+  },
+  {
+   "burden_account_id": 5,
+   "orderid": 8,
+   "date": "2026-10-18T12:16:00Z",
+   "usage": "Übung",
+   "comment": "Rettungshunde Übung Oktober",
+   "category": 1,
+   "isclosed": false,
+   "profileid": 12,
+   "firstname": "Katrin",
+   "lastname": "Braun",
+   "organisation": "Rettungshundestaffel Musterkreis"
+  },
+  {
+   "burden_account_id": 4,
+   "orderid": 7,
+   "date": "2026-10-01T11:53:00Z",
+   "usage": "Wachstation",
+   "comment": "Wasserwacht Saisonende Nachfüllung",
+   "category": 1,
+   "isclosed": true,
+   "profileid": 10,
+   "firstname": "Ida",
+   "lastname": "Krüger",
+   "organisation": "Wasserwacht Beispielsee"
+  },
+  {
+   "burden_account_id": 5,
+   "orderid": 6,
+   "date": "2026-09-12T11:30:00Z",
+   "usage": "Einkleidung",
+   "comment": "Ausstattung neue Helfer",
+   "category": 2,
+   "isclosed": false,
+   "profileid": 9,
+   "firstname": "Hannes",
+   "lastname": "Wagner",
+   "organisation": "Bereitschaft Nordheim"
+  },
+  {
+   "burden_account_id": 4,
+   "orderid": 5,
+   "date": "2026-09-03T11:07:00Z",
+   "usage": "Sanitätsdienst",
+   "comment": "Sanitätsdienst Altstadtfest",
+   "category": 1,
+   "isclosed": false,
+   "profileid": 8,
+   "firstname": "Greta",
+   "lastname": "Hofmann",
+   "organisation": "Bereitschaft Nordheim"
+  },
+  {
+   "burden_account_id": 1,
+   "orderid": 13,
+   "date": "2026-07-10T14:11:00Z",
+   "usage": "Dienstabend",
+   "comment": "Meine Beispielbestellung",
+   "category": 1,
+   "isclosed": false,
+   "profileid": 1,
+   "firstname": "Alex",
+   "lastname": "Muster",
+   "organisation": "Bereitschaft Musterstadt"
+  },
+  {
+   "burden_account_id": 2,
+   "orderid": 4,
+   "date": "2026-07-05T10:44:00Z",
+   "usage": "Lager",
+   "comment": "Lagerauffüllung Verbandsstoffe",
+   "category": 1,
+   "isclosed": true,
+   "profileid": 2,
+   "firstname": "Anna",
+   "lastname": "Schmidt",
+   "organisation": "Bereitschaft Musterstadt"
+  },
+  {
+   "burden_account_id": 1,
+   "orderid": 3,
+   "date": "2026-07-02T10:21:00Z",
+   "usage": "Kleidung",
+   "comment": "Klamottenbestellung Q3",
+   "category": 2,
+   "isclosed": false,
+   "profileid": 5,
+   "firstname": "Daniel",
+   "lastname": "Becker",
+   "organisation": "Bereitschaft Beispielhausen"
+  },
+  {
+   "burden_account_id": 2,
+   "orderid": 2,
+   "date": "2026-06-20T09:58:00Z",
+   "usage": "Sanitätsdienst",
+   "comment": "Eilbedürftige Nachbestellung",
+   "category": 1,
+   "isclosed": true,
+   "profileid": 6,
+   "firstname": "Eva",
+   "lastname": "Schulz",
+   "organisation": "Ortsgruppe Testdorf"
+  },
+  {
+   "burden_account_id": 1,
+   "orderid": 1,
+   "date": "2026-06-15T09:35:00Z",
+   "usage": "Übungsbestellung",
+   "comment": "Bestellung Katastrophenschutz",
+   "category": 1,
+   "isclosed": false,
+   "profileid": 5,
+   "firstname": "Daniel",
+   "lastname": "Becker",
+   "organisation": "Bereitschaft Beispielhausen"
+  },
+  {
+   "burden_account_id": 4,
+   "orderid": 12,
+   "date": "2022-05-10T13:48:00Z",
+   "usage": "Sanitätsdienst",
+   "comment": "Altbestellung (Legacy-Benutzer)",
+   "category": 1,
+   "isclosed": true,
+   "profileid": 14,
+   "firstname": "Martin",
+   "lastname": "Vogel",
+   "organisation": "Bereitschaft Ostheim"
+  }
+ ],
+ "/purchase/items/11": [
+  {
+   "itemid": 14,
+   "manufacturer_id": "Hartmann",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Dreiecktuch",
+   "unitsize": "1 Stück",
+   "price": 1.2,
+   "amount": 5,
+   "amountinstorage": 80,
+   "last_price": 1.2,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/purchase/11/usage": "Sanitätsdienst",
+ "/handouts/summary/11": [
+  {
+   "itemid": 14,
+   "handoutid": 7,
+   "item": "Dreiecktuch",
+   "unitsize": "1 Stück",
+   "handedoutamount": 5,
+   "priceperunit": 1.2,
+   "orderedamount": 5,
+   "handoutdate": "2026-11-29T17:54:00Z"
+  }
+ ],
+ "/purchase/items/10": [
+  {
+   "itemid": 19,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Einsatzjacke XL",
+   "unitsize": "1 Stück",
+   "price": null,
+   "amount": 3,
+   "amountinstorage": 8,
+   "last_price": 145,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 23,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Poloshirt M",
+   "unitsize": "1 Stück",
+   "price": null,
+   "amount": 6,
+   "amountinstorage": 25,
+   "last_price": null,
+   "price_updated_at": null
+  }
+ ],
+ "/purchase/10/usage": "Einkleidung",
+ "/handouts/summary/10": null,
+ "/purchase/items/9": [
+  {
+   "itemid": 13,
+   "manufacturer_id": "Ambu",
+   "deliverer": "MedSupply AG",
+   "name": "Beatmungsbeutel Erwachsene",
+   "unitsize": "1 Stück",
+   "price": 89,
+   "amount": 1,
+   "amountinstorage": 4,
+   "last_price": 89,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 2,
+   "manufacturer_id": "Lohmann&Rauscher",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Kompressen steril 10x10",
+   "unitsize": "100 Stück",
+   "price": 12.5,
+   "amount": 2,
+   "amountinstorage": 50,
+   "last_price": 12.5,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 17,
+   "manufacturer_id": "Hartmann",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Sterillium 500ml",
+   "unitsize": "1 Flasche",
+   "price": 7.4,
+   "amount": 2,
+   "amountinstorage": 22,
+   "last_price": 7.4,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/purchase/9/usage": "RTW-Bestückung",
+ "/handouts/summary/9": [
+  {
+   "itemid": 17,
+   "handoutid": 5,
+   "item": "Sterillium 500ml",
+   "unitsize": "1 Flasche",
+   "handedoutamount": 2,
+   "priceperunit": 7.4,
+   "orderedamount": 2,
+   "handoutdate": "2026-11-07T17:40:00Z"
+  },
+  {
+   "itemid": 13,
+   "handoutid": 5,
+   "item": "Beatmungsbeutel Erwachsene",
+   "unitsize": "1 Stück",
+   "handedoutamount": 1,
+   "priceperunit": 89,
+   "orderedamount": 1,
+   "handoutdate": "2026-11-07T17:40:00Z"
+  },
+  {
+   "itemid": 2,
+   "handoutid": 5,
+   "item": "Kompressen steril 10x10",
+   "unitsize": "100 Stück",
+   "handedoutamount": 2,
+   "priceperunit": 12.5,
+   "orderedamount": 2,
+   "handoutdate": "2026-11-07T17:40:00Z"
+  }
+ ],
+ "/purchase/items/8": [
+  {
+   "itemid": 16,
+   "manufacturer_id": "Dräger",
+   "deliverer": "MedSupply AG",
+   "name": "FFP2-Maske",
+   "unitsize": "20 Stück",
+   "price": 9.5,
+   "amount": 2,
+   "amountinstorage": 0,
+   "last_price": 9.5,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 11,
+   "manufacturer_id": "Ansell",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Nitrilhandschuhe L",
+   "unitsize": "100 Stück",
+   "price": 6.9,
+   "amount": 2,
+   "amountinstorage": 12,
+   "last_price": 6.9,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 1,
+   "manufacturer_id": "Hartmann",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Verbandpäckchen 8cm",
+   "unitsize": "1 Stück",
+   "price": 0.45,
+   "amount": 15,
+   "amountinstorage": 120,
+   "last_price": 0.45,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/purchase/8/usage": "Übung",
+ "/handouts/summary/8": null,
+ "/purchase/items/7": [
+  {
+   "itemid": 12,
+   "manufacturer_id": "Söhngen",
+   "deliverer": "MedSupply AG",
+   "name": "Rettungsdecke gold/silber",
+   "unitsize": "1 Stück",
+   "price": 0.79,
+   "amount": 30,
+   "amountinstorage": 250,
+   "last_price": 0.79,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 17,
+   "manufacturer_id": "Hartmann",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Sterillium 500ml",
+   "unitsize": "1 Flasche",
+   "price": 7.4,
+   "amount": 3,
+   "amountinstorage": 22,
+   "last_price": 7.4,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/purchase/7/usage": "Wachstation",
+ "/handouts/summary/7": [
+  {
+   "itemid": 17,
+   "handoutid": 4,
+   "item": "Sterillium 500ml",
+   "unitsize": "1 Flasche",
+   "handedoutamount": 3,
+   "priceperunit": 7.4,
+   "orderedamount": 3,
+   "handoutdate": "2026-10-02T17:33:00Z"
+  },
+  {
+   "itemid": 12,
+   "handoutid": 4,
+   "item": "Rettungsdecke gold/silber",
+   "unitsize": "1 Stück",
+   "handedoutamount": 30,
+   "priceperunit": 0.79,
+   "orderedamount": 30,
+   "handoutdate": "2026-10-02T17:33:00Z"
+  }
+ ],
+ "/purchase/items/6": [
+  {
+   "itemid": 20,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Einsatzhose 52",
+   "unitsize": "1 Stück",
+   "price": 79,
+   "amount": 2,
+   "amountinstorage": 10,
+   "last_price": 79,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 19,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Einsatzjacke XL",
+   "unitsize": "1 Stück",
+   "price": 145,
+   "amount": 2,
+   "amountinstorage": 8,
+   "last_price": 145,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 21,
+   "manufacturer_id": "Haix",
+   "deliverer": "TextilLogistik",
+   "name": "Sicherheitsschuh 43",
+   "unitsize": "1 Paar",
+   "price": 119,
+   "amount": 2,
+   "amountinstorage": 2,
+   "last_price": 119,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 22,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Warnweste gelb",
+   "unitsize": "1 Stück",
+   "price": 3.9,
+   "amount": 4,
+   "amountinstorage": 60,
+   "last_price": 3.9,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/purchase/6/usage": "Einkleidung",
+ "/handouts/summary/6": [
+  {
+   "itemid": 22,
+   "handoutid": 6,
+   "item": "Warnweste gelb",
+   "unitsize": "1 Stück",
+   "handedoutamount": 4,
+   "priceperunit": 3.9,
+   "orderedamount": 4,
+   "handoutdate": "2026-09-15T17:47:00Z"
+  },
+  {
+   "itemid": 19,
+   "handoutid": 6,
+   "item": "Einsatzjacke XL",
+   "unitsize": "1 Stück",
+   "handedoutamount": 2,
+   "priceperunit": 145,
+   "orderedamount": 2,
+   "handoutdate": "2026-09-15T17:47:00Z"
+  }
+ ],
+ "/purchase/items/5": [
+  {
+   "itemid": 14,
+   "manufacturer_id": "Hartmann",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Dreiecktuch",
+   "unitsize": "1 Stück",
+   "price": 1.2,
+   "amount": 10,
+   "amountinstorage": 80,
+   "last_price": 1.2,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 10,
+   "manufacturer_id": "Ansell",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Nitrilhandschuhe M",
+   "unitsize": "100 Stück",
+   "price": 6.9,
+   "amount": 4,
+   "amountinstorage": 480,
+   "last_price": 6.9,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 15,
+   "manufacturer_id": "Leukoplast",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Pflasterrolle 2,5cm",
+   "unitsize": "1 Rolle",
+   "price": null,
+   "amount": 5,
+   "amountinstorage": 35,
+   "last_price": 2.35,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 12,
+   "manufacturer_id": "Söhngen",
+   "deliverer": "MedSupply AG",
+   "name": "Rettungsdecke gold/silber",
+   "unitsize": "1 Stück",
+   "price": 0.79,
+   "amount": 20,
+   "amountinstorage": 250,
+   "last_price": 0.79,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/purchase/5/usage": "Sanitätsdienst",
+ "/handouts/summary/5": [
+  {
+   "itemid": 14,
+   "handoutid": 3,
+   "item": "Dreiecktuch",
+   "unitsize": "1 Stück",
+   "handedoutamount": 6,
+   "priceperunit": 1.2,
+   "orderedamount": 10,
+   "handoutdate": "2026-09-05T17:26:00Z"
+  },
+  {
+   "itemid": 10,
+   "handoutid": 3,
+   "item": "Nitrilhandschuhe M",
+   "unitsize": "100 Stück",
+   "handedoutamount": 4,
+   "priceperunit": 6.9,
+   "orderedamount": 4,
+   "handoutdate": "2026-09-05T17:26:00Z"
+  }
+ ],
+ "/purchase/items/13": [
+  {
+   "itemid": 10,
+   "manufacturer_id": "Ansell",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Nitrilhandschuhe M",
+   "unitsize": "100 Stück",
+   "price": 6.9,
+   "amount": 2,
+   "amountinstorage": 480,
+   "last_price": 6.9,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 22,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Warnweste gelb",
+   "unitsize": "1 Stück",
+   "price": 3.9,
+   "amount": 1,
+   "amountinstorage": 60,
+   "last_price": 3.9,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/purchase/13/usage": "Dienstabend",
+ "/handouts/summary/13": null,
+ "/purchase/items/4": [
+  {
+   "itemid": 1,
+   "manufacturer_id": "Hartmann",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Verbandpäckchen 8cm",
+   "unitsize": "1 Stück",
+   "price": 0.45,
+   "amount": 100,
+   "amountinstorage": 120,
+   "last_price": 0.45,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/purchase/4/usage": "Lager",
+ "/handouts/summary/4": null,
+ "/purchase/items/3": [
+  {
+   "itemid": 6,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Einwegkittel M",
+   "unitsize": "1 Stück",
+   "price": 4.5,
+   "amount": 20,
+   "amountinstorage": 40,
+   "last_price": null,
+   "price_updated_at": null
+  },
+  {
+   "itemid": 7,
+   "manufacturer_id": "Workwear",
+   "deliverer": "TextilLogistik",
+   "name": "Schutzkittel L",
+   "unitsize": "1 Stück",
+   "price": 6,
+   "amount": 5,
+   "amountinstorage": 5,
+   "last_price": null,
+   "price_updated_at": null
+  }
+ ],
+ "/purchase/3/usage": "Kleidung",
+ "/handouts/summary/3": null,
+ "/purchase/items/2": [
+  {
+   "itemid": 3,
+   "manufacturer_id": "B.Braun",
+   "deliverer": "MedSupply AG",
+   "name": "Infusionsbesteck",
+   "unitsize": "1 Stück",
+   "price": 3.2,
+   "amount": 10,
+   "amountinstorage": 15,
+   "last_price": null,
+   "price_updated_at": null
+  },
+  {
+   "itemid": 5,
+   "manufacturer_id": "Becton",
+   "deliverer": "MedSupply AG",
+   "name": "Kanülen 0,8mm",
+   "unitsize": "100 Stück",
+   "price": 0.09,
+   "amount": 100,
+   "amountinstorage": 300,
+   "last_price": null,
+   "price_updated_at": null
+  }
+ ],
+ "/purchase/2/usage": "Sanitätsdienst",
+ "/handouts/summary/2": [
+  {
+   "itemid": 3,
+   "handoutid": 2,
+   "item": "Infusionsbesteck",
+   "unitsize": "1 Stück",
+   "handedoutamount": 2,
+   "priceperunit": 3.2,
+   "orderedamount": 10,
+   "handoutdate": "2026-06-21T17:19:00Z"
+  }
+ ],
+ "/purchase/items/1": [
+  {
+   "itemid": 4,
+   "manufacturer_id": "Dispomed",
+   "deliverer": "MedSupply AG",
+   "name": "Einmalspritzen 5ml",
+   "unitsize": "100 Stück",
+   "price": 8.04,
+   "amount": 20,
+   "amountinstorage": 0,
+   "last_price": 8.08,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 2,
+   "manufacturer_id": "Lohmann&Rauscher",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Kompressen steril 10x10",
+   "unitsize": "100 Stück",
+   "price": 12.5,
+   "amount": 30,
+   "amountinstorage": 50,
+   "last_price": 12.5,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  },
+  {
+   "itemid": 1,
+   "manufacturer_id": "Hartmann",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Verbandpäckchen 8cm",
+   "unitsize": "1 Stück",
+   "price": 0.45,
+   "amount": 50,
+   "amountinstorage": 120,
+   "last_price": 0.45,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/purchase/1/usage": "Übungsbestellung",
+ "/handouts/summary/1": [
+  {
+   "itemid": 2,
+   "handoutid": 1,
+   "item": "Kompressen steril 10x10",
+   "unitsize": "100 Stück",
+   "handedoutamount": 5,
+   "priceperunit": 12.5,
+   "orderedamount": 30,
+   "handoutdate": "2026-06-16T17:12:00Z"
+  },
+  {
+   "itemid": 1,
+   "handoutid": 1,
+   "item": "Verbandpäckchen 8cm",
+   "unitsize": "1 Stück",
+   "handedoutamount": 10,
+   "priceperunit": 0.45,
+   "orderedamount": 50,
+   "handoutdate": "2026-06-16T17:12:00Z"
+  }
+ ],
+ "/purchase/items/12": [
+  {
+   "itemid": 1,
+   "manufacturer_id": "Hartmann",
+   "deliverer": "MedVertrieb GmbH",
+   "name": "Verbandpäckchen 8cm",
+   "unitsize": "1 Stück",
+   "price": 0.45,
+   "amount": 25,
+   "amountinstorage": 120,
+   "last_price": 0.45,
+   "price_updated_at": "2026-12-08T22:07:17.403361Z"
+  }
+ ],
+ "/purchase/12/usage": "Sanitätsdienst",
+ "/handouts/summary/12": [
+  {
+   "itemid": 1,
+   "handoutid": 8,
+   "item": "Verbandpäckchen 8cm",
+   "unitsize": "1 Stück",
+   "handedoutamount": 25,
+   "priceperunit": 0.45,
+   "orderedamount": 25,
+   "handoutdate": "2022-05-12T18:01:00Z"
+  }
+ ],
+ "/handout/9": {
+  "Handout": {
+   "handoutid": 9,
+   "admin_user_firstname": "Ben",
+   "admin_user_lastname": "Weber",
+   "customer_firstname": "Ben",
+   "customer_lastname": "Weber",
+   "customer_organisation": "Bereitschaft Musterstadt",
+   "orderdate": null,
+   "order_comment": null,
+   "expirationcleanup": true,
+   "handout_comment": "Verfallsbereinigung November",
+   "handoutdate": "2026-11-30T18:08:00Z"
+  },
+  "Items": [
+   {
+    "itemid": 17,
+    "manufacturer_id": "Hartmann",
+    "deliverer": "MedVertrieb GmbH",
+    "name": "Sterillium 500ml",
+    "unitsize": "1 Flasche",
+    "amount": 4
+   },
+   {
+    "itemid": 2,
+    "manufacturer_id": "Lohmann&Rauscher",
+    "deliverer": "MedVertrieb GmbH",
+    "name": "Kompressen steril 10x10",
+    "unitsize": "100 Stück",
+    "amount": 3
+   }
+  ]
+ },
+ "/handout/1": {
+  "Handout": {
+   "handoutid": 1,
+   "admin_user_firstname": "Anna",
+   "admin_user_lastname": "Schmidt",
+   "customer_firstname": "Daniel",
+   "customer_lastname": "Becker",
+   "customer_organisation": "Bereitschaft Beispielhausen",
+   "orderdate": "2026-06-15T09:35:00Z",
+   "order_comment": "Bestellung Katastrophenschutz",
+   "expirationcleanup": true,
+   "handout_comment": "Übungshandout Juni",
+   "handoutdate": "2026-06-16T17:12:00Z"
+  },
+  "Items": [
+   {
+    "itemid": 2,
+    "manufacturer_id": "Lohmann&Rauscher",
+    "deliverer": "MedVertrieb GmbH",
+    "name": "Kompressen steril 10x10",
+    "unitsize": "100 Stück",
+    "amount": 5
+   },
+   {
+    "itemid": 1,
+    "manufacturer_id": "Hartmann",
+    "deliverer": "MedVertrieb GmbH",
+    "name": "Verbandpäckchen 8cm",
+    "unitsize": "1 Stück",
+    "amount": 10
+   }
+  ]
+ }
+}
